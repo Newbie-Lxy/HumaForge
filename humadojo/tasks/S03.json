@@ -1,0 +1,209 @@
+{
+  "id": "S03",
+  "title": "推车绕过设施并停入目标区域",
+  "scene_family": "后勤物流｜平台车服务走廊",
+  "scene_story": "校园设施的物资服务通道，一辆空平台车从车辆存放凹位推向卸货停靠区。墙角与建筑柱造成两个转向，地面沿墙有正常物流方向箭头。停靠框与壁面编号连成真实停车位，避免孤立黄框。",
+  "capability_hypothesis": "机器人—把手—车体的联合扫掠以及轮系转向；区别M03只测自身与H05清场+坡道。",
+  "room": {
+    "size_m": [
+      9.2,
+      4.2,
+      2.7
+    ],
+    "coordinate_convention": "右手系x向前，y左，z上；房间包围盒x=[0,L],y=[-W/2,W/2]；layout位置为底面中心。数值是设计候选，不是实测冻结值。",
+    "layout": [
+      {
+        "object": "车与起点",
+        "position_m": [
+          1.1,
+          -0.8,
+          0
+        ],
+        "footprint_m": [
+          1.0,
+          0.7
+        ],
+        "purpose": "G1在后推把侧"
+      },
+      {
+        "object": "第一建筑凸角",
+        "position_m": [
+          3.0,
+          -1.35,
+          0
+        ],
+        "footprint_m": [
+          1.0,
+          1.5
+        ],
+        "purpose": "必须从+y侧绕"
+      },
+      {
+        "object": "第二建筑柱",
+        "position_m": [
+          5.3,
+          1.1,
+          0
+        ],
+        "footprint_m": [
+          0.8,
+          2.0
+        ],
+        "purpose": "必须从-y侧绕"
+      },
+      {
+        "object": "停车位",
+        "position_m": [
+          7.9,
+          0,
+          0
+        ],
+        "footprint_m": [
+          1.4,
+          1.0
+        ],
+        "purpose": "带方向箭头的完整停车区"
+      },
+      {
+        "object": "卸货区墙面牌",
+        "position_m": [
+          9.15,
+          0,
+          1.0
+        ],
+        "footprint_m": [
+          0.04,
+          0.7
+        ],
+        "purpose": "公共可见目标语义"
+      }
+    ]
+  },
+  "asset_plan": [
+    {
+      "id": "platform_cart",
+      "label": "空载双后推把平台车",
+      "count": 1,
+      "appearance": "钢管推把、防滑平台面、万向轮叉、轮胎和轮轴层次齐全",
+      "functional_parts": "至少轮转/万向转向真实，自由刹车状态固定，不新增操作",
+      "physics_validation": "有限推力下的滚动和转向，不可把车刚绑机器人根"
+    },
+    {
+      "id": "logistics_shell",
+      "label": "通道结构与两建筑凸出",
+      "count": 1,
+      "appearance": "灰色地坪、护墙防撞条、柱脚和墙端收口，停车位窄条耐磨标线",
+      "functional_parts": "两处轮廓是唯一额外障碍，不加小箱/载货",
+      "physics_validation": "联合包络全程可通，转向不是横向无摩擦滑移"
+    }
+  ],
+  "initial_state": "G1站在车后推把外，车静止空载、刹车解除，最终位空；起点到终点需要两个显著转向。车尺寸以实际D01为准，图中的1.0×.7只是候选占位。",
+  "public_instruction": "握住后方推把，把车推着绕过走廊里的柱子和墙角，停进地面的停车框，按框内箭头朝向放正，松开把手后保持2秒。尽量避免车体和你的身体碰到设施；两个绕行段以从后推把向前推进为主；允许在推把处短距离拉回倒车修正，但不要全程牵引替代推行、抬车或横向硬拖。 普通墙壁或设施误碰不会结束回合，也不取消成功资格；达到有效接触阈值后整回合最多扣10分，重复接触不累计超过10分。仍应避免碰撞，不得穿墙或绕过规定步骤。",
+  "interaction_sequence": [
+    "靠近后推把形成有效推行",
+    "连车尾和机器人通过第一、第二弯，允许短倒车修正",
+    "沿目标箭头停车，松把后静止2秒"
+  ],
+  "observation_and_information": "正常视角可观察车辆前缘和墙角，允许移动观察；不返回路径控制器自动绕障结果作为策略动作。",
+  "scoring": {
+    "items": [
+      {
+        "label": "开始有效推行",
+        "weight": 15,
+        "physical_evidence": "在后推把作用下以真实轮地接触离开起点，推把力与轮系运动相容后锁存。 计分比例：0或1；语义：event。"
+      },
+      {
+        "label": "通过第一绕行段",
+        "weight": 25,
+        "physical_evidence": "车尾与机器人完整通过第一绕行段，推进方式符合公开要求后锁存。 计分比例：0或1；语义：event。"
+      },
+      {
+        "label": "通过第二绕行段",
+        "weight": 25,
+        "physical_evidence": "车尾与机器人完整通过第二绕行段，推进方式符合公开要求后锁存。 计分比例：0或1；语义：event。"
+      },
+      {
+        "label": "停入并释放",
+        "weight": 35,
+        "physical_evidence": "全车与轮投影在停车框、朝向正确、松手后静止2秒且无全程违规；短倒车修正按公开允许处理。 计分比例：0或1；语义：state。"
+      }
+    ],
+    "success_gate": "车辆从起点沿规定走廊通过两处绕行段；最后车轮投影与车体全包络在停车框内、朝向符合箭头容差，机器人松手后车保持静止2秒。普通设施接触允许恢复继续，不取消成功；不得有提离地面搬车、非轮系允许横拖等违规。允许在后推把处短距离拉回以修正倒车，不把这种明确允许的调整判为违规拖拉。",
+    "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+  },
+  "negative_tests": [
+    "车中心进停车框但车前角越界，应判未停好。",
+    "机器人没撞柱但车侧撞柱，应判完整成功为假。",
+    "关掉车轮摩擦把整车横移过弯，轮系/行为验收应拒收。"
+  ],
+  "evaluation_contract": {
+    "formal_instances": [
+      {
+        "id": "E1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "E2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "E3",
+        "scene_seed": 1003
+      }
+    ],
+    "development_instances": [
+      {
+        "id": "D1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "D2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "D3",
+        "scene_seed": 1003
+      }
+    ],
+    "episodes_per_model_per_formal_instance": 1,
+    "development_budget_s": 240,
+    "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+    "stable_s": 2,
+    "independent_task_model_instance": true,
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1",
+      "same_seed_reproducible": true,
+      "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+    }
+  },
+  "contact_policy": {
+    "revision": "incidental-contact-20261106",
+    "episode_cap_points": 10,
+    "contact_terminates": false,
+    "contact_disqualifies_success": false,
+    "text": "普通墙壁或设施误碰不会结束回合，也不取消成功资格；达到有效接触阈值后整回合最多扣10分，重复接触不累计超过10分。仍应避免碰撞，不得穿墙或绕过规定步骤。"
+  },
+  "seed_policy": {
+    "official_seeds": [
+      1001,
+      1002,
+      1003
+    ],
+    "instance_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "selector_revision": "seed-instances-20261107-r1"
+  }
+}

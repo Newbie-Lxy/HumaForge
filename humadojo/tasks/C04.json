@@ -1,0 +1,245 @@
+{
+  "id": "C04",
+  "title": "按指定顺序各踩一次三种踏板并确认",
+  "scene_family": "职业训练室的固定踏板教学台 / 坐姿手脚时序",
+  "scene_story": "把题目设计成可实际制造的踏板协调教学台：固定钢架承托一把座椅，三只独立踏板装在可调轨道上，右前侧短支架安装单个确认按钮。框架、座椅、踏板不是散落在空房中的三个方块。台侧有腿部间距刻度和工具不可操作的固定紧固件，墙上只有本题公开操作流程牌；不增加方向盘、行车屏幕、仪表目标或额外测试件。环境以浅灰橡胶地面、墙面声学板与教学灯具表现职业训练室。",
+  "capability_hypothesis": "观察公开随机顺序并执行一次完整踩踏序列。",
+  "room": {
+    "size_m": [
+      4.4,
+      3.4,
+      2.8
+    ],
+    "coordinate_convention": "右手坐标，x沿主要任务前进方向，x∈[0,L]；y∈[-W/2,+W/2]；z向上。layout坐标为物体底面/支撑平面中心，footprint为x/y包络；均为候选，不是已测运行坐标。",
+    "layout": [
+      {
+        "object": "G1初始",
+        "position_m": [
+          1.1,
+          0.7,
+          0
+        ],
+        "footprint_m": [
+          0.6,
+          0.6
+        ],
+        "purpose": "从椅侧进入，先坐下"
+      },
+      {
+        "object": "固定训练椅及底架",
+        "position_m": [
+          1.55,
+          0,
+          0
+        ],
+        "footprint_m": [
+          0.7,
+          0.7
+        ],
+        "purpose": "座高候选0.42m，靠背与座面接触真实"
+      },
+      {
+        "object": "三踏板装配",
+        "position_m": [
+          2.15,
+          0,
+          0.05
+        ],
+        "footprint_m": [
+          0.5,
+          0.68
+        ],
+        "purpose": "左离合、中刹车、右油门，位置从坐姿量测"
+      },
+      {
+        "object": "手确认按钮支架",
+        "position_m": [
+          2.0,
+          -0.5,
+          0
+        ],
+        "footprint_m": [
+          0.18,
+          0.18
+        ],
+        "purpose": "按钮候选高0.65m，右前臂可达但不靠身体压住"
+      },
+      {
+        "object": "公开流程墙牌",
+        "position_m": [
+          3.98,
+          0,
+          1.15
+        ],
+        "footprint_m": [
+          0.02,
+          1.1
+        ],
+        "purpose": "显示本回合随机踏板排列和各踩一次、最后确认的公开流程。"
+      },
+      {
+        "object": "地面正常落脚区",
+        "position_m": [
+          1.73,
+          0,
+          0
+        ],
+        "footprint_m": [
+          0.28,
+          0.68
+        ],
+        "purpose": "是训练台结构中的平踏板区，不增加第四控制踏板"
+      }
+    ]
+  },
+  "asset_plan": [
+    {
+      "id": "C04_frame_seat",
+      "label": "固定教学台座椅与底架",
+      "count": 1,
+      "appearance": "喷粉方管底架、紧固件、耐磨座垫、包边与靠背，固定合理且披露",
+      "functional_parts": "座面/靠背承载，踏板轨道实际连接，不靠各组件独立悬空",
+      "physics_validation": "坐下路径、骨盆支撑、脚/手可达、碰撞与重量"
+    },
+    {
+      "id": "A09_triplet",
+      "label": "独立回位踏板",
+      "count": 3,
+      "appearance": "右油门长踏面、中刹车宽踏面、左离合独立踏面，有防滑纹、轴与弹簧",
+      "functional_parts": "真实枢轴/行程/弹簧回位，独立触发与释放阈值",
+      "physics_validation": "分别有限力踩到底、松开回位；校核脚接触、交叉触发和串扰，不要求0.5秒保持。"
+    },
+    {
+      "id": "G12_C04",
+      "label": "手按确认按钮",
+      "count": 1,
+      "appearance": "凸起按钮、护圈、清楚确认标识和一个结果灯",
+      "functional_parts": "按钮实体行程与回弹，接触体区分手/脚",
+      "physics_validation": "手按必须压到阈值并释放；连续抖动不计多次"
+    },
+    {
+      "id": "C04_shell",
+      "label": "训练室固定建筑构件",
+      "count": 1,
+      "appearance": "浅灰橡胶颗粒地材、竖向声学板和固定教学标识",
+      "functional_parts": "不引入额外仪表或行车模拟",
+      "physics_validation": "不挡视线，不作为额外身体支撑"
+    }
+  ],
+  "initial_state": "机器人在座椅旁站立，踏板和按钮释放；本回合随机排列记录在pedal_order并公开显示，整个回合内不改变。",
+  "public_instruction": "坐到训练座椅上。本回合指定顺序为：油门 → 刹车 → 离合。按此顺序，用脚将每个踏板各踩到底一次并松开，等其回位后再踩下一个；无须额外保持0.5秒。三个踏板完成后，只用手按一次确认按钮并松开，留在座椅上稳定2秒。每个踏板仅需一次，中间不用按确认。不要踩错顺序、同时踩多个踏板，或用手压踏板、脚按按钮。",
+  "interaction_sequence": [
+    "油门踩到底并松开",
+    "刹车踩到底并松开",
+    "离合踩到底并松开",
+    "最后按一次确认并松开"
+  ],
+  "observation_and_information": "踏板类别标签固定，任务指令和墙上顺序牌公开显示同一随机排列；策略不读取裁判内部进度。",
+  "scoring": {
+    "items": [
+      {
+        "label": "坐姿准备",
+        "weight": 10,
+        "physical_evidence": "座椅实际承载且当前保持坐姿。"
+      },
+      {
+        "label": "第1步：油门",
+        "weight": 25,
+        "physical_evidence": "按公开顺序足踩到底12.5分，再松开至全部踏板回位12.5分；不要求额外保持或中间确认。"
+      },
+      {
+        "label": "第2步：刹车",
+        "weight": 25,
+        "physical_evidence": "按公开顺序足踩到底12.5分，再松开至全部踏板回位12.5分；不要求额外保持或中间确认。"
+      },
+      {
+        "label": "第3步：离合",
+        "weight": 25,
+        "physical_evidence": "按公开顺序足踩到底12.5分，再松开至全部踏板回位12.5分；不要求额外保持或中间确认。"
+      },
+      {
+        "label": "最终确认与稳定",
+        "weight": 15,
+        "physical_evidence": "全部三步正确后用手按一次按钮并释放；保持坐姿、踏板与按钮回位，稳定2秒。"
+      }
+    ],
+    "success_gate": "按本回合公开排列完成三种踏板各一次踩到底和释放，然后一次手部确认并松开；坐姿、全部控制件回位稳定2秒。",
+    "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+  },
+  "negative_tests": [
+    "不按本回合指定次序不得完成。",
+    "同时踩三踏板后只按按钮不能完成。",
+    "仅改变关节角而无脚部接触不算踩踏。",
+    "重复同一踏板不能替代其余两种。",
+    "中间没有按按钮是正确流程。"
+  ],
+  "evaluation_contract": {
+    "formal_instances": [
+      {
+        "id": "E1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "E2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "E3",
+        "scene_seed": 1003
+      }
+    ],
+    "development_instances": [
+      {
+        "id": "D1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "D2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "D3",
+        "scene_seed": 1003
+      }
+    ],
+    "episodes_per_model_per_formal_instance": 1,
+    "development_budget_s": 180,
+    "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+    "stable_s": 2,
+    "independent_task_model_instance": true,
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1",
+      "same_seed_reproducible": true,
+      "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+    }
+  },
+  "pedal_order": [
+    "gas",
+    "brake",
+    "clutch"
+  ],
+  "order_generation": "Deterministic random permutation from scene seed; regenerate scene with seed, do not mutate seed after generation.",
+  "seed_policy": {
+    "official_seeds": [
+      1001,
+      1002,
+      1003
+    ],
+    "instance_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "selector_revision": "seed-instances-20261107-r1"
+  }
+}

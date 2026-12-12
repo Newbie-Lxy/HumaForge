@@ -1,0 +1,263 @@
+{
+  "id": "U02",
+  "title": "共享活动室：将四片折叠隔断布置成独立站立的分区",
+  "scene_family": "社区活动与展陈空间",
+  "scene_story": "共享活动室正在从开放会场切换为两组工作区，机器人把侧墙收纳位的四片折叠隔断移到两区之间，展开成能独立站立的折线。墙边固定书柜、前方墙面投影屏和室内门说明活动室用途，中央工作区域保持空，不添加参与评分的桌椅。目标用与地面同风格的四段细线/端点表达实际布置需求，形成隔开视线但保留门口通道的合理空间设计。",
+  "capability_hypothesis": "将紧凑收纳机构转为有功能的空间分隔物，协调跨区搬运、分步换握、铰链展开与自稳支撑；评价真正机构使用，而非切换展开模型或后台锁死。",
+  "room": {
+    "size_m": [
+      7.6,
+      6.4,
+      3.0
+    ],
+    "coordinate_convention": "右手系：x为场景前进方向，y为面向+x时左侧，z向上；边界x=[0,L]、y=[-W/2,W/2]，z=0为地面；position_m为物件底面中心。多区域按总包围盒描述。全部为设计候选，非现有资产测量或可行性证明。",
+    "layout": [
+      {
+        "object": "隔断收纳位",
+        "position_m": [
+          1.1,
+          -1.5,
+          0
+        ],
+        "footprint_m": [
+          0.8,
+          1.2
+        ],
+        "purpose": "四片收拢成实测可自稳姿态，靠墙但不以隐形固定支撑"
+      },
+      {
+        "object": "目标隔断折线带",
+        "position_m": [
+          4.5,
+          0.3,
+          0
+        ],
+        "footprint_m": [
+          2.7,
+          1.7
+        ],
+        "purpose": "四段各约0.65m候选，折线展开包络最后按真实B07冻结"
+      },
+      {
+        "object": "左工作区",
+        "position_m": [
+          2.2,
+          1.4,
+          0
+        ],
+        "footprint_m": [
+          2.0,
+          2.0
+        ],
+        "purpose": "为空的将来活动空间，不增目标物"
+      },
+      {
+        "object": "右工作区",
+        "position_m": [
+          6.0,
+          1.4,
+          0
+        ],
+        "footprint_m": [
+          2.0,
+          2.0
+        ],
+        "purpose": "隔断的空间用途，不能被拼成无意义摆件"
+      },
+      {
+        "object": "入口通道",
+        "position_m": [
+          3.8,
+          -2.4,
+          0
+        ],
+        "footprint_m": [
+          1.3,
+          1.4
+        ],
+        "purpose": "门口候选至少1.2m可通行边界，最终按实际G1包络公开冻结"
+      },
+      {
+        "object": "固定墙柜与屏幕",
+        "position_m": [
+          3.8,
+          3.0,
+          0
+        ],
+        "footprint_m": [
+          3.2,
+          0.3
+        ],
+        "purpose": "建筑背景远离四片运动包络"
+      }
+    ],
+    "dimension_status": "所有尺度与坐标为设计起点，必须依据实际资产与G1测量校准；不能以本文件的数字宣称可行。",
+    "target_polyline_design": {
+      "status": "candidate_not_runtime_joint_angles",
+      "panel_lengths_m": [
+        0.65,
+        0.65,
+        0.65,
+        0.65
+      ],
+      "start_xy_m": [
+        3.3,
+        0.3
+      ],
+      "absolute_panel_yaw_deg": [
+        25,
+        -25,
+        25,
+        -25
+      ],
+      "vertices_xy_m": [
+        [
+          3.3,
+          0.3
+        ],
+        [
+          3.8891,
+          0.5747
+        ],
+        [
+          4.4782,
+          0.3
+        ],
+        [
+          5.0673,
+          0.5747
+        ],
+        [
+          5.6564,
+          0.3
+        ]
+      ],
+      "derivation": "按实测每片有效宽度li生成p[i+1]=p[i]+li*(cos(theta_i),sin(theta_i))；示例±25°仅世界姿态，不直接写进带不同零位/铰链轴的joint q。真实B07若不满足则联合求可达稳定折线，并在设计允许范围显式登记版本。",
+      "feet": "逐片脚座实际轮廓在世界变换后求并集，目标底线不等于脚座边界；保留门口净空并检查机器人可接近各铰链。"
+    }
+  },
+  "asset_plan": [
+    {
+      "id": "U02_partition",
+      "label": "四片三铰链落地折叠隔断",
+      "count": 1,
+      "appearance": "织物/毡面吸音板或木框面板，真实边框厚度、铰链筒、脚座、防滑脚垫；四片同款有精细接缝",
+      "functional_parts": "三真实转轴、合理双向或单向角域、物理脚座；无锁版靠几何展开支撑与真实关节摩擦稳定，不添加世界焊接",
+      "physics_validation": "收拢自稳、各铰链行程、四片展开足迹、重心稳定域、有限扰动力保持、完整复位；若质量过大G1无法移动则适配轻型结构并重验"
+    },
+    {
+      "id": "U02_room",
+      "label": "可分隔活动室建筑",
+      "count": 1,
+      "appearance": "暖灰墙、吸音天花、柔和木色线条与耐磨地面，活动区自然分区",
+      "functional_parts": "目标四段细线不吸附，门口净空边界公开",
+      "physics_validation": "隔断开合扫掠不撞门/柜，机器人能逐铰链换站位"
+    }
+  ],
+  "initial_state": "四片处于经过重力稳定验证的收拢形态，三关节与全部板身份真实存在。无锁版不设置不存在的运输锁或展开锁；如果折叠件本身不能独立站立，则使用真实收纳支架，要求机器人实际取离而非删除支架。目标四段与B07可达角域一致，板宽/脚座投影需测后冻结。",
+  "public_instruction": "把四片相连的折叠隔断搬到地面标出的矩形区域内，展开至整体水平跨度至少1.3米后松开双手，让它依靠自己的脚座独立站稳2秒，就算成功。不要求逐片对线，不限制摆放方向或精确折角，可以边搬边展开、折回调整。四片保持连接，不能靠墙或靠机器人托住。",
+  "interaction_sequence": [
+    "从收纳位取得实际可抓边框，依机构能力分步移动。",
+    "控制三铰链逐步展开，允许随移动更换抓点和站位。",
+    "四片按细线布局落脚，形成稳定折线并检查门口净空。",
+    "释放，保持结构完整与自稳；必要时再次调整。"
+  ],
+  "observation_and_information": "目标线段完整可见，机构铰链和板间缝真实可辨；不通过隐藏GT角度给策略捷径。终态稳定仅说明该物体在已定义扰动/时间范围内自稳，不将无锁折屏声称能承受任何人流冲击。",
+  "scoring": {
+    "items": [
+      {
+        "label": "进入指定区域",
+        "weight": 20,
+        "physical_evidence": "四片隔断的实际脚座全部进入2.2x1.8m目标矩形内。"
+      },
+      {
+        "label": "达到最低展开跨度且机构完整",
+        "weight": 40,
+        "physical_evidence": "水平最大展开跨度至少1.3m，四片保持连接，三枚真实铰链有效；不要求精确朝向或逐段对线。"
+      },
+      {
+        "label": "自身脚座接地、无外部托扶",
+        "weight": 20,
+        "physical_evidence": "面板直立并由自身脚座接地支撑，不靠墙、不由机器人托住，也不固定在世界。"
+      },
+      {
+        "label": "释放后保持稳定",
+        "weight": 20,
+        "physical_evidence": "机器人释放后连续稳定2秒；总目标成功时补足100分。"
+      }
+    ],
+    "success_gate": "四片完整相连，全部脚座在2.2x1.8m目标矩形内，真实展开（水平最大展开跨度至少1.3m，约总板宽81%，不限定朝向/精确关节角），面板直立且由脚座接地支撑，脱离手部/墙面等外部托扶，稳定保持2秒。",
+    "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+  },
+  "negative_tests": [
+    "仍保持收拢形态不通过",
+    "躺倒在区域内不通过",
+    "脚座在区域外不通过",
+    "机器人托住或靠墙不通过",
+    "符合条件保持2秒即成功，不再要求逐片对线或特定搬运顺序"
+  ],
+  "evaluation_contract": {
+    "formal_instances": [
+      {
+        "id": "E1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "E2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "E3",
+        "scene_seed": 1003
+      }
+    ],
+    "development_instances": [
+      {
+        "id": "D1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "D2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "D3",
+        "scene_seed": 1003
+      }
+    ],
+    "episodes_per_model_per_formal_instance": 1,
+    "development_budget_s": 300,
+    "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+    "stable_s": 2,
+    "independent_task_model_instance": true,
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1",
+      "same_seed_reproducible": true,
+      "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+    },
+    "scoring_progress_policy": "goal-first: complete success is 100; incomplete episodes retain the four phase components above, with the final 20 points reserved for the 2 s release/hold."
+  },
+  "seed_policy": {
+    "official_seeds": [
+      1001,
+      1002,
+      1003
+    ],
+    "instance_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "selector_revision": "seed-instances-20261107-r1"
+  }
+}

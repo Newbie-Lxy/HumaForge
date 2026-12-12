@@ -1,0 +1,730 @@
+{
+  "task_id": "H04",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "H04",
+    "title": "将出发桌上的三箱搬到对面地面，按大小堆放且编号面朝墙",
+    "scene_family": "校园收发室的墙边待领区 / 按尺寸朝向堆箱",
+    "scene_story": "保留高0.65米的固定出发木桌及原三箱；移除终点桌，在对面墙边地面从大到小堆叠。允许手或脚搬动、摆放。",
+    "capability_hypothesis": "大小排序、指定面转向、后缘对齐和真实多层支撑同时成立；任务不以数字值排序，也不靠“看起来堆高了”判成功。",
+    "room": {
+      "size_m": [
+        5.5,
+        4.0,
+        2.8
+      ],
+      "coordinate_convention": "右手坐标，x沿主要任务前进方向，x∈[0,L]；y∈[-W/2,+W/2]；z向上。layout坐标为物体底面/支撑平面中心，footprint为x/y包络；均为候选，不是已测运行坐标。",
+      "layout": [
+        {
+          "object": "机器人初始",
+          "position_m": [
+            0.55,
+            -0.9,
+            0
+          ]
+        },
+        {
+          "object": "固定出发木桌",
+          "position_m": [
+            1.6,
+            0,
+            0
+          ],
+          "footprint_m": [
+            1.1,
+            2.8
+          ],
+          "tabletop_height_m": 0.65
+        },
+        {
+          "object": "三个原箱",
+          "position_m": [
+            1.4,
+            0,
+            0.65
+          ],
+          "slot_y_m": [
+            -0.9,
+            0,
+            0.9
+          ]
+        },
+        {
+          "object": "目标地面堆放框",
+          "position_m": [
+            5.155,
+            0,
+            0.003
+          ],
+          "footprint_m": [
+            0.65,
+            1.0
+          ]
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "NB31_A_H04_boxes",
+        "label": "闭合硬质快递箱三尺寸",
+        "count": 3,
+        "appearance": "牛皮/印刷纸面、盖缝、封箱胶带、合理轻微运输磨损；单一竖面数字标签有清楚朝向",
+        "functional_parts": "真实完整底/顶承重面，底面长宽严格递减，正常底朝下；刚体近似不宣称压溃纸箱",
+        "physics_validation": "三箱尺寸/质量/惯量，后缘对齐时上箱COM在有效承托区域，顶面接触与抓持可达"
+      },
+      {
+        "id": "H04_wall_floor",
+        "label": "平整目标墙及收发室地坪",
+        "count": 1,
+        "appearance": "耐磨墙裙、平整目标板，地面细密混凝土或PVC，窄地贴而非大黄框",
+        "functional_parts": "地墙真实碰撞，目标墙不藏支架",
+        "physics_validation": "真实地面及墙体碰撞，不要求精确贴墙；不得明显穿透。"
+      },
+      {
+        "id": "H04_wayfinding",
+        "label": "固定建筑标识与照明",
+        "count": 1,
+        "appearance": "收发室门牌、领取规则简牌、真实顶灯，数量受控",
+        "functional_parts": "不泄漏每箱编号面的隐藏朝向",
+        "physics_validation": "图文可读性不与尺寸映射相关，摆放不遮任务箱"
+      }
+    ],
+    "initial_state": "三箱的底面长宽分别严格递减，任意两箱面积至少相差20%，避免近似同大；高度可相同。初始姿态均直立、数字面朝向随机且有可观察途径。墙边框能容纳最大箱，机器人可从前方放置各层。",
+    "public_instruction": "把出发木桌上的三个箱子移到对面墙边的地面框内，从下到上按大、中、小堆放，每个编号面朝向墙壁即可（允许30度偏差，不要求精确贴墙）。可以用手或脚调整。底箱落地，上层由下层实际承托；完成后不再接触箱子，让整堆稳定2秒。",
+    "interaction_sequence": [
+      "在出发桌观察三箱大小和编号面，可任选拿取顺序",
+      "站立抓取并将大箱搬到对面目标地面框内，编号面朝墙",
+      "在大箱上放中箱，再在中箱上放小箱，允许桌面暂放和调整",
+      "三箱同步满足朝墙和支撑链要求后松手稳定2秒"
+    ],
+    "observation_and_information": "每箱只有指定编号侧面作为朝墙依据，编号值与大小独立；不向策略提供箱坐标、面法向和尺寸排序。机器人可绕看或转箱观察；最终数字被墙遮挡是任务要求。",
+    "scoring": {
+      "items": [
+        {
+          "label": "最大箱定位",
+          "weight": 20,
+          "physical_evidence": "最大箱移出、翻倒或朝向变坏即回退；无需按取件顺序限制先拿最大箱。 计分比例：最大箱当前底朝下、完整入框且数字面朝墙达到登记容差时为1，否则为0。；语义：state。"
+        },
+        {
+          "label": "形成正确支撑链",
+          "weight": 30,
+          "physical_evidence": "只统计应相邻的两对，不能用任意中心高低关系替代。箱子移开/倒下则相关支撑对回退；正确但尚未搬到目标区的关系可作为诊断进度，完整成功仍需目标框条件。 计分比例：n/2；n为当前满足预定大小排序的不同相邻层真实支撑对数，整数限制在0到2。；语义：state。"
+        },
+        {
+          "label": "三面朝墙",
+          "weight": 25,
+          "physical_evidence": "三箱按ID各计一次；不锁存曾经朝墙状态。离目标墙远处仅方向相同而间隙不合格不计。 计分比例：n/3；n为当前正常底朝下且数字面朝向、近墙间隙与不穿透均合格的不同箱数，整数限制在0到3。；语义：state。"
+        },
+        {
+          "label": "完整稳定堆叠",
+          "weight": 25,
+          "physical_evidence": "必须三箱同步满足完整支撑、排序、位置、朝向和松手条件；一个阶段曾达标后被破坏不能由历史分凑满。 计分比例：全部完整成功条件及2秒共同稳定窗口成立时为1，否则为0。；语义：state。"
+        }
+      ],
+      "success_gate": "3箱构成唯一三层接触支撑链，底面面积严格递减；最下箱完整在目标地面堆放框内且由目标地面真实承托，其余箱底部被下层顶面可靠承托且无明显悬空。每个数字面的外法向指向墙，角误差不超过30°，不要求精确贴墙但不得穿墙；整堆松手稳定2秒。此数值为规划初值，需按碰撞精度验证后冻结。",
+      "budget_development_seconds": 300,
+      "formal_budget_status": "候选开发时限，需新场景合法见证校准冻结；不按正式模型改时限。",
+      "termination_notes": "固定出发桌属于合法临时支撑。其他外物撑住、箱体焊接或穿墙不合规；普通放错允许调整。"
+    },
+    "negative_tests": [
+      "三箱分别摆成高度递减的一排：不算堆叠。",
+      "只按数字编号值排序但箱体大小顺序错：失败。",
+      "箱中心近墙但数字面朝侧面，或箱体嵌入墙：失败。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 300,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    5.5,
+    4.0,
+    2.8
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        5.5,
+        4.0,
+        0.12
+      ],
+      "pos": [
+        2.75,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        5.78,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        2.75,
+        -2.07,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        5.5,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        2.75,
+        -1.987,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        5.78,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        2.75,
+        2.07,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        5.5,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        2.75,
+        1.987,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        4.0,
+        2.8
+      ],
+      "pos": [
+        5.57,
+        0,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        4.0,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        4.0,
+        0.6999999999999997
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        1.3,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.35,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        1.3,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.35,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        5.78,
+        4.28,
+        0.1
+      ],
+      "pos": [
+        2.75,
+        0,
+        2.8499999999999996
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.375,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.375,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        4.125,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        4.125,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "stack_0_m1",
+      "size": [
+        0.65,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        5.155,
+        -0.5,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "stack_0_1",
+      "size": [
+        0.65,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        5.155,
+        0.5,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "stack_1_m1",
+      "size": [
+        0.012,
+        1.0,
+        0.001
+      ],
+      "pos": [
+        4.83,
+        0.0,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "stack_1_1",
+      "size": [
+        0.012,
+        1.0,
+        0.001
+      ],
+      "pos": [
+        5.48,
+        0.0,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "flush_target_wall",
+      "size": [
+        0.02,
+        2.2,
+        1.5
+      ],
+      "pos": [
+        5.49,
+        0,
+        0.75
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "parcel_0",
+      "asset": "parcel_label_1",
+      "pos": [
+        1.335,
+        -0.9,
+        0.654
+      ],
+      "yaw": 0.0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "parcel_1",
+      "asset": "parcel_label_2",
+      "pos": [
+        1.335,
+        0.0,
+        0.654
+      ],
+      "yaw": 0.0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "parcel_2",
+      "asset": "parcel_label_3",
+      "pos": [
+        1.335,
+        0.9,
+        0.654
+      ],
+      "yaw": 0.0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "source_table",
+      "asset": "h04_source_table_v1",
+      "pos": [
+        1.6,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "kind": "fixed",
+      "joints": {}
+    }
+  ],
+  "marks": [
+    {
+      "name": "stack",
+      "xy": [
+        5.155,
+        0.0
+      ],
+      "size": [
+        0.65,
+        1.0
+      ],
+      "z": 0.003
+    }
+  ],
+  "labels": [
+    {
+      "kind": "wall",
+      "text": "PARCEL COLLECTION",
+      "pos": [
+        5.478,
+        1.35,
+        1.35
+      ],
+      "size": [
+        0.58,
+        0.18
+      ]
+    }
+  ],
+  "robot": [
+    0.55,
+    -0.9,
+    0.793
+  ],
+  "robot_yaw": 0.0,
+  "cameras": {
+    "overview": [
+      [
+        0.16,
+        -1.84,
+        2.5999999999999996
+      ],
+      [
+        2.6399999999999997,
+        0,
+        0.55
+      ]
+    ],
+    "layout": [
+      [
+        2.75,
+        -0.001,
+        7.15
+      ],
+      [
+        2.75,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        3.5,
+        -1.15,
+        1.9
+      ],
+      [
+        4.98,
+        0,
+        0.4
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 5.5,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [],
+  "camera_focal_length": 13.2,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  },
+  "h04_table_revision": "h04_source_table_ground_stack_20261113_v4"
+}

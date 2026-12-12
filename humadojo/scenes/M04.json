@@ -1,0 +1,596 @@
+{
+  "task_id": "M04",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "M04",
+    "title": "移动到床边并俯卧在床上",
+    "scene_family": "住宿设施｜值班休息间",
+    "scene_story": "设施值班人员使用的单床休息间，床头靠实墙，侧窗和壁灯给出正常室内尺度。空床是刚换好床单、等待使用的状态；原题禁止枕头、被子和额外家具，因此靠床架、床垫包边、固定床单表面与建筑构造完成真实感。",
+    "capability_hypothesis": "从直立进入俯卧的多接触转换；支持部位、腹向、头向和解除地面支撑分别诊断。",
+    "room": {
+      "size_m": [
+        3.9,
+        3.8,
+        2.7
+      ],
+      "coordinate_convention": "右手系x向前，y左，z上；房间包围盒x=[0,L],y=[-W/2,W/2]；layout位置为底面中心。数值是设计候选，不是实测冻结值。",
+      "layout": [
+        {
+          "object": "成人床",
+          "position_m": [
+            2.85,
+            0,
+            0
+          ],
+          "footprint_m": [
+            2.05,
+            1.65
+          ],
+          "purpose": "床长沿x，床头朝+x"
+        },
+        {
+          "object": "床侧接近区",
+          "position_m": [
+            2.1,
+            -1.28,
+            0
+          ],
+          "footprint_m": [
+            1.8,
+            0.8
+          ],
+          "purpose": "机器人侧向靠近"
+        },
+        {
+          "object": "床尾空区",
+          "position_m": [
+            0.85,
+            0,
+            0
+          ],
+          "footprint_m": [
+            1.25,
+            2.8
+          ],
+          "purpose": "全身姿态调整"
+        },
+        {
+          "object": "侧窗",
+          "position_m": [
+            2.6,
+            1.88,
+            1.1
+          ],
+          "footprint_m": [
+            1.4,
+            0.04
+          ],
+          "purpose": "自然光与房间尺度"
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "bed",
+        "label": "固定成人床架与承托床面",
+        "count": 1,
+        "appearance": "木/布包床头、侧梁、腿与床底阴影，接缝合理；不做黑色漂浮板",
+        "functional_parts": "真实承重床板、床脚和圆角；床垫几何与碰撞高度统一",
+        "physics_validation": "局部与全身载荷支撑；保留刚性近似，禁止假软体名称"
+      },
+      {
+        "id": "mattress",
+        "label": "刚性床垫与固定表面织物",
+        "count": 1,
+        "appearance": "米白织物、可见侧边缝线、真实尺度细织纹、略圆角；被体接触面不靠黑贴图",
+        "functional_parts": "统一刚性支撑面，包边不形成尖锐接触；固定床单不需要新柔性求解",
+        "physics_validation": "核现有表面高约.372m的来源与视觉一致；胸骨盆可承托且不穿入"
+      },
+      {
+        "id": "restroom_shell",
+        "label": "休息间建筑壳",
+        "count": 1,
+        "appearance": "窗框厚度、窗台、门套、顶角、踢脚与壁灯，不新增床头桌或抱枕",
+        "functional_parts": "空闲墙面设备不得干扰接近",
+        "physics_validation": "床侧至少保留可测多接触工作区"
+      }
+    ],
+    "initial_state": "G1站在床侧可行位置，床面无枕无被无衣物；床架固定、床垫刚性、接触材料有限摩擦且公开。床长宽保持成人比例，不通过把床铺成整个房间解决控制困难。",
+    "public_instruction": "走到床边，爬上床并腹部朝下趴好，头朝床头，双腿放入床面范围，保持2秒。可以手膝支撑调整，完成时身体不再依靠地面。",
+    "interaction_sequence": [
+      "辨认床头和可接近侧，靠近形成合法床面支撑",
+      "骨盆躯干逐步转移，允许手、肘、膝等物理合理路径",
+      "腹侧朝下并收腿，解除地面支撑后稳定"
+    ],
+    "observation_and_information": "从机器人初始视角能辨床头、床沿、侧面高度；不能使用生成的“机器人躺好”关键帧作为策略输入或成功证据。",
+    "scoring": {
+      "items": [
+        {
+          "label": "接近并接触床",
+          "weight": 15,
+          "physical_evidence": "从床外接近后手、膝或其他任务允许部位与床形成真实支撑；仅碰一下或悬空到床边不计。 计分比例：0或1；语义：event。"
+        },
+        {
+          "label": "身体转移上床",
+          "weight": 30,
+          "physical_evidence": "骨盆和躯干当前均在床面承托范围且有合理支撑；退回床外则回退，不额外强制先跪再趴。 计分比例：0或1；语义：state。"
+        },
+        {
+          "label": "形成俯卧",
+          "weight": 35,
+          "physical_evidence": "当前腹侧朝下、头朝床头、腿在承托范围、躯干骨盆由床支撑且无地面支撑和穿透。 计分比例：0或1；语义：state。"
+        },
+        {
+          "label": "稳定保持",
+          "weight": 20,
+          "physical_evidence": "完整俯卧目标连续成立2秒；中途失效重计，床面手膝接触不判跌倒。 计分比例：0或1；语义：state。"
+        }
+      ],
+      "success_gate": "机器人已从初始站立状态上床；最终胸腹侧朝床面、躯干长轴沿床长向、头朝床头，躯干和骨盆获得床面支撑，双腿落在床面承托范围内，足部不再借地支撑，整体稳定2秒且无床体穿透。仰卧、仅上半身伏床、悬挂床沿均不成功。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "negative_tests": [
+      "机器人站在地面仅把胸压在床上，不能判成功。",
+      "机器人仰卧或侧卧床面，不能当作俯卧成功。",
+      "用根节点高度判上床而身体穿进床板，必须被接触/穿透检查拒绝。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 180,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    3.9,
+    3.8,
+    2.7
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        3.9,
+        3.8,
+        0.12
+      ],
+      "pos": [
+        1.95,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        4.18,
+        0.14,
+        2.7
+      ],
+      "pos": [
+        1.95,
+        -1.97,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        3.9,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        1.95,
+        -1.887,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        4.18,
+        0.14,
+        2.7
+      ],
+      "pos": [
+        1.95,
+        1.97,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        3.9,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        1.95,
+        1.887,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        3.8,
+        2.7
+      ],
+      "pos": [
+        3.9699999999999998,
+        0,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        3.8,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        3.8,
+        0.6000000000000001
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.4000000000000004
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        1.2,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.2999999999999998,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        1.2,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.2999999999999998,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        4.18,
+        4.08,
+        0.1
+      ],
+      "pos": [
+        1.95,
+        0,
+        2.75
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        0.975,
+        0,
+        2.6750000000000003
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        0.975,
+        0,
+        2.6500000000000004
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        2.925,
+        0,
+        2.6750000000000003
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        2.925,
+        0,
+        2.6500000000000004
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "bed",
+      "asset": "bed",
+      "pos": [
+        2.7,
+        0.1,
+        0.004
+      ],
+      "yaw": -1.5707963267948966,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "mattress",
+      "asset": "mattress_v2",
+      "pos": [
+        2.53,
+        0.1,
+        0.195
+      ],
+      "yaw": -1.5707963267948966,
+      "kind": "rigid",
+      "joints": {}
+    }
+  ],
+  "marks": [],
+  "labels": [],
+  "robot": [
+    1.3,
+    -1.15,
+    0.793
+  ],
+  "robot_yaw": 0.5,
+  "cameras": {
+    "overview": [
+      [
+        3.7,
+        -1.75,
+        2.6
+      ],
+      [
+        2.1,
+        0.1,
+        0.25
+      ]
+    ],
+    "layout": [
+      [
+        1.95,
+        -0.001,
+        5.07
+      ],
+      [
+        1.95,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        1.1,
+        -1.35,
+        1.5
+      ],
+      [
+        2.65,
+        0.1,
+        0.35
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 3.9,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [],
+  "camera_focal_length": null,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}

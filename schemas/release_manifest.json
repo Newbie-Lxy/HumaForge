@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "snapshot",
+    "snapshot_hash",
+    "test_release"
+  ],
+  "properties": {
+    "type": {
+      "const": "ReleaseManifest"
+    },
+    "snapshot": {
+      "$ref": "project_snapshot.json"
+    },
+    "snapshot_hash": {
+      "type": "string"
+    },
+    "test_release": {
+      "type": "boolean"
+    }
+  }
+}

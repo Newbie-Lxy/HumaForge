@@ -1,0 +1,1839 @@
+[
+  {
+    "asset": "collected_hope_ranch_dressing",
+    "origin": "collected",
+    "position": [
+      -2.4,
+      -3.72,
+      0.515
+    ],
+    "scale": 1.0851827977180617,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_granola_bars",
+    "origin": "collected",
+    "position": [
+      -1.92,
+      -3.72,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_storage_box",
+    "origin": "collected",
+    "position": [
+      -1.44,
+      -3.72,
+      0.515
+    ],
+    "scale": 1.294455167658085,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_handal_measuring_spoon",
+    "origin": "collected",
+    "position": [
+      -0.96,
+      -3.72,
+      0.515
+    ],
+    "scale": 1.0231971143858751,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_fruits_veggies_pomegranate01",
+    "origin": "collected",
+    "position": [
+      -0.48,
+      -3.72,
+      0.515
+    ],
+    "scale": 1.3870317633338285,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "C05_pedal_dustpan_foot_lip_001",
+    "origin": "generated",
+    "position": [
+      0.0,
+      -3.72,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_parmesan_cheese_canister",
+    "origin": "collected",
+    "position": [
+      0.48,
+      -3.72,
+      0.515
+    ],
+    "scale": 1.5554761238210433,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "L06_hanger_shoulder_001",
+    "origin": "generated",
+    "position": [
+      0.96,
+      -3.72,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_banana",
+    "origin": "collected",
+    "position": [
+      1.44,
+      -3.72,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_megaphone",
+    "origin": "collected",
+    "position": [
+      1.9200000000000004,
+      -3.72,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "L05_picture_frame_rectangular_001",
+    "origin": "generated",
+    "position": [
+      2.4,
+      -3.72,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_milk_carton",
+    "origin": "collected",
+    "position": [
+      -2.4,
+      -3.29,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_frozen_waffles",
+    "origin": "collected",
+    "position": [
+      -1.92,
+      -3.29,
+      0.515
+    ],
+    "scale": 1.229590832856738,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "H01_crank_lift_scissor_001",
+    "origin": "generated",
+    "position": [
+      -1.44,
+      -3.29,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_pitcher",
+    "origin": "collected",
+    "position": [
+      -0.96,
+      -3.29,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_popcorn_box",
+    "origin": "collected",
+    "position": [
+      -0.48,
+      -3.29,
+      0.515
+    ],
+    "scale": 1.264902191539987,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_handal_hammer_7",
+    "origin": "collected",
+    "position": [
+      0.0,
+      -3.29,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_fruits_veggies_orange_02",
+    "origin": "collected",
+    "position": [
+      0.48,
+      -3.29,
+      0.515
+    ],
+    "scale": 2.1763162492941137,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_handal_spoon_1",
+    "origin": "collected",
+    "position": [
+      0.96,
+      -3.29,
+      0.515
+    ],
+    "scale": 1.2457023076557183,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_mustard_bottle",
+    "origin": "collected",
+    "position": [
+      1.44,
+      -3.29,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "B11_kickdown_stop_single_leg_001",
+    "origin": "generated",
+    "position": [
+      1.9200000000000004,
+      -3.29,
+      0.515
+    ],
+    "scale": 1.2653221527906595,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_spatula",
+    "origin": "collected",
+    "position": [
+      2.4,
+      -3.29,
+      0.515
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "G04_microwave_side_hinge_001",
+    "origin": "generated",
+    "position": [
+      -5.35,
+      3.3104727197701886,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_computer_mouse",
+    "origin": "collected",
+    "position": [
+      -4.7555555555555555,
+      3.390413173069811,
+      0.58
+    ],
+    "scale": 1.4565906552299972,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_handal_ladle",
+    "origin": "collected",
+    "position": [
+      -4.1611111111111105,
+      3.4376313783731396,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "H08_screw_container_jar_001",
+    "origin": "generated",
+    "position": [
+      -3.5666666666666664,
+      3.3797470206410334,
+      0.58
+    ],
+    "scale": 1.126760556049419,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_fixture_grey_bin",
+    "origin": "collected",
+    "position": [
+      -2.972222222222222,
+      3.4839641112545205,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_raisin_box",
+    "origin": "collected",
+    "position": [
+      -2.3777777777777773,
+      3.305268676091905,
+      0.58
+    ],
+    "scale": 1.2989606952973696,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_objaverse_bagel",
+    "origin": "collected",
+    "position": [
+      -1.7833333333333332,
+      3.4834951308238464,
+      0.58
+    ],
+    "scale": 1.4545454624270606,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_tomato_sauce_can",
+    "origin": "collected",
+    "position": [
+      -1.1888888888888882,
+      3.359313550876931,
+      0.58
+    ],
+    "scale": 1.931275432100875,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_cordless_drill",
+    "origin": "collected",
+    "position": [
+      -0.5944444444444441,
+      3.470284452782711,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_objaverse_apple_01",
+    "origin": "collected",
+    "position": [
+      0.0,
+      3.330575289254402,
+      0.58
+    ],
+    "scale": 2.3,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_fruits_veggies_lime01",
+    "origin": "collected",
+    "position": [
+      0.594444444444445,
+      3.3476324374645126,
+      0.58
+    ],
+    "scale": 2.119008935674638,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_butter",
+    "origin": "collected",
+    "position": [
+      1.188888888888889,
+      3.3900989037637954,
+      0.58
+    ],
+    "scale": 1.5488657694019545,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "E04_toolbox_hard_case_001",
+    "origin": "generated",
+    "position": [
+      1.7833333333333332,
+      3.381547459987545,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "E08_tray_handled_001",
+    "origin": "generated",
+    "position": [
+      2.377777777777778,
+      3.4295868812833246,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_coffee_can",
+    "origin": "collected",
+    "position": [
+      2.972222222222223,
+      3.432963099194357,
+      0.58
+    ],
+    "scale": 1.1416829177629033,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "H03_valve_assembly_handwheel_001",
+    "origin": "generated",
+    "position": [
+      3.5666666666666664,
+      3.403108163186463,
+      0.58
+    ],
+    "scale": 1.073825511087851,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_mug",
+    "origin": "collected",
+    "position": [
+      4.161111111111111,
+      3.4619214395271127,
+      0.58
+    ],
+    "scale": 1.377708688448872,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_scissors",
+    "origin": "collected",
+    "position": [
+      4.755555555555556,
+      3.3814908347311756,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_basic_yellow_block",
+    "origin": "collected",
+    "position": [
+      5.35,
+      3.361648322061241,
+      0.58
+    ],
+    "scale": 2.3,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_peas_and_carrots",
+    "origin": "collected",
+    "position": [
+      -5.35,
+      3.3105957263297134,
+      1.33
+    ],
+    "scale": 2.2651402419916002,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_orange_juice_carton",
+    "origin": "collected",
+    "position": [
+      -4.7555555555555555,
+      3.3634128129650596,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_objaverse_gregorys_coffee_cup",
+    "origin": "collected",
+    "position": [
+      -4.1611111111111105,
+      3.305276304194109,
+      1.33
+    ],
+    "scale": 1.4545454624270606,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_basic_blue_block",
+    "origin": "collected",
+    "position": [
+      -3.5666666666666664,
+      3.4344568472077097,
+      1.33
+    ],
+    "scale": 2.3,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_smartphone",
+    "origin": "collected",
+    "position": [
+      -2.972222222222222,
+      3.496833953004809,
+      1.33
+    ],
+    "scale": 1.0392634283536257,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_tomato_soup_can",
+    "origin": "collected",
+    "position": [
+      -2.3777777777777773,
+      3.436910759156462,
+      1.33
+    ],
+    "scale": 1.5680585666119637,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "L02_rolling_load_set_balls_001",
+    "origin": "generated",
+    "position": [
+      -1.7833333333333332,
+      3.40307312956773,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_cheez_it",
+    "origin": "collected",
+    "position": [
+      -1.1888888888888882,
+      3.350769563363789,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_canned_mushrooms",
+    "origin": "collected",
+    "position": [
+      -0.5944444444444441,
+      3.405945578752579,
+      1.33
+    ],
+    "scale": 2.259931750067641,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_spaghetti",
+    "origin": "collected",
+    "position": [
+      0.0,
+      3.3833793817580373,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_corn_can",
+    "origin": "collected",
+    "position": [
+      0.594444444444445,
+      3.4142971589968107,
+      1.33
+    ],
+    "scale": 2.2564320866560577,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "E01_large_box_crate_001",
+    "origin": "generated",
+    "position": [
+      1.188888888888889,
+      3.415961793664694,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_ceramic_mug",
+    "origin": "collected",
+    "position": [
+      1.7833333333333332,
+      3.391454442426665,
+      1.33
+    ],
+    "scale": 1.2577233943867274,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_handal_measuring_cups_1",
+    "origin": "collected",
+    "position": [
+      2.377777777777778,
+      3.4661341567127315,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "L03_cup_mug_001",
+    "origin": "generated",
+    "position": [
+      2.972222222222223,
+      3.4915772215358394,
+      1.33
+    ],
+    "scale": 1.3666219181287644,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_frozen_vegetable_block",
+    "origin": "collected",
+    "position": [
+      3.5666666666666664,
+      3.3625182136471903,
+      1.33
+    ],
+    "scale": 1.65460158065543,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_clay_plates",
+    "origin": "collected",
+    "position": [
+      4.161111111111111,
+      3.4141722593164596,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "E10_handled_weight_kettlebell_001",
+    "origin": "generated",
+    "position": [
+      4.755555555555556,
+      3.305670660834361,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "L04_wall_hook_j_001",
+    "origin": "generated",
+    "position": [
+      5.35,
+      3.316784423181859,
+      1.33
+    ],
+    "scale": 2.2906228365582564,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_soup_can",
+    "origin": "collected",
+    "position": [
+      -5.35,
+      3.3384119669581263,
+      2.08
+    ],
+    "scale": 1.956083906542471,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_birdhouse",
+    "origin": "collected",
+    "position": [
+      -4.7555555555555555,
+      3.3497670151608365,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_spam_can",
+    "origin": "collected",
+    "position": [
+      -4.1611111111111105,
+      3.3985641183990367,
+      2.08
+    ],
+    "scale": 1.5667381532718594,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "E04_toolbox_open_tray_001",
+    "origin": "generated",
+    "position": [
+      -3.5666666666666664,
+      3.308080899108485,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_canned_peaches",
+    "origin": "collected",
+    "position": [
+      -2.972222222222222,
+      3.436915670046739,
+      2.08
+    ],
+    "scale": 2.254721588847994,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_chocolate_pudding_mix",
+    "origin": "collected",
+    "position": [
+      -2.3777777777777773,
+      3.3152491274514047,
+      2.08
+    ],
+    "scale": 1.9162227700217136,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "G12_light_switch_toggle_001",
+    "origin": "generated",
+    "position": [
+      -1.7833333333333332,
+      3.3107957367794643,
+      2.08
+    ],
+    "scale": 1.355932195170862,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_bowl",
+    "origin": "collected",
+    "position": [
+      -1.1888888888888882,
+      3.4216923075315777,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_brick",
+    "origin": "collected",
+    "position": [
+      -0.5944444444444441,
+      3.3142972621032896,
+      2.08
+    ],
+    "scale": 2.0554455249188415,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_clamp",
+    "origin": "collected",
+    "position": [
+      0.0,
+      3.372876233537179,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_keyboard",
+    "origin": "collected",
+    "position": [
+      0.594444444444445,
+      3.4647200018145705,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_handal_serving_spoon",
+    "origin": "collected",
+    "position": [
+      1.188888888888889,
+      3.429103680581871,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_dumbbell",
+    "origin": "collected",
+    "position": [
+      1.7833333333333332,
+      3.3241667240419104,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_yogurt_cup",
+    "origin": "collected",
+    "position": [
+      2.377777777777778,
+      3.4839280737775167,
+      2.08
+    ],
+    "scale": 2.3,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "G12_light_switch_rotary_001",
+    "origin": "generated",
+    "position": [
+      2.972222222222223,
+      3.4528268158763358,
+      2.08
+    ],
+    "scale": 1.355932195170862,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "G13_pedal_pump_single_cylinder_001",
+    "origin": "generated",
+    "position": [
+      3.5666666666666664,
+      3.3332980010247852,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_jello",
+    "origin": "collected",
+    "position": [
+      4.161111111111111,
+      3.3207618923979867,
+      2.08
+    ],
+    "scale": 1.5824506529546918,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "E09_sliding_weight_box_linear_001",
+    "origin": "generated",
+    "position": [
+      4.755555555555556,
+      3.36540097883051,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_dry_erase_marker",
+    "origin": "collected",
+    "position": [
+      5.35,
+      3.3668428754010344,
+      2.08
+    ],
+    "scale": 1.3240100417138783,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_wood_block",
+    "origin": "collected",
+    "position": [
+      -5.35,
+      3.4744331960655965,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_wooden_spoons",
+    "origin": "collected",
+    "position": [
+      -4.7555555555555555,
+      3.431652502452996,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "H05_rigid_connector_dowel_001",
+    "origin": "generated",
+    "position": [
+      -4.1611111111111105,
+      3.479818467874541,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_handal_serving_spoons",
+    "origin": "collected",
+    "position": [
+      -3.5666666666666664,
+      3.4996423008347746,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "I11_wheel_chock_wedge_001",
+    "origin": "generated",
+    "position": [
+      -2.972222222222222,
+      3.312484522292146,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "B10_door_wedge_solid_wedge_001",
+    "origin": "generated",
+    "position": [
+      -2.3777777777777773,
+      3.3394325176215798,
+      2.83
+    ],
+    "scale": 1.5748031686381005,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_pitted_cherries",
+    "origin": "collected",
+    "position": [
+      -1.7833333333333332,
+      3.468178933296545,
+      2.83
+    ],
+    "scale": 2.2496176385612645,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_foam_roller",
+    "origin": "collected",
+    "position": [
+      -1.1888888888888882,
+      3.499692402618389,
+      2.83
+    ],
+    "scale": 1.0858195578145045,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_mustard",
+    "origin": "collected",
+    "position": [
+      -0.5944444444444441,
+      3.3672719904785526,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_handal_salad_tongs",
+    "origin": "collected",
+    "position": [
+      0.0,
+      3.411237785381121,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_fruits_veggies_lemon_01",
+    "origin": "collected",
+    "position": [
+      0.594444444444445,
+      3.4956128275320184,
+      2.83
+    ],
+    "scale": 2.1008101587833266,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_basic_green_block",
+    "origin": "collected",
+    "position": [
+      1.188888888888889,
+      3.459330193591994,
+      2.83
+    ],
+    "scale": 2.3,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_objaverse_red_bell_pepper",
+    "origin": "collected",
+    "position": [
+      1.7833333333333332,
+      3.4067876642047374,
+      2.83
+    ],
+    "scale": 1.7777777071352387,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_potato_masher",
+    "origin": "collected",
+    "position": [
+      2.377777777777778,
+      3.419322943245816,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_sugar_box",
+    "origin": "collected",
+    "position": [
+      2.972222222222223,
+      3.377029954906069,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_fruits_veggies_red_onion",
+    "origin": "collected",
+    "position": [
+      3.5666666666666664,
+      3.3149375204419496,
+      2.83
+    ],
+    "scale": 1.7721821994599032,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_chocolate_pudding",
+    "origin": "collected",
+    "position": [
+      4.161111111111111,
+      3.364355207169798,
+      2.83
+    ],
+    "scale": 1.1606987010777312,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_mug",
+    "origin": "collected",
+    "position": [
+      4.755555555555556,
+      3.3026535044408765,
+      2.83
+    ],
+    "scale": 1.3679188626523202,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_objaverse_lunchbag",
+    "origin": "collected",
+    "position": [
+      5.35,
+      3.4560484796290893,
+      2.83
+    ],
+    "scale": 1.1034483076134145,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "L07_plug_socket_kit_two_pin_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      -2.5,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "A09_foot_switch_flat_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      -1.911111111111111,
+      0.58
+    ],
+    "scale": 1.5194682296087236,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_mayonnaise_bottle",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -1.3222222222222222,
+      0.58
+    ],
+    "scale": 1.0817944857933486,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_fruits_veggies_avocado01",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -0.7333333333333334,
+      0.58
+    ],
+    "scale": 1.7392665071318727,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_fruits_veggies_lychee01",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -0.14444444444444438,
+      0.58
+    ],
+    "scale": 2.3,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_lizard_figurine",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      0.44444444444444464,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_oatmeal_raisin_cookies",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      1.0333333333333332,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_green_beans_can",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      1.6222222222222227,
+      0.58
+    ],
+    "scale": 2.2660320195136654,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_canned_tuna",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      2.2111111111111112,
+      0.58
+    ],
+    "scale": 2.259682772847066,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "legacy_stairway_dustpan_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      2.8,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_pineapple_slices_can",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -2.5,
+      1.33
+    ],
+    "scale": 2.2988702296875205,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_glasses",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -1.911111111111111,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_bbq_sauce_bottle",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -1.3222222222222222,
+      1.33
+    ],
+    "scale": 1.0786832720693498,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "G12_light_switch_rocker_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      -0.7333333333333334,
+      1.33
+    ],
+    "scale": 1.8604650530962143,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "E07_bucket_round_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      -0.14444444444444438,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_bbq_sauce_bottle",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      0.44444444444444464,
+      1.33
+    ],
+    "scale": 1.101773589944944,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "J01_step_platform_box_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      1.0333333333333332,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_spring_clamp",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      1.6222222222222227,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_cream_cheese",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      2.2111111111111112,
+      1.33
+    ],
+    "scale": 1.5445446827412739,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "A06_door_lifter_rocker_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      2.8,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_pitcher",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -2.5,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_soft_scrub",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -1.911111111111111,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_rubiks_cube",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -1.3222222222222222,
+      2.08
+    ],
+    "scale": 2.3,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "H06_locking_pin_spring_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      -0.7333333333333334,
+      2.08
+    ],
+    "scale": 1.911720948753159,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_ycb_tuna_can",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -0.14444444444444438,
+      2.08
+    ],
+    "scale": 1.868853316828702,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_coffee_pot",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      0.44444444444444464,
+      2.08
+    ],
+    "scale": 1.0604510321464538,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "L09_pet_bowl_single_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      1.0333333333333332,
+      2.08
+    ],
+    "scale": 1.0666666242811431,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "E05_suitcase_upright_two_wheel_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      1.6222222222222227,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_basic_red_block",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      2.2111111111111112,
+      2.08
+    ],
+    "scale": 2.3,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_objaverse_snickers_bar",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      2.8,
+      2.08
+    ],
+    "scale": 1.9382768943720856,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "H07_wrench_open_end_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      -2.5,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_macaroni_and_cheese",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -1.911111111111111,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "I12_disturbance_step_rocker_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      -1.3222222222222222,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_wooden_bowl",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -0.7333333333333334,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hot3d_remote_control",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      -0.14444444444444438,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "F15_pole_rack_tube_001",
+    "origin": "generated",
+    "position": [
+      -5.5,
+      0.44444444444444464,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_hope_ketchup_bottle",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      1.0333333333333332,
+      2.83
+    ],
+    "scale": 1.0766594634800848,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_spoon_big",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      1.6222222222222227,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_fork_big",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      2.2111111111111112,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_plate_large",
+    "origin": "collected",
+    "position": [
+      -5.5,
+      2.8,
+      2.83
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_screwtoppail_a02",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -2.5,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_gardenplanter_medium",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -1.911111111111111,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_serving_bowl",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -1.3222222222222222,
+      0.58
+    ],
+    "scale": 1.0019828203546604,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_moppingbucket_b01",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -0.7333333333333334,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_utilitybucket_a02",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -0.14444444444444438,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_plasticpail_a02",
+    "origin": "collected",
+    "position": [
+      5.5,
+      0.44444444444444464,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_liquidscrewtoppail_a02",
+    "origin": "collected",
+    "position": [
+      5.5,
+      1.0333333333333332,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_plasticjerrican_a01",
+    "origin": "collected",
+    "position": [
+      5.5,
+      1.6222222222222227,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_case_d01",
+    "origin": "collected",
+    "position": [
+      5.5,
+      2.2111111111111112,
+      0.58
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_spoon_small",
+    "origin": "collected",
+    "position": [
+      5.5,
+      2.8,
+      0.58
+    ],
+    "scale": 1.082312385200305,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_pumpkinsmall",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -2.5,
+      1.33
+    ],
+    "scale": 2.1050474697945445,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_container_b06",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -1.911111111111111,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_pumpkinlarge",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -1.3222222222222222,
+      1.33
+    ],
+    "scale": 1.7752576534337527,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_utilityjug_a03",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -0.7333333333333334,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_blackandbrassbowl_small",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -0.14444444444444438,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_crabbypenholder",
+    "origin": "collected",
+    "position": [
+      5.5,
+      0.44444444444444464,
+      1.33
+    ],
+    "scale": 2.3,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_naturalbostonroundbottle_a01",
+    "origin": "collected",
+    "position": [
+      5.5,
+      1.0333333333333332,
+      1.33
+    ],
+    "scale": 1.2089365994479664,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_bin_a03",
+    "origin": "collected",
+    "position": [
+      5.5,
+      1.6222222222222227,
+      1.33
+    ],
+    "scale": 1.0181375162233566,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_squarepail_a01",
+    "origin": "collected",
+    "position": [
+      5.5,
+      2.2111111111111112,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_box_a04",
+    "origin": "collected",
+    "position": [
+      5.5,
+      2.8,
+      1.33
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_seahorn_vase",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -2.5,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_whitepackerbottle_a02",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -1.911111111111111,
+      2.08
+    ],
+    "scale": 1.8366221289892422,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_spatula_03",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -1.3222222222222222,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_closedheadpail_a01",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -0.7333333333333334,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_cubebox_a02",
+    "origin": "collected",
+    "position": [
+      5.5,
+      -0.14444444444444438,
+      2.08
+    ],
+    "scale": 1.0082793857106729,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_milkjug_a03",
+    "origin": "collected",
+    "position": [
+      5.5,
+      0.44444444444444464,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_plasticjerrican_a",
+    "origin": "collected",
+    "position": [
+      5.5,
+      1.0333333333333332,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_metalfstylecan_a01",
+    "origin": "collected",
+    "position": [
+      5.5,
+      1.6222222222222227,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  },
+  {
+    "asset": "collected_vomp_fork_small",
+    "origin": "collected",
+    "position": [
+      5.5,
+      2.2111111111111112,
+      2.08
+    ],
+    "scale": 1.0,
+    "native_unit": 1.0
+  }
+]

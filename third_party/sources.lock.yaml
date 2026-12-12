@@ -1,0 +1,12 @@
+artisan:
+  commit: ad322b5b31e50bdb84155520f09622c00c6056c3
+  url: https://github.com/physicalvision/Artisan.git
+bigym2:
+  commit: ec32fdef98d065f9e773c6d6fd0a294fa0306673
+  url: https://github.com/swirl-uk/BiGym2.git
+robolab:
+  commit: 4561ed209c5ecc361829c923f50d9c455bb2c429
+  url: https://github.com/NVlabs/RoboLab.git
+scenesmith:
+  commit: 67cc408fd38334b4a926efef45e284302ed5055b
+  url: https://github.com/nepfaff/scenesmith.git

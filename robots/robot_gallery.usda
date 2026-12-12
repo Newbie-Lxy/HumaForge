@@ -1,0 +1,650 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def "Looks"
+    {
+        def Material "floor"
+        {
+            token outputs:surface.connect = </World/Looks/floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.78, 0.8, 0.82)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.6
+                token outputs:surface
+            }
+        }
+
+        def Material "bench"
+        {
+            token outputs:surface.connect = </World/Looks/bench/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.8, 0.83, 0.84)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+
+        def Material "legs"
+        {
+            token outputs:surface.connect = </World/Looks/legs/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.11, 0.14, 0.17)
+                float inputs:metallic = 0.6
+                float inputs:roughness = 0.3
+                token outputs:surface
+            }
+        }
+    }
+
+    def Cube "Floor" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/floor>
+        double size = 1
+        float3 xformOp:scale = (200, 200, 0.15)
+        double3 xformOp:translate = (0, 0, -0.08)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "ArmWorkbench" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/bench>
+        double size = 1
+        float3 xformOp:scale = (7.3, 1.1, 0.1)
+        double3 xformOp:translate = (0, -0.1, 0.6)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Legm3_4" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/legs>
+        double size = 1
+        float3 xformOp:scale = (0.08, 0.8, 0.58)
+        double3 xformOp:translate = (-3.4, -0.1, 0.29)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Legm1_1" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/legs>
+        double size = 1
+        float3 xformOp:scale = (0.08, 0.8, 0.58)
+        double3 xformOp:translate = (-1.1, -0.1, 0.29)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Leg1_1" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/legs>
+        double size = 1
+        float3 xformOp:scale = (0.08, 0.8, 0.58)
+        double3 xformOp:translate = (1.1, -0.1, 0.29)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Leg3_4" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/legs>
+        double size = 1
+        float3 xformOp:scale = (0.08, 0.8, 0.58)
+        double3 xformOp:translate = (3.4, -0.1, 0.29)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "HandWorkbench" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/bench>
+        double size = 1
+        float3 xformOp:scale = (2.15, 0.62, 0.08)
+        double3 xformOp:translate = (1.55, -2.5, 0.43)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "HandLeg0_62" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/legs>
+        double size = 1
+        float3 xformOp:scale = (0.07, 0.45, 0.4)
+        double3 xformOp:translate = (0.62, -2.5, 0.2)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "HandLeg2_48" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/legs>
+        double size = 1
+        float3 xformOp:scale = (0.07, 0.45, 0.4)
+        double3 xformOp:translate = (2.48, -2.5, 0.2)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "BerkeleyBench" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/bench>
+        double size = 1
+        float3 xformOp:scale = (0.7, 0.65, 0.06)
+        double3 xformOp:translate = (-3.55, 1.8, 0.35)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "BerkeleyLegm3_8" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/legs>
+        double size = 1
+        float3 xformOp:scale = (0.06, 0.5, 0.32)
+        double3 xformOp:translate = (-3.8, 1.8, 0.16)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "BerkeleyLegm3_3" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/legs>
+        double size = 1
+        float3 xformOp:scale = (0.06, 0.5, 0.32)
+        double3 xformOp:translate = (-3.3, 1.8, 0.16)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "CompactRobotBench" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/bench>
+        double size = 1
+        float3 xformOp:scale = (0.8, 0.65, 0.06)
+        double3 xformOp:translate = (3.35, 1.7, 0.35)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "SmallLeg3_03" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/legs>
+        double size = 1
+        float3 xformOp:scale = (0.06, 0.5, 0.32)
+        double3 xformOp:translate = (3.03, 1.7, 0.16)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "SmallLeg3_67" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/legs>
+        double size = 1
+        float3 xformOp:scale = (0.06, 0.5, 0.32)
+        double3 xformOp:translate = (3.67, 1.7, 0.16)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def "Robots"
+    {
+        def Xform "unitree_g1"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (2.2, 1.8, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_unitree_g1_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0.03489445522427559, -0.000005155801773071289, 0.0022728964686393738)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "unitree_h1"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (0, 1.85, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_unitree_h1_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0.11602494493126869, -0, -0.0157999899238348)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "apptronik_apollo"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (1.1, 1.85, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_apptronik_apollo_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0.012448713183403015, -0.0013373196125030518, 0.010383577086031437)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "pal_talos"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (-1.15, 1.85, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_pal_talos_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0.11705338209867477, -0, 0.0027957663405686617)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "booster_t1"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (-2.25, 1.8, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_booster_t1_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0.05481048859655857, -0, 0.0018526355270296335)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "berkeley_humanoid"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (-3.55, 1.8, 0.38)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_berkeley_humanoid_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0.016026202589273453, -0, 0.0029864171519875526)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "robotis_op3"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (3.35, 1.7, 0.38)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_robotis_op3_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (0.016750000417232513, -0, -0.02084999904036522)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "google_robot"
+        {
+            float xformOp:rotateZ = -70
+            double3 xformOp:translate = (-4.5, 0.65, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_google_robot_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (0.10360999405384064, 0.11970115453004837, 0.002153001492843032)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "hello_robot_stretch_3"
+        {
+            float xformOp:rotateZ = -65
+            double3 xformOp:translate = (-4.6, -1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_hello_robot_stretch_3_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (0.1128580030053854, 0.1250099316239357, -0.000019000983229489066)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "pal_tiago_dual"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (4.65, 1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_pal_tiago_dual_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0, -0, -0.0003438415878918022)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "rainbow_robotics_rby1"
+        {
+            float xformOp:rotateZ = -110
+            double3 xformOp:translate = (4.45, -0.8, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_rainbow_robotics_rby1_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (0.0033300071954727173, -0, -6.372440075619323e-11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "anybotics_anymal_c"
+        {
+            float xformOp:rotateZ = -65
+            double3 xformOp:translate = (-2.7, -2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_anybotics_anymal_c_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0, -0, 0.0118789067491889)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "boston_dynamics_spot"
+        {
+            float xformOp:rotateZ = -65
+            double3 xformOp:translate = (-1.25, -2.1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_boston_dynamics_spot_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (0.0825730711221695, 0.000024996697902679443, 0.0021339512895792723)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "unitree_go2"
+        {
+            float xformOp:rotateZ = -65
+            double3 xformOp:translate = (0, -2.1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_unitree_go2_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (0.025553882122039795, -0, 0.01856246590614319)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "franka_emika_panda"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (-2.85, -0.1, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_franka_emika_panda_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0.250491738319397, -0.0002714991569519043, 2.8501891957688485e-9)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "rethink_robotics_sawyer"
+        {
+            float xformOp:rotateZ = -85
+            double3 xformOp:translate = (-1.65, -0.1, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_rethink_robotics_sawyer_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0.19510329514741898, -0.05889900028705597, 1.796420012745159e-9)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "universal_robots_ur5e"
+        {
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (-0.45, -0.1, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_universal_robots_ur5e_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (0.06716550141572952, -0.23000860214233398, 9.021622893179426e-10)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "kuka_iiwa_14"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (0.75, -0.1, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_kuka_iiwa_14_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0.27805177867412567, -0.005361501127481461, 3.7402463348712445e-9)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "kinova_gen3"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (1.9, -0.1, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_kinova_gen3_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0.20660346746444702, 0.003125244751572609, 3.6110483492279855e-9)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "agilex_piper"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (3, -0.1, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_agilex_piper_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (-0.22584834322333336, -0.0014143846929073334, 2.124118880786341e-9)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "shadow_hand"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (0.85, -2.5, 0.47)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_shadow_hand_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, -90, 0)
+                double3 xformOp:translate = (-0.000026863068342208862, 0.022971555590629578, -0.0001405997609253823)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "wonik_allegro"
+        {
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (1.48, -2.5, 0.47)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_wonik_allegro_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (-90, 0, 0)
+                double3 xformOp:translate = (-0.025067828595638275, 0.008750000037252903, 0.06774971634149551)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "leap_hand"
+        {
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (2, -2.5, 0.47)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_leap_hand_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (-90, 0, 0)
+                double3 xformOp:translate = (-0.015408460050821304, -0.10729656368494034, 0.10079286247491835)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+
+        def Xform "bitcraze_crazyflie_2"
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (2.37, -2.5, 0.47)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Model" (
+                prepend references = @models/native_bitcraze_crazyflie_2_pbr.usdc@
+            )
+            {
+                float3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:translate = (0.0019589997828006744, 0.00249599851667881, -0.0874829962849617)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+            }
+        }
+    }
+
+    def Camera "Camera"
+    {
+        float2 clippingRange = (0.1, 250)
+        float focalLength = 48
+        float horizontalAperture = 36
+        float verticalAperture = 15
+        matrix4d xformOp:transform = ( (1, 0, -0, 0), (0, 0.45052728593060415, 0.8927626586232218, 0), (0, -0.8927626586232218, 0.45052728593060415, 0), (0, -15.999999999999996, 8.699999999999998, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def DomeLight "Dome"
+    {
+        color3f inputs:color = (0.88, 0.93, 1)
+        float inputs:intensity = 350
+    }
+
+    def RectLight "Key"
+    {
+        float inputs:height = 5
+        float inputs:intensity = 1800
+        float inputs:width = 6
+        matrix4d xformOp:transform = ( (0.8479983040050879, -2.7755575615628914e-17, 0.5299989400031799, -0), (-0.2481947436801579, 0.8835732875013622, 0.3971115898882527, 0), (-0.4682929057908469, -0.4682929057908469, 0.7492686492653552, 0), (-5, -4.999999999999999, 8, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def RectLight "Fill"
+    {
+        float inputs:height = 4
+        float inputs:intensity = 1200
+        float inputs:width = 5
+        matrix4d xformOp:transform = ( (0.6401843996644799, -6.938893903907228e-18, -0.7682212795973759, 0), (0.09756420007311559, 0.9919027007433417, 0.08130350006092964, -0), (0.762000762001143, -0.12700012700019048, 0.6350006350009523, 0), (6, -1, 6, 0.9999999999999999) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def RectLight "Back"
+    {
+        float inputs:height = 3
+        float inputs:intensity = 1800
+        float inputs:width = 7
+        matrix4d xformOp:transform = ( (1, 0, 0, -0), (0, 0.7682212795973759, -0.6401843996644798, 0), (0, 0.6401843996644798, 0.7682212795973759, -0), (0, 5.000000000000001, 7, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+

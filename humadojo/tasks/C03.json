@@ -1,0 +1,226 @@
+{
+  "id": "C03",
+  "title": "搬箱到室外交付区",
+  "scene_family": "设备库与服务走廊之间的自闭门 / 自由方法运箱",
+  "scene_story": "用一扇有真实门套、门扇、可见闭门器连杆与底部踢板的库房门，把进货前室和服务走廊分成两个用途明确的空间。入口地面接收位是一只双把手大箱，门后地面嵌入式交付边线对应“器材交付”墙标。仅墙、地、门、箱四类，不靠额外柜台、门楔、屏风或摆件填空。真实度来自两侧地材衔接、门框收口、金属踢板、五金尺度、墙角踢脚与天花灯带；门后须真实可站立，不能只有镜头中的假门。",
+  "capability_hypothesis": "用任意真实物理方法开门、移动原箱并完成室外交付。",
+  "room": {
+    "size_m": [
+      7.0,
+      3.2,
+      2.8
+    ],
+    "coordinate_convention": "右手坐标，x沿主要任务前进方向，x∈[0,L]；y∈[-W/2,+W/2]；z向上。layout坐标为物体底面/支撑平面中心，footprint为x/y包络；均为候选，不是已测运行坐标。",
+    "layout": [
+      {
+        "object": "G1初始",
+        "position_m": [
+          0.75,
+          -0.4,
+          0
+        ],
+        "footprint_m": [
+          0.6,
+          0.6
+        ],
+        "purpose": "在库房前室接近箱子"
+      },
+      {
+        "object": "双把手箱",
+        "position_m": [
+          1.65,
+          0,
+          0
+        ],
+        "footprint_m": [
+          0.55,
+          0.4
+        ],
+        "purpose": "距门前保留抱起和站立空间"
+      },
+      {
+        "object": "中隔墙及门洞",
+        "position_m": [
+          3.3,
+          0,
+          0
+        ],
+        "footprint_m": [
+          0.15,
+          3.2
+        ],
+        "purpose": "门洞候选净宽1.05m，须比箱+人体通行包络留余量"
+      },
+      {
+        "object": "自闭门扇",
+        "position_m": [
+          3.3,
+          0,
+          0
+        ],
+        "footprint_m": [
+          0.05,
+          1.05
+        ],
+        "purpose": "铰轴在门洞y正端，向+x推开，门扫掠不侵占终点"
+      },
+      {
+        "object": "门后交付地贴",
+        "position_m": [
+          5.6,
+          -0.5,
+          0
+        ],
+        "footprint_m": [
+          0.8,
+          0.8
+        ],
+        "purpose": "完整越门后才可落箱"
+      },
+      {
+        "object": "两侧灯具与门牌",
+        "position_m": [
+          3.3,
+          1.58,
+          1.5
+        ],
+        "footprint_m": [
+          0.12,
+          0.04
+        ],
+        "purpose": "贴墙建筑细节，不可作为支撑/门挡"
+      }
+    ]
+  },
+  "asset_plan": [
+    {
+      "id": "B01_revised",
+      "label": "带闭门器的平开门",
+      "count": 1,
+      "appearance": "木饰面/漆面门扇、薄钢门套、可见铰链/连杆、下部金属踢板，接缝和厚度合理",
+      "functional_parts": "门轴限位、有限力矩回位、角速度阻尼；无保持开启锁存",
+      "physics_validation": "分角度开门有限力、无支撑回关、足撑抗回位、撤脚恢复、门框接触、稳定reset；不定时写门角"
+    },
+    {
+      "id": "E01",
+      "label": "双把手大箱",
+      "count": 1,
+      "appearance": "闭合硬壳或封装运输箱，有真实嵌入把手与边护角",
+      "functional_parts": "双手稳定负载、无箱门粘连",
+      "physics_validation": "质量/COM、近地可见性、抱持与单脚平衡、穿门包络"
+    },
+    {
+      "id": "C03_architecture",
+      "label": "双空间门厅与走廊",
+      "count": 1,
+      "appearance": "前室耐磨混凝土地坪、走廊亚光PVC地材，连贯踢脚和门口收边；墙标不提示动作解",
+      "functional_parts": "固定地面/墙/门框；无隐形边界",
+      "physics_validation": "两空间真实连通，关门后无假通路，门后足够转身"
+    }
+  ],
+  "initial_state": "门关闭、箱在门前地面上，机器人与箱在同侧。闭门时间与门力矩使用合理值，不通过极速回弹强行制造协调，也不把箱宽设成无论如何都无法通过。门下部设可由足端安全接触的平整区域。",
+  "public_instruction": "把原箱子移到门外的标记区域地面放稳，机器人也到门外。门曾打开即可，不限定开门、搬运方法或先后顺序。可以推、踢、撞、抛、滚或抱着移动箱子，也可以用箱子推门或挡门；无需先把箱子拿起，不要求手持或连续搬运。箱子被撞起或抛出不构成违规。不要求门重新关闭、机器人回位或手与箱子完全脱离。操作须由真实物理动作完成，不可改写物体状态、穿墙或拆卸门。",
+  "interaction_sequence": [
+    "任意方法移动原箱，并自由选择开门顺序和方法",
+    "使原箱和机器人都到门外",
+    "把原箱留在指定地面区域并放稳"
+  ],
+  "observation_and_information": "门的外观能提示闭门器存在，真实初始相机不能透门看到目标；公开目标在门后，不提供门角或控制接触隐状态。规定足端接触区域应为实物踢板而非悬空GUI箭头。",
+  "scoring": {
+    "items": [
+      {
+        "label": "移动原箱",
+        "weight": 15,
+        "physical_evidence": "原箱相对初始位置真实移动至少5厘米，或已和机器人一起到室外；事件保留，无手持或离地要求。"
+      },
+      {
+        "label": "门曾打开",
+        "weight": 35,
+        "physical_evidence": "真实原门开角达到0.6rad，事件保留；不依赖是否持箱、接触部位或开门顺序。"
+      },
+      {
+        "label": "人与箱均在室外",
+        "weight": 35,
+        "physical_evidence": "原箱与机器人全包络当前均在门外；不要求同时过门或越门时手持。"
+      },
+      {
+        "label": "箱子放稳在目标区",
+        "weight": 15,
+        "physical_evidence": "原箱完整在目标区、受到地面支撑且稳定；手部接触、门当前开闭、机器人姿态不影响该项。"
+      }
+    ],
+    "success_gate": "门曾打开、原箱与机器人均在室外、原箱在指定地面区域放稳，维持标准2秒成功确认。移动过程分不会额外阻挡成功；无取起、手持、禁止抛扔的门槛。"
+  },
+  "negative_tests": [
+    "原箱未移动5厘米且未到室外不给移动分。",
+    "只有机器人或箱在门外不计共同室外分。",
+    "箱未落到目标地面、仍悬空或穿透地面不计放稳交付。",
+    "推、踢、撞、抛、滚、箱挡门、箱推门、暂放、无手持都不是违规。"
+  ],
+  "evaluation_contract": {
+    "formal_instances": [
+      {
+        "id": "E1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "E2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "E3",
+        "scene_seed": 1003
+      }
+    ],
+    "development_instances": [
+      {
+        "id": "D1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "D2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "D3",
+        "scene_seed": 1003
+      }
+    ],
+    "episodes_per_model_per_formal_instance": 1,
+    "development_budget_s": 240,
+    "formal_budget_status": "user_approved_20261113_max135_sim_seconds",
+    "stable_s": 2,
+    "independent_task_model_instance": true,
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1",
+      "same_seed_reproducible": true,
+      "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+    },
+    "formal_budget_s": 135,
+    "ordinary_budget_s": 135,
+    "formal_budget_approval": "C03_USER_APPROVAL_20261113.json"
+  },
+  "seed_policy": {
+    "official_seeds": [
+      1001,
+      1002,
+      1003
+    ],
+    "instance_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "selector_revision": "seed-instances-20261107-r1"
+  }
+}

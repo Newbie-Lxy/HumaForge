@@ -1,0 +1,797 @@
+{
+  "task_id": "U03",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "U03",
+    "title": "铺设两块斜木板让载货车上、下高台",
+    "scene_family": "设施运输｜临时抬高平台通行",
+    "scene_story": "后勤设备间的一段抬高检修平台横在规定运输通道上，平台有明显的水平长度及两个竖直落差。两块真实可搬木板存放在入口支架，机器人用它们分别搭上坡与下坡，让载货车通过。场景体现临时通行工具的用途，不再做窄门槛上一块弧形桥。",
+    "capability_hypothesis": "工具部署与接触结构改变可达性；成功要证明车轮实际借助两板完成低→高→低，非车质心到终点。",
+    "room": {
+      "size_m": [
+        9.2,
+        3.2,
+        2.8
+      ],
+      "coordinate_convention": "右手系x向前，y左，z上；房间包围盒x=[0,L],y=[-W/2,W/2]；layout位置为底面中心。数值是设计候选，不是实测冻结值。",
+      "layout": [
+        {
+          "object": "载货车起点",
+          "position_m": [
+            0.9,
+            0,
+            0
+          ],
+          "footprint_m": [
+            1.0,
+            0.7
+          ],
+          "purpose": "G1在把手可接近侧"
+        },
+        {
+          "object": "两块板的存放架",
+          "position_m": [
+            1.1,
+            -1.1,
+            0
+          ],
+          "footprint_m": [
+            1.5,
+            0.6
+          ],
+          "purpose": "两块初始均未铺，防倒支架可正常取板"
+        },
+        {
+          "object": "高台",
+          "position_m": [
+            4.45,
+            0,
+            0
+          ],
+          "footprint_m": [
+            2.2,
+            3.2
+          ],
+          "purpose": "候选高.25m，跨通道横贯防绕行"
+        },
+        {
+          "object": "入口斜板部署区",
+          "position_m": [
+            2.7,
+            0,
+            0
+          ],
+          "footprint_m": [
+            1.4,
+            0.8
+          ],
+          "purpose": "仅设计位置标识，无初始预铺实体"
+        },
+        {
+          "object": "出口斜板部署区",
+          "position_m": [
+            6.2,
+            0,
+            0
+          ],
+          "footprint_m": [
+            1.4,
+            0.8
+          ],
+          "purpose": "高端真实搭接平台"
+        },
+        {
+          "object": "最终停车区",
+          "position_m": [
+            8.1,
+            0,
+            0
+          ],
+          "footprint_m": [
+            1.4,
+            1.1
+          ],
+          "purpose": "出口低地面，整车稳定"
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "raised_platform",
+        "label": "完整抬高水平检修平台",
+        "count": 1,
+        "appearance": "真实平台侧面、顶面和边缘构造；候选混凝土或钢骨铺面，接于通道侧墙",
+        "functional_parts": "高度候选.20–.30m，水平段大于整车轴距与车体纵向包络加调节余量",
+        "physics_validation": "不能只渲染高台而地面碰撞仍平；没有内置坡面"
+      },
+      {
+        "id": "ramp_boards",
+        "label": "两块独立木质斜板",
+        "count": 2,
+        "appearance": "木层端面、正常厚度与有限倒角，可见支承搭接，不能用纯色无限薄平面",
+        "functional_parts": "每块足宽覆盖车轮轨迹，长度/厚度/质量需与轮径/底盘/G1搬运共同验证；不焊死",
+        "physics_validation": "有限载荷下防滑移/翘板、上下端过渡、坡顶车底净空；不采用无限摩擦"
+      },
+      {
+        "id": "cart_load",
+        "label": "有把手的真实轮系平台车与载荷箱",
+        "count": 1,
+        "appearance": "车轮轮叉、把手、正常箱体，载荷固定方式如原题披露",
+        "functional_parts": "刹车初始释放，载荷与车连接但不与世界连接",
+        "physics_validation": "等效轮径轴距质量有限牵引先过两坡，之后G1测试"
+      },
+      {
+        "id": "service_shell",
+        "label": "设备运输通道与板存放架",
+        "count": 1,
+        "appearance": "适度使用痕迹、真实墙地收口、工作灯，不放额外路障",
+        "functional_parts": "平台占整通道宽，机器人自己运送出口板的路径必须存在",
+        "physics_validation": "无隐藏挡墙/看不见捷径封堵"
+      }
+    ],
+    "initial_state": "两块板初始都在入口侧支架未铺；G1、载货车位于入口低地面。0.25m台高、2.2m台长、1.4m板部署投影是设计候选，不是冻结尺寸；高端重叠长度与坡顶车底过渡须实际求解。机器人可先铺入口板，再运第二板过台部署出口，顺序不强制。",
+    "public_instruction": "取来两块木板，分别搭成高台入口和出口的稳定斜坡，让载货车沿板上台、通过台面、再沿另一块板下台，停到目标框并松手稳定2秒。载荷全程留在车上，不要抬车、卸载或绕板硬拖；允许重铺和倒车调整。",
+    "interaction_sequence": [
+      "测视两侧落差、取一块板先形成合法入口通路",
+      "通过合理自身移动将第二板布置到出口；可调整顺序但对应车轮进板前必须支承有效",
+      "有限推/牵引让所有轮组沿入口板上台，再经出口板下台",
+      "载货车到终点松手稳定，板可留原位"
+    ],
+    "observation_and_information": "机器人起初只能看到入口侧和平台；允许走动观察出口，不把全台几何、轮接触答案或自动铺板动作发给策略。",
+    "scoring": {
+      "items": [
+        {
+          "label": "入口板有效部署",
+          "weight": 15,
+          "physical_evidence": "真实两端支撑、方向和轮迹覆盖；合法通过前失稳回退，通过后可锁存。"
+        },
+        {
+          "label": "出口板有效部署",
+          "weight": 15,
+          "physical_evidence": "同上，对应另一块板；不能一块板同一时刻冒充两侧。"
+        },
+        {
+          "label": "经入口板上台",
+          "weight": 25,
+          "physical_evidence": "两轮组各12.5，整组实际低地→板→平台，ID固定且方向连续。"
+        },
+        {
+          "label": "经出口板下台",
+          "weight": 25,
+          "physical_evidence": "已合法上台的对应轮组各12.5，平台→板→低地，载荷保留。"
+        },
+        {
+          "label": "到框释放稳定",
+          "weight": 20,
+          "physical_evidence": "全车/载荷目标内、完整合法上下台、松把、正常姿态与速度连续2秒。"
+        }
+      ],
+      "success_gate": "完整合法双板轮行链、箱留车、全车到框松手2秒；抬车、卸载、绕板硬拖、直接放终点不成功。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "negative_tests": [
+      "只铺入口不铺出口",
+      "板悬空或滑移却按几何位置计支承",
+      "只前轮上台或全部上台但不下台",
+      "抬车/卸载/绕板硬拖",
+      "只碰板后跳到终点",
+      "反复倒车累加进度",
+      "倒车纠正被误判失败",
+      "最终手扶车辆且稳定不足2秒"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 300,
+      "formal_budget_status": "两块板+长平台改变动作量；300s仅旧开发起点，必须重新标定后冻结，不能直接当正式时限。",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    9.2,
+    3.2,
+    2.8
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        9.2,
+        3.2,
+        0.12
+      ],
+      "pos": [
+        4.6,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        9.479999999999999,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        4.6,
+        -1.6700000000000002,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        9.2,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        4.6,
+        -1.5870000000000002,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        9.479999999999999,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        4.6,
+        1.6700000000000002,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        9.2,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        4.6,
+        1.5870000000000002,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        3.2,
+        2.8
+      ],
+      "pos": [
+        9.27,
+        0,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        3.2,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        3.2,
+        0.6999999999999997
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        0.9000000000000001,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.15,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        0.9000000000000001,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.15,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        9.479999999999999,
+        3.4800000000000004,
+        0.1
+      ],
+      "pos": [
+        4.6,
+        0,
+        2.8499999999999996
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.5333333333333332,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.5333333333333332,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        4.6,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        4.6,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_2",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        7.666666666666667,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_2",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        7.666666666666667,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "raised_platform",
+      "size": [
+        2.2,
+        3.2,
+        0.25
+      ],
+      "pos": [
+        4.45,
+        0,
+        0.125
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "parking_0_m1",
+      "size": [
+        1.4,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        8.1,
+        -0.55,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "parking_0_1",
+      "size": [
+        1.4,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        8.1,
+        0.55,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "parking_1_m1",
+      "size": [
+        0.012,
+        1.1,
+        0.001
+      ],
+      "pos": [
+        7.3999999999999995,
+        0,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "parking_1_1",
+      "size": [
+        0.012,
+        1.1,
+        0.001
+      ],
+      "pos": [
+        8.799999999999999,
+        0,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "cart",
+      "asset": "cart_loaded",
+      "pos": [
+        1.35,
+        0,
+        0.004
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "articulation",
+      "joints": {}
+    },
+    {
+      "name": "board_storage",
+      "asset": "support",
+      "pos": [
+        1.1,
+        -1.1,
+        0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "bridge_0",
+      "asset": "bridge_board_mass1p6_20261106",
+      "pos": [
+        0.95,
+        -1.1,
+        0.454
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "bridge_1",
+      "asset": "bridge_board_mass1p6_20261106",
+      "pos": [
+        1.25,
+        -1.1,
+        0.48
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    }
+  ],
+  "marks": [
+    {
+      "name": "parking",
+      "xy": [
+        8.1,
+        0
+      ],
+      "size": [
+        1.4,
+        1.1
+      ],
+      "z": 0.003
+    }
+  ],
+  "labels": [],
+  "robot": [
+    0.45,
+    0.65,
+    0.793
+  ],
+  "robot_yaw": -0.4,
+  "cameras": {
+    "overview": [
+      [
+        2.3,
+        -1.656,
+        10.12
+      ],
+      [
+        4.6,
+        0,
+        0.4
+      ]
+    ],
+    "layout": [
+      [
+        4.6,
+        -0.001,
+        11.959999999999999
+      ],
+      [
+        4.6,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        2.3,
+        -1.46,
+        1.8
+      ],
+      [
+        4.45,
+        0,
+        0.2
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": true,
+  "indoor_length": 9.2,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [],
+  "camera_focal_length": 13.2,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}

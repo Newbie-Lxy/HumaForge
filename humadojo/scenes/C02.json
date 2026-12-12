@@ -1,0 +1,716 @@
+{
+  "task_id": "C02",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "C02",
+    "title": "收集两件垃圾并脚踏开桶倾倒",
+    "scene_family": "园区茶水间后勤清理 / 持盘脚踏倾倒",
+    "scene_story": "任务位于茶水间邻接的清洁整理角，而不是空大厅。墙边固定工作台下两件饮料/食品包装刚体散落，低层托盘位与一只脚踏桶构成“先集中再倾倒”的操作关系。只保留与这条工作流有关的台体、托盘存放层、垃圾桶、两件目标；墙上贴分类图标和清洁区标识，不增加第二桶、额外垃圾或遮挡物。垃圾必须从形状就能分辨纸盒、塑料瓶，不能两件只是不同颜色方块。",
+    "capability_hypothesis": "考查有载双手容器、单足踏板与另一脚支撑同时协调，垃圾身份守恒与落料时序是真正区别于单手投垃圾的证据。",
+    "room": {
+      "size_m": [
+        4.8,
+        4.0,
+        2.8
+      ],
+      "coordinate_convention": "右手坐标，x沿主要任务前进方向，x∈[0,L]；y∈[-W/2,+W/2]；z向上。layout坐标为物体底面/支撑平面中心，footprint为x/y包络；均为候选，不是已测运行坐标。",
+      "layout": [
+        {
+          "object": "G1初始",
+          "position_m": [
+            0.75,
+            0,
+            0
+          ],
+          "footprint_m": [
+            0.6,
+            0.6
+          ],
+          "purpose": "面向垃圾与托盘"
+        },
+        {
+          "object": "固定整理工作台",
+          "position_m": [
+            2.1,
+            1.55,
+            0
+          ],
+          "footprint_m": [
+            1.5,
+            0.65
+          ],
+          "purpose": "解释垃圾来源，台下前侧目标可见"
+        },
+        {
+          "object": "浅托盘低架",
+          "position_m": [
+            1.1,
+            -1.4,
+            0
+          ],
+          "footprint_m": [
+            0.7,
+            0.5
+          ],
+          "purpose": "唯一托盘归位面"
+        },
+        {
+          "object": "脚踏垃圾桶",
+          "position_m": [
+            3.95,
+            -0.8,
+            0
+          ],
+          "footprint_m": [
+            0.52,
+            0.45
+          ],
+          "purpose": "踏板朝向房间中部，侧前方有单脚支撑空间"
+        },
+        {
+          "object": "纸饮料盒",
+          "position_m": [
+            1.8,
+            0.95,
+            0
+          ],
+          "footprint_m": [
+            0.09,
+            0.07
+          ],
+          "purpose": "纸盒有折口与接缝"
+        },
+        {
+          "object": "PET瓶",
+          "position_m": [
+            2.45,
+            0.75,
+            0
+          ],
+          "footprint_m": [
+            0.22,
+            0.07
+          ],
+          "purpose": "横卧但不滚入台后"
+        },
+        {
+          "object": "金属罐",
+          "position_m": [
+            2.85,
+            1.1,
+            0
+          ],
+          "footprint_m": [
+            0.08,
+            0.08
+          ],
+          "purpose": "独立稳定可拾取"
+        },
+        {
+          "object": "倾倒操作区",
+          "position_m": [
+            3.2,
+            -0.55,
+            0
+          ],
+          "footprint_m": [
+            1.2,
+            1.2
+          ],
+          "purpose": "不放额外障碍，容器到桶口转移可达"
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "A01",
+        "label": "松脚回盖脚踏桶",
+        "count": 1,
+        "appearance": "塑料或拉丝金属桶体、独立盖、铰链、踏板、底座；内外材质一致",
+        "functional_parts": "踏板行程—连杆—盖角真实因果，无锁开",
+        "physics_validation": "测桶口净空/开盖角/踏板反力/回盖、桶不倾倒；内腔碰撞不能被填实"
+      },
+      {
+        "id": "E08",
+        "label": "双手浅托盘",
+        "count": 1,
+        "appearance": "聚丙烯或亚光不锈钢，浅边、把手/握持边有实物结构",
+        "functional_parts": "底面承托+侧边挡料，能真实倾倒",
+        "physics_validation": "两件容量、摩擦、倾倒角、碰撞厚度与手持踩踏可达"
+      },
+      {
+        "id": "C02_carton",
+        "label": "废饮料纸盒",
+        "count": 1,
+        "appearance": "印刷标签、折口、纸板压痕，和塑料/金属有明显材质差",
+        "functional_parts": "保持刚体，不虚称柔性纸",
+        "physics_validation": "实际质量/COM/抓握/桶口通过；未验证空盒不得标空盒重量"
+      },
+      {
+        "id": "C02_bottle",
+        "label": "废PET饮料瓶",
+        "count": 1,
+        "appearance": "肩部、瓶底、螺口和印刷标签，透明层次不能全黑",
+        "functional_parts": "刚体瓶，不虚称挤压变形",
+        "physics_validation": "抓握、稳定接触、内外视觉与碰撞一致"
+      },
+      {
+        "id": "C02_fixture",
+        "label": "整理台与低架",
+        "count": 1,
+        "appearance": "台面耐磨层、边封、柜体踢脚、托盘位铭牌",
+        "functional_parts": "只提供任务已允许的存放支撑",
+        "physics_validation": "不挡垃圾、机器人或踏板，台板非悬浮"
+      }
+    ],
+    "initial_state": "桶盖关闭、桶内空、踏板自由；两件杂物在地面，托盘为空。托盘在端持位置允许一脚踩踏且另一脚稳定支撑；桶口足够让正常倾倒通过。刚体数与ID在回合开始冻结。",
+    "public_instruction": "把地上的两件垃圾（饮料纸盒、塑料瓶）收进托盘，端到垃圾桶旁，用脚踩开桶盖，将两件垃圾从托盘倒入桶内。可以分批处理；松脚关盖，把空托盘放回原处并松手，保持2秒。",
+    "interaction_sequence": [
+      "收集两件垃圾到托盘",
+      "脚踏开盖并倾倒，可分批",
+      "关盖、空盘归位、释放稳定"
+    ],
+    "observation_and_information": "两种目标在起点有可观察途径，不利用大遮挡把本题变搜寻题。机载图像看不到桶内时策略仍按实际视觉判断；裁判内部体积/ID不能作为观察答案。",
+    "scoring": {
+      "items": [
+        {
+          "label": "收集垃圾",
+          "weight": 25,
+          "physical_evidence": "每件原始垃圾经手部操作进入托盘，按完成件数/2计分。"
+        },
+        {
+          "label": "脚踏开盖",
+          "weight": 20,
+          "physical_evidence": "端持有载托盘时实际用脚踩开桶盖。"
+        },
+        {
+          "label": "倾倒入桶",
+          "weight": 40,
+          "physical_evidence": "每件先装盘，再在脚踏开盖时由托盘倾倒经桶口进入且当前仍在桶内，按合法件数/2计分。"
+        },
+        {
+          "label": "恢复收纳",
+          "weight": 15,
+          "physical_evidence": "两件合法入桶，桶盖关闭，空托盘归位并松手、机器人受控站稳2秒。"
+        }
+      ],
+      "success_gate": "两件原始垃圾都经托盘合法倒入桶内，桶盖关闭、空托盘归位并释放，受控稳定2秒。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "negative_tests": [
+      "只收集一件不得完成。",
+      "直接用手投桶不能代替托盘倾倒。",
+      "不存在第三件垃圾或第三件评分要求。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 240,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    4.8,
+    4.0,
+    2.8
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        4.8,
+        4.0,
+        0.12
+      ],
+      "pos": [
+        2.4,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        5.08,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        2.4,
+        -2.07,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        4.8,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        2.4,
+        -1.987,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        5.08,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        2.4,
+        2.07,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        4.8,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        2.4,
+        1.987,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        4.0,
+        2.8
+      ],
+      "pos": [
+        4.87,
+        0,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        4.0,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        4.0,
+        0.6999999999999997
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        1.3,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.35,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        1.3,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.35,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        5.08,
+        4.28,
+        0.1
+      ],
+      "pos": [
+        2.4,
+        0,
+        2.8499999999999996
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.2,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.2,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        3.5999999999999996,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        3.5999999999999996,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "worktable",
+      "asset": "worktable",
+      "pos": [
+        2.1,
+        1.55,
+        0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "tray_rack",
+      "asset": "tray_rack",
+      "pos": [
+        1.1,
+        -1.4,
+        0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "tray",
+      "asset": "tray",
+      "pos": [
+        1.1,
+        -1.4,
+        0.446
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "pedal_bin",
+      "asset": "pedal_bin",
+      "pos": [
+        3.95,
+        -0.8,
+        0.004
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "articulation",
+      "joints": {}
+    },
+    {
+      "name": "carton",
+      "asset": "waste_carton",
+      "pos": [
+        1.8,
+        0.95,
+        0.004
+      ],
+      "yaw": 0.4,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "bottle",
+      "asset": "waste_bottle",
+      "pos": [
+        2.45,
+        0.75,
+        0.004
+      ],
+      "yaw": -0.4,
+      "kind": "rigid",
+      "joints": {}
+    }
+  ],
+  "marks": [],
+  "labels": [],
+  "robot": [
+    0.75,
+    0,
+    0.793
+  ],
+  "robot_yaw": 0.25,
+  "cameras": {
+    "overview": [
+      [
+        0.16,
+        -1.84,
+        2.5999999999999996
+      ],
+      [
+        2.304,
+        0,
+        0.55
+      ]
+    ],
+    "layout": [
+      [
+        2.4,
+        -0.001,
+        6.24
+      ],
+      [
+        2.4,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        2.7,
+        -1.65,
+        1.15
+      ],
+      [
+        3.9,
+        -0.8,
+        0.52
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 4.8,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [],
+  "camera_focal_length": 13.2,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "waste_names": [
+    "carton",
+    "bottle"
+  ],
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}

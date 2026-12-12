@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "required": [
+    "artifacts",
+    "next_jobs",
+    "rationale",
+    "unmapped_requirements"
+  ],
+  "properties": {
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "content"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "content": {
+            "type": "object"
+          },
+          "inputs": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "next_jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "objective"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "intent",
+              "scene_resources",
+              "task",
+              "scoring_validation",
+              "review"
+            ]
+          },
+          "objective": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "unmapped_requirements": {
+      "type": "array"
+    },
+    "tool_requests": {
+      "type": "array"
+    },
+    "locks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

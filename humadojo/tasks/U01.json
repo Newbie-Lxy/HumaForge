@@ -1,0 +1,229 @@
+{
+  "id": "U01",
+  "title": "访客中心寄存区：展开拉杆拖行李箱并恢复收纳形态",
+  "scene_family": "访客中心行李寄存前厅",
+  "scene_story": "访客中心入口地垫旁有一只已关闭的硬壳箱，需要移至固定寄存柜旁的行李停放位，并收起拉杆给走道留出空间。整段是低强度开阔转运，不是机场障碍赛。寄存柜门缝、柜体编号（不作为新推理内容）、墙面寄存图标、入口门套和耐磨地面组成完整前厅，只有这一只活动行李，不追加背包与行李山。停车位靠柜侧、边界清楚而不只是空房中央一个发光框。",
+  "capability_hypothesis": "手部驱动伸缩拉杆、带轮运输与停车后收杆。",
+  "room": {
+    "size_m": [
+      7.4,
+      4.8,
+      2.8
+    ],
+    "coordinate_convention": "右手系：x为场景前进方向，y为面向+x时左侧，z向上；边界x=[0,L]、y=[-W/2,W/2]，z=0为地面；position_m为物件底面中心。多区域按总包围盒描述。全部为设计候选，非现有资产测量或可行性证明。",
+    "layout": [
+      {
+        "object": "入口箱位",
+        "position_m": [
+          1.3,
+          -0.15,
+          0
+        ],
+        "footprint_m": [
+          0.7,
+          0.7
+        ],
+        "purpose": "箱初直立、杆缩回，旁留操作空间"
+      },
+      {
+        "object": "机器人初始位",
+        "position_m": [
+          1.6,
+          -1.1,
+          0
+        ],
+        "footprint_m": [
+          0.65,
+          0.65
+        ],
+        "purpose": "可接近杆顶与释放按钮，不在镜头中掩住箱"
+      },
+      {
+        "object": "寄存柜组",
+        "position_m": [
+          6.95,
+          0.4,
+          0
+        ],
+        "footprint_m": [
+          0.45,
+          2.6
+        ],
+        "purpose": "固定目的地地标，柜门不操作"
+      },
+      {
+        "object": "箱停车位",
+        "position_m": [
+          5.75,
+          -0.15,
+          0
+        ],
+        "footprint_m": [
+          0.8,
+          0.8
+        ],
+        "purpose": "起止约4.45m，框外有机器人收杆/退出站位"
+      },
+      {
+        "object": "直线拖行带",
+        "position_m": [
+          3.45,
+          -0.15,
+          0
+        ],
+        "footprint_m": [
+          4.7,
+          1.8
+        ],
+        "purpose": "地面无阶差，入口地垫镶平，无虚构绊倒点"
+      },
+      {
+        "object": "寄存柜端部墙面导视",
+        "position_m": [
+          6.95,
+          1.85,
+          0
+        ],
+        "footprint_m": [
+          0.15,
+          0.5
+        ],
+        "purpose": "柜侧固定导视与建筑收边，远离拖行带；不增加独立桌台或障碍"
+      }
+    ],
+    "dimension_status": "所有尺度与坐标为设计起点，必须依据实际资产与G1测量校准；不能以本文件的数字宣称可行。"
+  },
+  "asset_plan": [
+    {
+      "id": "U01_case",
+      "label": "可释放锁止伸缩杆硬壳箱",
+      "count": 1,
+      "appearance": "硬壳压纹、壳缝、包角、拉链轮廓、橡胶轮、铝合金双杆、真实握把与按钮；颜色低饱和酒红/墨蓝而非几何色块",
+      "functional_parts": "双杆同步伸缩需真实结构或明确机械耦合、收/展限位、按钮释放/卡销锁、可转滚轮；箱盖闭合不评分",
+      "physics_validation": "有限拉力锁止保持、释放后伸缩、正常拖行轮接触/轮转、箱底不长期擦地、完整reset；不得箱体跟随脚本"
+    },
+    {
+      "id": "U01_lockers",
+      "label": "寄存柜与停放地标",
+      "count": 1,
+      "appearance": "柜门尺寸连贯、有门缝/通风孔和脚座；无悬浮文字",
+      "functional_parts": "柜仅背景不要求开；停车边界与车/人空间真实",
+      "physics_validation": "开阔直线通道与收杆站位不被背景侵占"
+    },
+    {
+      "id": "U01_arch",
+      "label": "入口前厅建筑",
+      "count": 1,
+      "appearance": "浅石材/弹性地面、镶平深色入口垫、米灰墙、木质柜侧收边、柔光顶灯",
+      "functional_parts": "真实墙面与地面，不额外摆无关桌椅",
+      "physics_validation": "地面接触/轮摩擦基线，脚轮与门口不起不必要碰撞"
+    }
+  ],
+  "initial_state": "箱盖闭合，拉杆完全缩回，空/轻装总质量按实际资产来源和控制能力测定而非无限加重；箱体由轮及正常支点稳定支撑。当前设计倾向两轮后倾，若E05实际是四轮，采用四轮版并冻结声明，不能把真实轮型换掉仅为套判据。",
+  "public_instruction": "先把行李箱上橙色的伸缩拉杆向上拉出来。拉杆拉出后，就可以握住它，像正常使用行李箱一样，让箱子依靠轮子沿地面滚动，拖到寄存柜旁的停车框。到终点停稳后，把橙色拉杆向下完全压回箱体内，最后松手。",
+  "interaction_sequence": [
+    "接近杆顶，实际触发释放并拉到可用高度，验证锁住可受正常拉力。",
+    "握住杆，按实际轮型后倾/平推拉，随箱通过前厅。",
+    "滚轮主导越过路线中间面并入柜旁停放位。",
+    "恢复正常支撑，释放机构、收杆到位，松手稳定。"
+  ],
+  "observation_and_information": "杆高、按钮和箱体朝向由机器人合法相机可辨；不会用只给裁判的开关命令代替可见机构。交通标识只告诉目的柜，不提供隐藏目标坐标。外部主图可展示完整路线，不被加入策略相机。",
+  "scoring": {
+    "items": [
+      {
+        "label": "拉杆展开",
+        "weight": 20
+      },
+      {
+        "label": "轮行运输",
+        "weight": 40
+      },
+      {
+        "label": "收杆",
+        "weight": 25
+      },
+      {
+        "label": "释放完成",
+        "weight": 15
+      }
+    ],
+    "success_gate": "原箱轮行到框内，停稳后收杆并松手。",
+    "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+  },
+  "negative_tests": [
+    "整箱悬空搬运",
+    "拖壳代替滚轮",
+    "未到终点就收杆"
+  ],
+  "evaluation_contract": {
+    "formal_instances": [
+      {
+        "id": "E1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "E2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "E3",
+        "scene_seed": 1003
+      }
+    ],
+    "development_instances": [
+      {
+        "id": "D1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "D2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "D3",
+        "scene_seed": 1003
+      }
+    ],
+    "episodes_per_model_per_formal_instance": 1,
+    "development_budget_s": 240,
+    "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+    "stable_s": 2,
+    "independent_task_model_instance": true,
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1",
+      "same_seed_reproducible": true,
+      "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+    },
+    "robot_posture_policy": {
+      "revision": "user_20261112_no_posture_veto",
+      "fall_termination": false,
+      "posture_or_support_penalty": false,
+      "robot_controlled_completion_gate": false,
+      "raw_diagnostics_retained": true,
+      "scope": "U01 only; suitcase mechanism, wheel transport, destination, retraction and release remain scored"
+    }
+  },
+  "seed_policy": {
+    "official_seeds": [
+      1001,
+      1002,
+      1003
+    ],
+    "instance_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "selector_revision": "seed-instances-20261107-r1"
+  }
+}

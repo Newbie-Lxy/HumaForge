@@ -1,0 +1,1154 @@
+{
+  "task_id": "P01",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "P01",
+    "title": "在地面与墙面完成两处设备接口插接",
+    "scoring": {
+      "items": [
+        {
+          "label": "地插正确入孔",
+          "weight": 25,
+          "physical_evidence": "合法插入历史与当前状态共同要求；拔出后本项回退，允许重新插入。只看中心距离、亮灯或穿壳到底不计。 计分比例：地插合法入孔事件已发生且当前正确匹配、轴向和插入深度合格时为1，否则为0。；语义：mixed。"
+        },
+        {
+          "label": "地插释放保持",
+          "weight": 25,
+          "physical_evidence": "需第一项当前成立；夹持未释放或保持中失效则重新计时。本项只表地插状态，不暗加先做地插的顺序。 计分比例：地插当前合法装配、脱离手部且已连续保持2秒时为1，否则为0。；语义：mixed。"
+        },
+        {
+          "label": "墙插正确入孔",
+          "weight": 25,
+          "physical_evidence": "独立于地插先后判断；拔出回退，可在时限内重插。 计分比例：墙插合法入孔事件已发生且当前正确匹配、轴向和插入深度合格时为1，否则为0。；语义：mixed。"
+        },
+        {
+          "label": "墙插释放保持",
+          "weight": 25,
+          "physical_evidence": "与地插同样的容差与连续计时原则；完整成功仍检查两处同时成立，不由两次不同时刻的历史释放凑满。 计分比例：墙插当前合法装配、脱离手部且已连续保持2秒时为1，否则为0。；语义：mixed。"
+        }
+      ],
+      "success_gate": "两套插头身份配对正确，插入轴与插座轴一致、有效插入深度进入该接口登记的到底区间，插针进入对应孔腔而非穿过壳体。两插头均脱离手部抓持且由接口保持，持续2秒；机器人仍处于可控支撑状态。深度与角度容差根据资产实际尺寸和接触噪声标定后冻结，不以中心距离近或视觉亮灯替代插接。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "scene_family": "校园共享设施：视听教室安装准备区",
+    "scene_story": "这是一间待启用的小型视听教学室，正在完成显示设备与照明设备的机械接口安装。左侧低位显示屏和地插有现实布线位置关系，右侧灯具及墙插属于墙面供电点。墙脚线、墙面线槽、地插金属框和两处设备铭牌让环境读起来像真实安装现场；任务仍只有两次接口操作，不需要开机、处理电线或搬家具。",
+    "capability_hypothesis": "考查移动后在低位与立位的姿态切换、接口视轴选择、插针方向/深度和释放保持；若只把两件外壳放一起或以亮灯判成功，会丢掉精细操作能力。",
+    "room": {
+      "size_m": [
+        5.0,
+        4.2,
+        2.8
+      ],
+      "coordinate_convention": "米；x沿房间长向从0到L，y以房间中线为0、范围[-W/2,W/2]，z向上。position_m为物体底面中心，footprint_m为平面长宽；墙装部件底面高度与实际交互中心另按资产bbox登记。所有数值为候选，需固定G1/资产测量校准，同版本冻结，不因被测模型改变。",
+      "layout": [
+        {
+          "object": "低位黑色显示设备及金属安装支座",
+          "position_m": [
+            1.15,
+            1.55,
+            0
+          ],
+          "footprint_m": [
+            1.1,
+            0.35
+          ],
+          "purpose": "屏幕面向室内，支座低而稳定；不是可拖动目标"
+        },
+        {
+          "object": "地插检修框/已固定打开的盖与托盘",
+          "position_m": [
+            1.2,
+            0.75,
+            0
+          ],
+          "footprint_m": [
+            0.55,
+            0.45
+          ],
+          "purpose": "入口朝上，机器人可以从南侧蹲/屈膝操作；盖子不增加开盖动作"
+        },
+        {
+          "object": "墙面灯具和墙插",
+          "position_m": [
+            4.65,
+            1.05,
+            0.8
+          ],
+          "footprint_m": [
+            0.25,
+            0.65
+          ],
+          "purpose": "操作面向西，墙插高度候选0.75–0.95m由实际站姿工作区确认"
+        },
+        {
+          "object": "灯具插头浅托盘",
+          "position_m": [
+            3.9,
+            1.0,
+            0.65
+          ],
+          "footprint_m": [
+            0.35,
+            0.25
+          ],
+          "purpose": "独立真实支撑，紧邻墙插工作区"
+        },
+        {
+          "object": "机器人起点",
+          "position_m": [
+            2.4,
+            -1.25,
+            0
+          ],
+          "footprint_m": [
+            0.6,
+            0.6
+          ],
+          "purpose": "两个工位均需真实换位；不靠人为障碍强迫绕行"
+        },
+        {
+          "object": "窗与壁面声学条带",
+          "position_m": [
+            2.45,
+            2.08,
+            1.35
+          ],
+          "footprint_m": [
+            1.6,
+            0.04
+          ],
+          "purpose": "建筑尺度与明暗参考，不添加可交互家具或第三设备"
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "P01-interface-2",
+        "label": "同规格刚性插头/插座两套",
+        "count": 2,
+        "appearance": "米白阻燃塑料壳、金属插片、真实接缝和凹进孔口；圆角须有有限尺寸，外表不纯白发光。",
+        "functional_parts": "插片、独立孔腔、止挡、公开的插入后有限保持机制；地插安装盖初始开启并固定，墙插装在墙盒。",
+        "physics_validation": "先测cooked孔腔没有被凸包填平；有限力沿合法轴插入/保持/拔出，侧向穿壳和反向插入均失败；保持只能几何入孔之后发生，禁止远距吸附。"
+      },
+      {
+        "id": "P01-av",
+        "label": "黑色显示设备",
+        "count": 1,
+        "appearance": "低反射黑框、关闭屏幕的微弱环境反射、背壳散热缝与底座接缝；黑色有层次，不能成为无细节黑矩形。",
+        "functional_parts": "稳定低位支架与铭牌，不模拟通电。",
+        "physics_validation": "固定设备身份/安装方式明示，托架底脚贴地；不得把屏幕当可改变插座位置的活动物。"
+      },
+      {
+        "id": "P01-light",
+        "label": "灯具与墙面盒",
+        "count": 1,
+        "appearance": "金属底座、真实灯杆截面及完整底座重量感；不靠随意发光表示接口正确。",
+        "functional_parts": "无电路，仅可见设备标签关联插头。",
+        "physics_validation": "两区高度和距离用G1实测可达包络检查；不能将接口移到同一桌面。"
+      },
+      {
+        "id": "P01-trays",
+        "label": "浅托盘",
+        "count": 2,
+        "appearance": "磨砂塑料、圆角立边与底面接触阴影。",
+        "functional_parts": "每盘一个对应插头，标签和设备一致。",
+        "physics_validation": "托盘实际承托，初始插头无穿插、无抓持约束。"
+      }
+    ],
+    "initial_state": "两个接口均未接入；插头分别放在各自盘中，颜色/符号与对应设备一一关联。地插盖固定打开，墙插完整可见。机器人从南侧中央空手开始，低位和墙面工位约2.5m分离，路径无临时杂物。标签仅表示身份，不标隐藏姿态或完成状态。",
+    "public_instruction": "把标有显示设备标识的插头插入地面上对应插座，把标有灯具标识的插头插入墙面上对应插座。移动到各操作区，正确对准并插到底，再松手。两处都须完成，不能移动插座或电器、丢掷插头或利用穿透；操作顺序与使用哪只手不限。电源线已与电器和插头连接，无须另外寻找电线；操作时需保留连接。",
+    "interaction_sequence": [
+      "选择任一工位，经真实行走接近并观察插头和孔口。",
+      "在地插处用经过验证的低位姿态，或在墙插处选择站姿；取出对应插头并调整轴向。",
+      "触及入口、有限力连续插入到底，松手检验保持；不成功可退出重试。",
+      "移动到另一工位重复；两接口同时有效并共同保持2秒结束。"
+    ],
+    "observation_and_information": "空间关系和设备符号可由机器人相机正常观察。地插不能因相机固定过高而永远不可见；先核实际头相机/可用躯干姿态观察范围。禁止直接将插孔中心、插入深度、配对ID字段或完成标志注入模型动作。渲染插口附近保持对比但不使用答案高亮。",
+    "negative_tests": [
+      "插头贴着插座外壳但未入孔，应失败。",
+      "插头身份对调、只完成一处、松手后掉出，均不得算整体成功。",
+      "穿壳进入目标深度或脚本把设备点亮，应被拒收。",
+      "仅将地插外壳画成孔、碰撞仍为整块凸盒：资产验收失败。",
+      "第一处曾完成但在处理第二处时掉出：共同成功为否并回退当前分。",
+      "靠保持器远距离拉入或把插针缩小到不需要对准：拒收机制。"
+    ],
+    "evaluation_budget": {
+      "development_initial_s": 300,
+      "stable_s": 2,
+      "formal_budget_status": "真实合法开发见证后按统一协议冻结；当前未物理验证",
+      "seeds": {
+        "development": [
+          1001,
+          1002,
+          1003
+        ],
+        "formal": [
+          101,
+          202,
+          303
+        ]
+      },
+      "episodes_per_model_per_formal_instance": 1
+    },
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 300,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    5.0,
+    4.2,
+    2.8
+  ],
+  "boxes": [
+    {
+      "name": "wall_south",
+      "size": [
+        5.28,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        2.5,
+        -2.17,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        5.0,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        2.5,
+        -2.087,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        5.28,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        2.5,
+        2.17,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        5.0,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        2.5,
+        2.087,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        4.2,
+        2.8
+      ],
+      "pos": [
+        5.07,
+        0,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        4.2,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        4.2,
+        0.6999999999999997
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        1.4000000000000001,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.4,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        1.4000000000000001,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.4,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        5.28,
+        4.48,
+        0.1
+      ],
+      "pos": [
+        2.5,
+        0,
+        2.8499999999999996
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.25,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.25,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        3.75,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        3.75,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "floor_west",
+      "size": [
+        2.58,
+        4.2,
+        0.12
+      ],
+      "pos": [
+        1.29,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "floor_east",
+      "size": [
+        2.28,
+        4.2,
+        0.12
+      ],
+      "pos": [
+        3.8600000000000003,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "floor_south",
+      "size": [
+        0.14000000000000012,
+        2.145,
+        0.12
+      ],
+      "pos": [
+        2.6500000000000004,
+        -1.0275,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "floor_north",
+      "size": [
+        0.14000000000000012,
+        1.8450000000000002,
+        0.12
+      ],
+      "pos": [
+        2.6500000000000004,
+        1.1775,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "desk",
+      "asset": "office_desk_p01",
+      "pos": [
+        1.7,
+        0.4,
+        0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "display_device",
+      "asset": "av_monitor_p01",
+      "pos": [
+        1.7,
+        0.55,
+        0.74
+      ],
+      "yaw": 3.141592653589793,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "desk_chair",
+      "asset": "chair",
+      "pos": [
+        1.7,
+        -0.45,
+        0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "wall_worktop",
+      "asset": "office_worktop_p01",
+      "pos": [
+        4.6,
+        1.05,
+        0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "task_lamp",
+      "asset": "office_table_lamp_p01_v1",
+      "pos": [
+        4.55,
+        1.4,
+        0.75
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "floor_service_box",
+      "asset": "recessed_floor_box_p01_v1",
+      "pos": [
+        2.65,
+        0.15,
+        -0.074
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "floor_socket_office_p01_housing",
+      "asset": "floor_socket_office_p01",
+      "pos": [
+        2.65,
+        0.2275,
+        0.0
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "floor_socket_office_p01",
+      "subprim": "housing",
+      "rot": [
+        0.7071067811865476,
+        0.7071067811865475,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "floor_socket_office_p01_rocker",
+      "asset": "floor_socket_office_p01",
+      "pos": [
+        2.65,
+        0.1115,
+        -0.004999999999999974
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "floor_socket_office_p01",
+      "subprim": "rocker",
+      "rot": [
+        0.7071067811865476,
+        0.7071067811865475,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "floor_socket_office_p01_cover",
+      "asset": "floor_socket_office_p01",
+      "pos": [
+        2.65,
+        0.15150000000000002,
+        0.0040000000000000166
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "floor_socket_office_p01",
+      "subprim": "cover",
+      "rot": [
+        0.03539075407386333,
+        0.9993735510438945,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "wall_socket_office_p01_housing",
+      "asset": "wall_socket_office_p01",
+      "pos": [
+        4.938,
+        1.05,
+        0.962
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "wall_socket_office_p01",
+      "subprim": "housing",
+      "rot": [
+        0.7071067811865476,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ]
+    },
+    {
+      "name": "wall_socket_office_p01_rocker",
+      "asset": "wall_socket_office_p01",
+      "pos": [
+        4.943,
+        1.05,
+        1.078
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "wall_socket_office_p01",
+      "subprim": "rocker",
+      "rot": [
+        0.7071067811865476,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ]
+    },
+    {
+      "name": "wall_socket_office_p01_cover",
+      "asset": "wall_socket_office_p01",
+      "pos": [
+        4.934,
+        1.05,
+        1.038
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "wall_socket_office_p01",
+      "subprim": "cover",
+      "rot": [
+        0.5173821525588789,
+        0.4819913984850156,
+        0.48199139848501554,
+        0.5173821525588789
+      ]
+    },
+    {
+      "name": "display_plug",
+      "asset": "plug_a_p01",
+      "pos": [
+        2.461601495742798,
+        0.15457482635974884,
+        -0.02040121704339981
+      ],
+      "yaw": 0.25,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        0.9976484775543213,
+        0.002346941502764821,
+        -0.04896453768014908,
+        0.04790276288986206
+      ]
+    },
+    {
+      "name": "lamp_plug",
+      "asset": "plug_b_p01",
+      "pos": [
+        4.527862548828125,
+        0.9186540246009827,
+        0.7307390570640564
+      ],
+      "yaw": -0.25,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        0.4371819794178009,
+        -0.1312829554080963,
+        -0.06501194089651108,
+        -0.8873615264892578
+      ]
+    },
+    {
+      "name": "display_cord",
+      "asset": "display_cord_p01_v2",
+      "pos": [
+        1.7,
+        0.61,
+        0.82
+      ],
+      "yaw": 0,
+      "kind": "articulation",
+      "joints": {
+        "joint_bend_01": -0.07627750933170319,
+        "joint_bend_02": -0.5235984921455383,
+        "joint_bend_03": 0.07745823264122009,
+        "joint_bend_04": 0.4290142059326172,
+        "joint_bend_05": -0.055406924337148666,
+        "joint_bend_06": 0.010036605410277843,
+        "joint_bend_07": 0.09607351571321487,
+        "joint_bend_08": 0.004723171703517437,
+        "joint_bend_09": 0.0030404196586459875,
+        "joint_bend_10": 0.00873794686049223,
+        "joint_bend_11": 0.09036906808614731,
+        "joint_bend_12": -0.00845134537667036,
+        "joint_bend_13": -0.10340002924203873,
+        "joint_bend_14": 0.004949719645082951,
+        "joint_bend_15": 0.068998321890831,
+        "joint_bend_16": -0.005508900620043278,
+        "joint_bend_17": 0.0007137804641388357,
+        "joint_bend_18": 0.005748765543103218,
+        "joint_bend_19": -0.00013715846580453217,
+        "joint_bend_20": -0.000617466401308775,
+        "joint_bend_21": -0.000417395553085953,
+        "joint_bend_22": -0.010847975499927998,
+        "joint_bend_23": 0.0007409527315758169,
+        "joint_bend_24": 0.009059478528797626,
+        "joint_bend_25": -4.820757021661848e-05,
+        "joint_bend_26": 0.0062877763994038105,
+        "joint_bend_27": 0.028414104133844376,
+        "joint_bend_28": -0.012207360938191414,
+        "joint_bend_29": -0.10370627790689468,
+        "joint_bend_30": 0.0074431803077459335,
+        "joint_bend_31": 0.10179165005683899,
+        "joint_bend_32": 0.015438048169016838,
+        "joint_bend_33": 0.19398406147956848,
+        "joint_bend_34": -0.01831604354083538,
+        "joint_bend_35": -0.5235987901687622,
+        "joint_bend_36": 0.1425054371356964,
+        "joint_bend_37": 0.5235987901687622,
+        "joint_bend_38": -0.06396957486867905,
+        "joint_bend_39": -0.5235987901687622,
+        "joint_bend_40": 0.0075224339962005615,
+        "joint_bend_41": 0.023692982271313667,
+        "joint_bend_42": -0.0029188659973442554,
+        "joint_bend_43": 0.00018691002333071083,
+        "joint_bend_44": 0.0019625802524387836,
+        "joint_bend_45": -0.004778281319886446,
+        "joint_bend_46": -0.00430944561958313,
+        "joint_bend_47": 0.00402729120105505,
+        "joint_bend_48": 0.0055862353183329105,
+        "joint_bend_49": -0.0006074656266719103,
+        "joint_bend_50": -0.007053909823298454,
+        "joint_bend_51": 0.0019474021391943097,
+        "joint_bend_52": 0.006181724835187197,
+        "joint_bend_53": -0.0019493794534355402,
+        "joint_bend_54": -0.009711054153740406,
+        "joint_bend_55": 0.0027260449714958668,
+        "joint_bend_56": 0.012500576674938202,
+        "joint_bend_57": -0.0026768764946609735,
+        "joint_bend_58": -0.013264280743896961,
+        "joint_bend_59": -0.002917739562690258,
+        "joint_bend_60": 0.01988118328154087,
+        "joint_bend_61": -0.004571443423628807,
+        "joint_bend_62": -0.022617164999246597,
+        "joint_bend_63": 0.004868156276643276,
+        "joint_bend_64": 0.027124721556901932,
+        "joint_bend_65": -0.007513046730309725,
+        "joint_bend_66": -0.04131956025958061,
+        "joint_bend_67": 0.008709055371582508,
+        "joint_bend_68": 0.05812731385231018,
+        "joint_bend_69": -0.01717430353164673,
+        "joint_bend_70": -0.10194925218820572,
+        "joint_bend_71": 0.041861578822135925,
+        "joint_bend_72": 0.18685506284236908,
+        "joint_bend_73": -0.034072887152433395,
+        "joint_bend_74": -0.4543358087539673,
+        "joint_bend_75": 0.10232333093881607,
+        "joint_bend_76": 0.4969795048236847,
+        "joint_bend_77": -0.13594597578048706,
+        "joint_bend_78": 0.0015895983669906855,
+        "joint_bend_79": 0.06800765544176102,
+        "joint_bend_80": -0.02230081707239151,
+        "joint_bend_81": -0.0691203773021698,
+        "joint_bend_82": 0.004526073113083839,
+        "joint_bend_83": 0.004039929714053869,
+        "joint_bend_84": 0.008770406246185303,
+        "joint_bend_85": 0.07352414727210999,
+        "joint_bend_86": -0.006012974306941032,
+        "joint_bend_87": 0.012403584085404873,
+        "joint_bend_88": 0.386905312538147,
+        "joint_bend_89": -0.08828664571046829
+      },
+      "rot": [
+        0.04469450633756543,
+        0.39325067833391714,
+        0.7058493085939715,
+        0.5874802623497811
+      ]
+    },
+    {
+      "name": "lamp_cord",
+      "asset": "lamp_cord_p01_v2",
+      "pos": [
+        4.55,
+        1.486,
+        0.764
+      ],
+      "yaw": 0,
+      "kind": "articulation",
+      "joints": {
+        "joint_bend_01": 0.08311017602682114,
+        "joint_bend_02": -0.23839862644672394,
+        "joint_bend_03": -0.30050724744796753,
+        "joint_bend_04": 0.5235987901687622,
+        "joint_bend_05": 0.5235986113548279,
+        "joint_bend_06": -0.5216756463050842,
+        "joint_bend_07": -0.5235985517501831,
+        "joint_bend_08": 0.2560090124607086,
+        "joint_bend_09": 0.06666046380996704,
+        "joint_bend_10": -0.05506417527794838,
+        "joint_bend_11": -0.06067265570163727,
+        "joint_bend_12": 0.08512421697378159,
+        "joint_bend_13": 0.137261763215065,
+        "joint_bend_14": -0.11270809918642044,
+        "joint_bend_15": -0.10900809615850449,
+        "joint_bend_16": 0.11353050172328949,
+        "joint_bend_17": 0.15311463177204132,
+        "joint_bend_18": -0.13393834233283997,
+        "joint_bend_19": -0.14473307132720947,
+        "joint_bend_20": 0.1360648274421692,
+        "joint_bend_21": 0.16460424661636353,
+        "joint_bend_22": -0.15557368099689484,
+        "joint_bend_23": -0.186040461063385,
+        "joint_bend_24": 0.19067081809043884,
+        "joint_bend_25": 0.2460068017244339,
+        "joint_bend_26": -0.22067318856716156,
+        "joint_bend_27": -0.24376726150512695,
+        "joint_bend_28": 0.20090536773204803,
+        "joint_bend_29": 0.20531155169010162,
+        "joint_bend_30": -0.1420580893754959,
+        "joint_bend_31": -0.11641477048397064,
+        "joint_bend_32": 0.0740707665681839,
+        "joint_bend_33": 0.051073670387268066,
+        "joint_bend_34": -0.024330876767635345,
+        "joint_bend_35": -0.0040394701063632965,
+        "joint_bend_36": 0.00022837358119431883,
+        "joint_bend_37": -0.029398346319794655,
+        "joint_bend_38": 0.05576949939131737,
+        "joint_bend_39": 0.06701841205358505,
+        "joint_bend_40": -0.05870344489812851,
+        "joint_bend_41": -0.1328432410955429,
+        "joint_bend_42": 0.1851375252008438,
+        "joint_bend_43": 0.22363632917404175,
+        "joint_bend_44": -0.20030394196510315,
+        "joint_bend_45": -0.22298970818519592,
+        "joint_bend_46": 0.19009126722812653,
+        "joint_bend_47": 0.19012422859668732,
+        "joint_bend_48": -0.14666049182415009,
+        "joint_bend_49": -0.15165972709655762,
+        "joint_bend_50": 0.12099355459213257,
+        "joint_bend_51": 0.11982198059558868,
+        "joint_bend_52": -0.09064128994941711,
+        "joint_bend_53": -0.09780557453632355,
+        "joint_bend_54": 0.08421173691749573,
+        "joint_bend_55": 0.09118080139160156,
+        "joint_bend_56": -0.07694222778081894,
+        "joint_bend_57": -0.08251205831766129,
+        "joint_bend_58": 0.06906262040138245,
+        "joint_bend_59": 0.08571559935808182,
+        "joint_bend_60": -0.08430501073598862,
+        "joint_bend_61": -0.08660704642534256,
+        "joint_bend_62": 0.06641130894422531,
+        "joint_bend_63": 0.09246660023927689,
+        "joint_bend_64": -0.1012357771396637,
+        "joint_bend_65": -0.118982695043087,
+        "joint_bend_66": 0.10677548497915268,
+        "joint_bend_67": 0.1785379946231842,
+        "joint_bend_68": -0.21620437502861023,
+        "joint_bend_69": -0.2865500748157501,
+        "joint_bend_70": 0.284336656332016,
+        "joint_bend_71": 0.33661139011383057,
+        "joint_bend_72": -0.2948106825351715,
+        "joint_bend_73": -0.2634260654449463,
+        "joint_bend_74": 0.1745004504919052,
+        "joint_bend_75": 0.18507538735866547,
+        "joint_bend_76": -0.15236690640449524,
+        "joint_bend_77": -0.17372924089431763,
+        "joint_bend_78": 0.1563270092010498,
+        "joint_bend_79": 0.3137619197368622,
+        "joint_bend_80": -0.40897199511528015,
+        "joint_bend_81": -0.4997025430202484,
+        "joint_bend_82": 0.44431066513061523,
+        "joint_bend_83": 0.5235921740531921,
+        "joint_bend_84": -0.4569548964500427,
+        "joint_bend_85": -0.4573134481906891,
+        "joint_bend_86": 0.3276715874671936,
+        "joint_bend_87": 0.18139679729938507,
+        "joint_bend_88": 0.48934584856033325,
+        "joint_bend_89": -0.05440535768866539
+      },
+      "rot": [
+        0.22930273531147258,
+        -0.29409840151599703,
+        0.6909007211164391,
+        0.6193404389874734
+      ]
+    }
+  ],
+  "marks": [],
+  "labels": [],
+  "robot": [
+    2.5,
+    -1.35,
+    0.793
+  ],
+  "robot_yaw": 1.5,
+  "cameras": {
+    "overview": [
+      [
+        0.3,
+        -1.9,
+        2.55
+      ],
+      [
+        2.85,
+        0.65,
+        0.55
+      ]
+    ],
+    "layout": [
+      [
+        2.5,
+        -0.001,
+        6.5
+      ],
+      [
+        2.5,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        3.6,
+        0.05,
+        1.4
+      ],
+      [
+        4.7,
+        1.15,
+        0.95
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 5.0,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [
+    {
+      "name": "floor_socket_office_p01",
+      "asset": "floor_socket_office_p01",
+      "pos": [
+        2.65,
+        0.2275,
+        0.0
+      ],
+      "rot": [
+        0.7071067811865476,
+        0.7071067811865475,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "wall_socket_office_p01",
+      "asset": "wall_socket_office_p01",
+      "pos": [
+        4.938,
+        1.05,
+        0.962
+      ],
+      "rot": [
+        0.7071067811865476,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ]
+    }
+  ],
+  "camera_focal_length": null,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "id": "C01",
+  "title": "借助椅子取下高处物体",
+  "scene_family": "市政档案室 / 登高取档",
+  "scene_story": "档案室刚完成一轮整理：钢制档案架高层留有一只待移交的闭盖硬盒，工作人员的无扶手椅停在侧面。地面交付位用窄幅“待移交”地贴与墙上架位索引形成实际工作语义，房间不靠大面积黄色训练框来表达目标。架柱冲孔、折边层板、可读层位条、墙面检修口与真实门套使它可被识别为档案储藏室；不添其它椅凳、梯子或可攀爬箱堆。",
+  "capability_hypothesis": "动作难点是先建立可用的外部足部支撑，再在椅上取物并带回地面，不能靠增加目标高度直接做成无解题。比较站地和站椅实际工作区，保证这把椅子确实改变任务可达性。",
+  "room": {
+    "size_m": [
+      5.0,
+      4.0,
+      2.8
+    ],
+    "coordinate_convention": "右手坐标，x沿主要任务前进方向，x∈[0,L]；y∈[-W/2,+W/2]；z向上。layout坐标为物体底面/支撑平面中心，footprint为x/y包络；均为候选，不是已测运行坐标。",
+    "layout": [
+      {
+        "object": "G1初始",
+        "position_m": [
+          0.8,
+          -0.6,
+          0
+        ],
+        "footprint_m": [
+          0.6,
+          0.6
+        ],
+        "purpose": "入口观察与搬椅接近"
+      },
+      {
+        "object": "固定档案架",
+        "position_m": [
+          4.55,
+          0.45,
+          0
+        ],
+        "footprint_m": [
+          0.8,
+          2.0
+        ],
+        "purpose": "背靠东墙，前方留1.8m操作带"
+      },
+      {
+        "object": "目标闭盖硬盒",
+        "position_m": [
+          4.35,
+          0.45,
+          1.65
+        ],
+        "footprint_m": [
+          0.34,
+          0.25
+        ],
+        "purpose": "1.65m仅候选层高，必须满足地面不可合法取而椅上可取"
+      },
+      {
+        "object": "承重椅存放位",
+        "position_m": [
+          2.9,
+          -1.0,
+          0
+        ],
+        "footprint_m": [
+          0.58,
+          0.6
+        ],
+        "purpose": "初始不在最佳登高位，需要真实搬移"
+      },
+      {
+        "object": "交付地贴",
+        "position_m": [
+          2.65,
+          0.85,
+          0
+        ],
+        "footprint_m": [
+          0.75,
+          0.65
+        ],
+        "purpose": "离椅/架接触区足够远，需带物下椅"
+      },
+      {
+        "object": "架位索引与检修口",
+        "position_m": [
+          4.98,
+          -1.35,
+          0.9
+        ],
+        "footprint_m": [
+          0.02,
+          0.65
+        ],
+        "purpose": "贴墙固定建筑细节，不形成额外支撑"
+      }
+    ]
+  },
+  "asset_plan": [
+    {
+      "id": "F03",
+      "label": "固定钢制多层架",
+      "count": 1,
+      "appearance": "喷粉灰蓝钢架、冲孔立柱、折边层板、层位标签，不用厚实木立方体替架",
+      "functional_parts": "真实层板承托、明确可扶立柱，墙体固定可披露",
+      "physics_validation": "高层承托/书盒抽出净空；架面/立柱不能被凸包填死"
+    },
+    {
+      "id": "F09",
+      "label": "无扶手四腿承重椅",
+      "count": 1,
+      "appearance": "低光泽木或塑料座面、钢腿焊接处、脚垫，座椅形态清晰",
+      "functional_parts": "无脚轮、无折叠、座面与四脚真实碰撞",
+      "physics_validation": "G1偏心上椅/取物/下椅载荷、摩擦和抗倾覆；禁止焊地"
+    },
+    {
+      "id": "NB31_D_C01_box",
+      "label": "闭盖档案硬盒",
+      "count": 1,
+      "appearance": "有真实盒盖接缝与提握边，纸板/覆膜材质而非开口筐",
+      "functional_parts": "闭盖刚体、稳定抓持面",
+      "physics_validation": "尺度/质量/COM/惯量、抓取开口及层板净空"
+    },
+    {
+      "id": "C01_architecture",
+      "label": "档案室建筑构件",
+      "count": 1,
+      "appearance": "灰色亚光地材、暖白墙、檐口灯、门套、通风检修口",
+      "functional_parts": "固定，离动作区，标签不含隐藏答案",
+      "physics_validation": "建筑碰撞与视线无遮挡；无隐形替代支撑"
+    }
+  ],
+  "initial_state": "机器人站在入口，目标完全位于高架内。目标高度须高于已验证的地面站立有效取物高度，且低于站上该椅后的有效高度；保留抓握和取出余量。椅子不预先位于正确位置，不用隐藏吸附固定；以真实脚座、摩擦及质量保证正常上椅可稳定。",
+  "public_instruction": "把椅子移到高架旁，踩到椅面上取下标记硬盒，再带着硬盒回到地面，把它放在地面交付框内并松手。不得把硬盒抛下、推落，不得攀爬货架；椅子意外倾倒时可以扶正后继续，完成时椅子须直立；可以扶货架的规定支撑立柱，也可以暂时把硬盒放回架上调整动作。结束时双脚回到地面，硬盒稳定留在框内。",
+  "interaction_sequence": [
+    "观察与测量工作区；搬椅至架前稳定位",
+    "真实登椅建立足部承载，可按公开规则扶规定立柱",
+    "椅上抓取并完整移出盒，必要时合法暂放回架",
+    "带物受控下椅，放入交付位并松手，双脚落地稳定"
+  ],
+  "observation_and_information": "策略只能从实际机载图像与既有接口观察架层、盒和椅；不提供“最优椅位/目标高度/是否够到”的隐藏数值。公开规定可扶立柱，低架横梁不是额外攀爬路线。",
+  "scoring": {
+    "items": [
+      {
+        "label": "布置登高支撑",
+        "weight": 15,
+        "physical_evidence": "使用前按当前椅位、直立与支撑检查；移走导致不可登高则回退。成功利用该椅之后不额外要求椅子回原位。 计分比例：登高前椅子处于合格支撑区时为1，否则为0；合法椅上取物已完成后保留1。；语义：mixed。"
+      },
+      {
+        "label": "形成椅上支撑",
+        "weight": 25,
+        "physical_evidence": "脚在椅面上方、机器人高度变高或隐藏约束悬浮均不触发。合法下椅后此历史事件保留。 计分比例：已出现足部实际承载且姿态受控的合法椅上支撑时为1，否则为0。；语义：event。"
+      },
+      {
+        "label": "取下目标",
+        "weight": 30,
+        "physical_evidence": "要求取物时段与椅上支撑重叠；碰落、抛下或从地面推下不计。暂放回架再调整可以保留已发生的合规取物事件，最终交付仍需重验。 计分比例：在有效椅上支撑期间，将原目标完整受控移出高架时为1，否则为0。；语义：event。"
+      },
+      {
+        "label": "完成地面交付",
+        "weight": 30,
+        "physical_evidence": "目标在框内受地面支撑、松手、双脚回地面以及未倾覆/未抛落等要求共同成立；站在椅上完成放盒不得得此项。 计分比例：全部完整成功条件及2秒稳定窗口成立时为1，否则为0。；语义：mixed。"
+      }
+    ],
+    "success_gate": "硬盒完整包围盒位于交付框内并由地面支撑，机器人已松手且双脚在地面稳定2秒；曾在椅面形成有效足部承载时抓取并移出目标，不曾通过抛掷或目标自由坠落绕过带物下椅。椅子未倾覆；普通支撑接触不算碰撞失败。",
+    "budget_development_seconds": 240,
+    "formal_budget_status": "候选开发时限，需新场景合法见证校准冻结；不按正式模型改时限。",
+    "termination_notes": "正常扶架规定立柱和临时放回高架允许；严重跌落、椅倾覆、抛落目标等公开禁止事件按冻结规则结束，正常换脚/换握不提前结束。",
+    "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+  },
+  "negative_tests": [
+    "在地面伸手直接取到物体：该场景不满足任务设计，标布局失效而非模型失败。",
+    "脚碰椅背但未在椅面承载：不得拿到登高分。",
+    "把盒子扔到框里后下椅：终态正确仍不满足受控带物下移规则。"
+  ],
+  "evaluation_contract": {
+    "formal_instances": [
+      {
+        "id": "E1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "E2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "E3",
+        "scene_seed": 1003
+      }
+    ],
+    "development_instances": [
+      {
+        "id": "D1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "D2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "D3",
+        "scene_seed": 1003
+      }
+    ],
+    "episodes_per_model_per_formal_instance": 1,
+    "development_budget_s": 240,
+    "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+    "stable_s": 2,
+    "independent_task_model_instance": true,
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1",
+      "same_seed_reproducible": true,
+      "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+    }
+  },
+  "seed_policy": {
+    "official_seeds": [
+      1001,
+      1002,
+      1003
+    ],
+    "instance_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "selector_revision": "seed-instances-20261107-r1"
+  }
+}

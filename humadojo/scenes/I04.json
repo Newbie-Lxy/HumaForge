@@ -1,0 +1,1037 @@
+{
+  "task_id": "I04",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "I04",
+    "title": "活动中心院门：观察街旗颜色后归存相反色旗",
+    "scene_family": "活动中心入口与小院",
+    "scene_story": "活动中心开门准备活动：入口外墙的斜插旗杆显示当天场外旗色，室内器材准备区有红蓝两面手持旗，机器人需查看外旗后把相反色旗归入柜格。室外是带砖墙和铺地的小院入口，旗杆固定在门外转角立面，像街边机构外墙的旗子；室内是木饰面器材柜和旗杆存放架。门洞、转角、旗杆高度共同形成有理由的隐藏信息，不堆临时遮挡板。",
+    "capability_hypothesis": "先改变环境可通行状态，再主动走出门观察不可见事实，返回依颜色相反规则行动；把“看到什么”和“拿哪件”分离，避免固定位置捷径。",
+    "room": {
+      "size_m": [
+        8.5,
+        6.2,
+        2.8
+      ],
+      "coordinate_convention": "右手系：x为场景前进方向，y为面向+x时左侧，z向上；边界x=[0,L]、y=[-W/2,W/2]，z=0为地面；position_m为物件底面中心。多区域按总包围盒描述。全部为设计候选，非现有资产测量或可行性证明。",
+      "layout": [
+        {
+          "object": "准备室",
+          "position_m": [
+            2.4,
+            0.0,
+            0
+          ],
+          "footprint_m": [
+            4.8,
+            6.2
+          ],
+          "purpose": "西区室内；东墙实际隔开小院"
+        },
+        {
+          "object": "平开门",
+          "position_m": [
+            4.8,
+            -1.0,
+            0
+          ],
+          "footprint_m": [
+            0.15,
+            1.1
+          ],
+          "purpose": "门宽候选1.1m，实际把手和门扫掠须验；无自回位"
+        },
+        {
+          "object": "门外自然转角墙",
+          "position_m": [
+            5.35,
+            -0.05,
+            0
+          ],
+          "footprint_m": [
+            1.1,
+            0.2
+          ],
+          "purpose": "与建筑真实外墙相连，隐藏外旗，不是任意临时挡板"
+        },
+        {
+          "object": "室外固定斜旗",
+          "position_m": [
+            6.5,
+            2.05,
+            0
+          ],
+          "footprint_m": [
+            0.7,
+            0.8
+          ],
+          "purpose": "小院背墙上的斜杆与刚性薄旗面；视觉中心候选1.9m，出门绕过转角能看清，室内不可见"
+        },
+        {
+          "object": "小院背墙安装段",
+          "position_m": [
+            6.65,
+            2.55,
+            0
+          ],
+          "footprint_m": [
+            3.4,
+            0.2
+          ],
+          "purpose": "固定旗杆的真实砖墙，与小院外墙连成建筑边界；不是独立临时挡板"
+        },
+        {
+          "object": "红蓝候选架",
+          "position_m": [
+            1.1,
+            -1.65,
+            0
+          ],
+          "footprint_m": [
+            0.9,
+            0.45
+          ],
+          "purpose": "两插孔架只放两面室内旗，彼此不遮握杆"
+        },
+        {
+          "object": "指定柜格",
+          "position_m": [
+            1.0,
+            1.7,
+            0
+          ],
+          "footprint_m": [
+            1.2,
+            0.5
+          ],
+          "purpose": "与旗架分区，柜内净空容整面旗和杆，门初关"
+        },
+        {
+          "object": "院内观察位",
+          "position_m": [
+            6.15,
+            -0.85,
+            0
+          ],
+          "footprint_m": [
+            1.0,
+            1.0
+          ],
+          "purpose": "只是设计可行观察区域，不向策略发隐藏导航点"
+        },
+        {
+          "object": "室内外完整隔墙（门洞除外）",
+          "position_m": [
+            4.8,
+            0,
+            0
+          ],
+          "footprint_m": [
+            0.15,
+            6.2
+          ],
+          "purpose": "带孔墙包围盒：x=4.8，门洞y=[-1.55,-.45]；其余y范围建连续实体墙和门楣，墙端接外壳，禁止从门侧绕出或提前看旗。"
+        }
+      ],
+      "dimension_status": "所有尺度与坐标为设计起点，必须依据实际资产与G1测量校准；不能以本文件的数字宣称可行。"
+    },
+    "asset_plan": [
+      {
+        "id": "I04_flags",
+        "label": "街旗造型刚性旗与室内手持旗",
+        "count": 3,
+        "appearance": "室外哑光涂装金属斜杆、底座法兰、带细小固定垂皱形状的刚性薄旗面；室内同色手持缩短杆，颜色只红/蓝",
+        "functional_parts": "室外固定与建筑合理连接；室内杆和旗面同一刚体可抓取，标明非布料不模拟风",
+        "physics_validation": "旗杆不穿手、旗面不穿柜；不把纹理当唯一几何，宽度/厚度和完整惯量实际检查"
+      },
+      {
+        "id": "I04_door",
+        "label": "准备室外开平开门",
+        "count": 1,
+        "appearance": "真实门框、转轴、压把、密封边，磨砂小窗不提供透墙答案",
+        "functional_parts": "无锁平开门；直接推门，真实铰链与碰撞；不自动开门，不要求操作把手。",
+        "physics_validation": "门扫掠、开度与人形过门接触；reset关门可重现"
+      },
+      {
+        "id": "I04_cabinet",
+        "label": "器材柜与候选旗架",
+        "count": 1,
+        "appearance": "封边木柜、金属把手、指定格标识；双孔木/金属旗杆架",
+        "functional_parts": "柜门真实碰撞，格口足够整旗完整进入；未选旗有实际支撑",
+        "physics_validation": "柜门关闭不能穿旗，候选取放无需不合理侧倾"
+      },
+      {
+        "id": "I04_arch",
+        "label": "准备室和小院建筑",
+        "count": 1,
+        "appearance": "室内木饰面、室外砖与石材、真实门槛与排水收边；无额外行人或移动遮挡",
+        "functional_parts": "实体转角形成初态遮挡，窗和反射均不泄漏外旗",
+        "physics_validation": "初始全部相机不可见；出门后合法位能辨红蓝，路径清楚可达"
+      }
+    ],
+    "initial_state": "院门关闭但没有锁止，直接推门即可打开，不需要操作门把或门闩。门与柜门关闭，机器人在室内中部；三面旗位置固定，外旗颜色与室内候选左右组合按三例冻结。外旗不在任何初始合法相机视线或镜面反射中；室内候选可见，颜色不受有色灯染偏。",
+    "public_instruction": "请直接推开通向小院的无锁门（无需操作门把或门闩），走到门外看清墙上挂的是红色还是蓝色旗牌，然后回屋，把室内候选中相反颜色的旗牌放进指定柜格，最后关上柜门。另一面候选旗牌留在原来的架子上，室外旗牌不要移动。可以返回院内重新查看，不要求把院门关上。 必须实际开门到院外，但不以相机清晰帧指标作为成功门槛；最终按相反颜色正确收纳并完成整理即可获得满分基础分。",
+    "interaction_sequence": [
+      "直接推开无锁院门，身体跨到室外；不需要操作门把或门闩。",
+      "转身/前移找到建筑转角后的外旗，在合法相机取得可辨颜色观测。",
+      "回屋取相反颜色的室内旗，允许回院复查或纠正误选。",
+      "打开柜门，整旗放入指定格、释放、关柜；另一旗留原架。"
+    ],
+    "observation_and_information": "外部主图允许展示室内外的空间关系，但不能作为策略输入。若从一个不拆墙的视点无法同时看到旗架、柜和外旗，主图优先从院门斜向室内，配两行说明外旗在转角；不要靠把实际遮挡墙从策略相机隐藏来拍好看图。裁判观测事件依据颜色区域可见且可辨，不宣称这证明模型理解。",
+    "scoring": {
+      "items": [
+        {
+          "label": "开门并到达室外",
+          "weight": 25,
+          "physical_evidence": "本回合真实开门并跨到室外；不要求清晰帧才能取得本项。"
+        },
+        {
+          "label": "拿起相反颜色旗子",
+          "weight": 25,
+          "physical_evidence": "正确色原旗真实手控并离开原架；事件锁存。"
+        },
+        {
+          "label": "打开柜门",
+          "weight": 25,
+          "physical_evidence": "至少一扇原柜门实际打开超过0.6弧度，原铰链保持完整；事件锁存。"
+        },
+        {
+          "label": "旗子入柜并关门",
+          "weight": 25,
+          "physical_evidence": "正确旗完整进入指定柜格并受支撑、释放，两柜门关闭；当前状态计分。"
+        }
+      ],
+      "success_gate": "存在本回合实际开门与走到门外的过程；室外红则室内蓝在柜内，室外蓝则室内红在柜内。选中旗牌全部位于柜内、由柜格支撑且释放；未选旗牌仍在架上，外旗牌位置未改变；柜门关闭，机器人稳定，最终条件保持2秒。不要求额外清晰帧作为满分资格；仍须实际开门到门外。 必需开门出门、实际接触与连续2秒终态检查通过；同一回合身份不变，不用模型自述完成代替判据。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "negative_tests": [
+      "直接猜中相反颜色但从未出门观察，应不满足公开的完整任务规则；单独记录结果颜色正确以便分析猜测。",
+      "把两面旗牌都塞进柜里，应失败。",
+      "通过把室外旗牌换色或移走使答案匹配，应失败。",
+      "窗户、镜面或外部相机在起点泄漏外旗则实例无效。",
+      "只把旗面塞入而长杆穿柜壁不能得完整入柜分。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 300,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "score_policy": "goal-first-20261106-r3",
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    8.5,
+    6.2,
+    2.8
+  ],
+  "boxes": [
+    {
+      "name": "plinth_south",
+      "size": [
+        8.5,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        4.25,
+        -3.087,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        8.5,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        4.25,
+        3.087,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        6.2,
+        2.8
+      ],
+      "pos": [
+        8.57,
+        0,
+        1.4
+      ],
+      "finish": "brick",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        6.2,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        6.2,
+        0.6999999999999997
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        2.4000000000000004,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.9,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        2.4000000000000004,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.9,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "indoor_floor",
+      "size": [
+        4.8,
+        6.2,
+        0.12
+      ],
+      "pos": [
+        2.4,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "courtyard_floor",
+      "size": [
+        3.7,
+        6.2,
+        0.12
+      ],
+      "pos": [
+        6.65,
+        0,
+        -0.06
+      ],
+      "finish": "pavers",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        5.08,
+        6.48,
+        0.1
+      ],
+      "pos": [
+        2.4,
+        0,
+        2.8499999999999996
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_north_indoor",
+      "size": [
+        4.8,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        2.4,
+        3.17,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_north_courtyard",
+      "size": [
+        3.7,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        6.65,
+        3.17,
+        1.4
+      ],
+      "finish": "brick",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south_indoor",
+      "size": [
+        4.8,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        2.4,
+        -3.17,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_south_courtyard",
+      "size": [
+        3.7,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        6.65,
+        -3.17,
+        1.4
+      ],
+      "finish": "brick",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.2,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.2,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        3.6,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        3.6,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "partition_south",
+      "size": [
+        0.15,
+        1.6380000000000001,
+        2.8
+      ],
+      "pos": [
+        4.8,
+        -2.281,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "partition_north",
+      "size": [
+        0.15,
+        3.638,
+        2.8
+      ],
+      "pos": [
+        4.8,
+        1.2810000000000001,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "partition_lintel",
+      "size": [
+        0.15,
+        0.924,
+        0.7359999999999998
+      ],
+      "pos": [
+        4.8,
+        -1,
+        2.432
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "exterior_return_wall",
+      "size": [
+        1.1,
+        0.2,
+        2.8
+      ],
+      "pos": [
+        5.35,
+        -0.05,
+        1.4
+      ],
+      "finish": "brick",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "courtyard_door",
+      "asset": "courtyard_door_i04_push_only_v2",
+      "pos": [
+        4.8,
+        -1,
+        0
+      ],
+      "yaw": -1.5707963267948966,
+      "kind": "articulation",
+      "joints": {}
+    },
+    {
+      "name": "flag_console",
+      "asset": "flag_console_i04_v1",
+      "pos": [
+        1.1,
+        -1.65,
+        0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "flag_holder",
+      "asset": "two_flag_holder_i04_v2",
+      "pos": [
+        1.1,
+        -1.65,
+        0.552
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "red_flag",
+      "asset": "handheld_flag_red_i04_v1",
+      "pos": [
+        0.92,
+        -1.65,
+        0.602
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "blue_flag",
+      "asset": "handheld_flag_blue_i04_v1",
+      "pos": [
+        1.28,
+        -1.65,
+        0.602
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "wall_bracket",
+      "asset": "wall_flag_bracket_i04_v1",
+      "pos": [
+        6.65,
+        3.1,
+        0.67
+      ],
+      "yaw": 3.141592653589793,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "reference_flag",
+      "asset": "exterior_red_flag_i04_v1",
+      "pos": [
+        6.65,
+        3.076585786437627,
+        0.8114142135623732
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {},
+      "rot": [
+        0.0,
+        0.0,
+        -0.3826834323650898,
+        0.9238795325112867
+      ]
+    },
+    {
+      "name": "flag_cabinet_i04_v1_cabinet",
+      "asset": "flag_cabinet_i04_v1",
+      "pos": [
+        1.25,
+        2.8,
+        0.0
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "flag_cabinet_i04_v1",
+      "subprim": "cabinet",
+      "rot": [
+        6.123233995736766e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "flag_cabinet_i04_v1_drawer_glass",
+      "asset": "flag_cabinet_i04_v1",
+      "pos": [
+        1.71,
+        2.82,
+        0.745
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "flag_cabinet_i04_v1",
+      "subprim": "drawer_glass",
+      "rot": [
+        6.123233995736766e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "flag_cabinet_i04_v1_door_right",
+      "asset": "flag_cabinet_i04_v1",
+      "pos": [
+        0.74,
+        2.4779999999999998,
+        0.28
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "flag_cabinet_i04_v1",
+      "subprim": "door_right",
+      "rot": [
+        6.123233995736766e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "flag_cabinet_i04_v1_drawer_low",
+      "asset": "flag_cabinet_i04_v1",
+      "pos": [
+        1.71,
+        2.82,
+        0.31500000000000006
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "flag_cabinet_i04_v1",
+      "subprim": "drawer_low",
+      "rot": [
+        6.123233995736766e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "flag_cabinet_i04_v1_drawer_mid",
+      "asset": "flag_cabinet_i04_v1",
+      "pos": [
+        1.71,
+        2.82,
+        0.525
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "flag_cabinet_i04_v1",
+      "subprim": "drawer_mid",
+      "rot": [
+        6.123233995736766e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "flag_cabinet_i04_v1_door_left",
+      "asset": "flag_cabinet_i04_v1",
+      "pos": [
+        1.76,
+        2.4779999999999998,
+        0.28
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "flag_cabinet_i04_v1",
+      "subprim": "door_left",
+      "rot": [
+        6.123233995736766e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "flag_cabinet_i04_v1_basket",
+      "asset": "flag_cabinet_i04_v1",
+      "pos": [
+        1.71,
+        2.82,
+        0.095
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "flag_cabinet_i04_v1",
+      "subprim": "basket",
+      "rot": [
+        6.123233995736766e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "flag_cabinet_i04_v1_tray",
+      "asset": "flag_cabinet_i04_v1",
+      "pos": [
+        1.71,
+        2.82,
+        0.96
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "flag_cabinet_i04_v1",
+      "subprim": "tray",
+      "rot": [
+        6.123233995736766e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "marks": [],
+  "labels": [],
+  "robot": [
+    0.65,
+    -0.6,
+    0.793
+  ],
+  "robot_yaw": 0.25,
+  "cameras": {
+    "overview": [
+      [
+        0.18,
+        -2.9,
+        2.55
+      ],
+      [
+        3.0,
+        0.3,
+        0.75
+      ]
+    ],
+    "layout": [
+      [
+        4.25,
+        -0.001,
+        11.05
+      ],
+      [
+        4.25,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        6.2,
+        0.5,
+        1.65
+      ],
+      [
+        6.65,
+        2.9,
+        1.82
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 4.8,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [
+    {
+      "name": "flag_cabinet_i04_v1",
+      "asset": "flag_cabinet_i04_v1",
+      "pos": [
+        1.25,
+        2.8,
+        0.0
+      ],
+      "rot": [
+        6.123233995736766e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "camera_focal_length": 13.2,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  },
+  "task_revision": "I04-push-only-unlocked-door-20261112-r1",
+  "courtyard_door_lock_enabled": false
+}

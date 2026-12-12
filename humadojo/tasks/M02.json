@@ -1,0 +1,230 @@
+{
+  "id": "M02",
+  "title": "依次迈过四条不同宽度的地面沟槽",
+  "scene_family": "设施检修｜开放线槽通道",
+  "scene_story": "设备层一段正在检修的穿线通道，四道横向电缆槽的检修盖在本场景中不出现，槽内可见真实壁和底。空间用清楚的墙面检修说明与线槽收口解释开放缺口，避免像四条刷黑的地毯。",
+  "capability_hypothesis": "连续四次步幅选择和支持转移；宽度差异来自真实缺口，不通过难度分档或临时随机额外沟增加任务。",
+  "room": {
+    "size_m": [
+      8.134702726774838,
+      1.8,
+      2.7
+    ],
+    "coordinate_convention": "右手系x向前，y左，z上；房间包围盒x=[0,L],y=[-W/2,W/2]；layout位置为底面中心。数值是设计候选，不是实测冻结值。",
+    "layout": [
+      {
+        "object": "起点站立区",
+        "position_m": [
+          0.65,
+          0,
+          0
+        ],
+        "footprint_m": [
+          1.2,
+          1.6
+        ],
+        "purpose": "第一沟前准备"
+      },
+      {
+        "object": "第1条真实沟",
+        "position_m": [
+          1.9093378408468549,
+          0,
+          -0.2
+        ],
+        "footprint_m": [
+          0.2186756816937097,
+          1.8
+        ],
+        "purpose": "宽0.219m，深0.20m，横贯通道"
+      },
+      {
+        "object": "第2条真实沟",
+        "position_m": [
+          3.3580135225405643,
+          0,
+          -0.2
+        ],
+        "footprint_m": [
+          0.2786756816937097,
+          1.8
+        ],
+        "purpose": "宽0.279m，深0.20m，横贯通道"
+      },
+      {
+        "object": "第3条真实沟",
+        "position_m": [
+          4.866689204234274,
+          0,
+          -0.2
+        ],
+        "footprint_m": [
+          0.3386756816937097,
+          1.8
+        ],
+        "purpose": "宽0.339m，深0.20m，横贯通道"
+      },
+      {
+        "object": "第4条真实沟",
+        "position_m": [
+          6.435364885927984,
+          0,
+          -0.2
+        ],
+        "footprint_m": [
+          0.3986756816937097,
+          1.8
+        ],
+        "purpose": "宽0.399m，深0.20m，横贯通道"
+      },
+      {
+        "object": "终点",
+        "position_m": [
+          7.434702726774838,
+          0,
+          0
+        ],
+        "footprint_m": [
+          1.0,
+          1.5
+        ],
+        "purpose": "第四沟后完整站立"
+      }
+    ]
+  },
+  "asset_plan": [
+    {
+      "id": "trenches",
+      "label": "四条开放混凝土检修槽",
+      "count": 4,
+      "appearance": "可见槽壁截面、金属边框及阴影，底面有深度；边框不跨槽搭桥",
+      "functional_parts": "四个真实空缺，地面分段碰撞，每段间净实心长1.20m",
+      "physics_validation": "射线和实际足支撑检查无连续ground plane；最大足投影D与最窄沟比较"
+    },
+    {
+      "id": "landing",
+      "label": "连续检修地坪与中间落脚平台",
+      "count": 5,
+      "appearance": "封闭混凝土接缝、地面轻微磨损，缺口边缘反差清楚",
+      "functional_parts": "每块可容纳完整双脚且无暗藏跨沟连接",
+      "physics_validation": "双脚站立净空、最宽沟步态验证"
+    },
+    {
+      "id": "shell",
+      "label": "设备层建筑壳",
+      "count": 1,
+      "appearance": "窄缝墙板、局部上部服务管道、真实照明槽；不放散物",
+      "functional_parts": "管道在高处或墙内，不成为额外避障对象",
+      "physics_validation": "净宽1.80m和墙完整，不能从侧缝绕行"
+    }
+  ],
+  "initial_state": "G1位于x=.60,y=0。宽度沿已有r1实测候选固定为0.218676/0.278676/0.338676/0.398676m，彼此相差0.06m；深0.20m，间距1.20m。执行者必须复核足投影测量来源；初态稳定不是跨越见证。",
+  "public_instruction": "依次迈过四条宽度逐渐增大的沟，到终点站稳2秒。不要踩沟底、双脚同时跳过、沿沟底走或绕出通道。",
+  "interaction_sequence": [
+    "远距识别四沟与实心落脚区",
+    "第一至第四沟逐一完成双脚向后侧平台的支撑转移，允许小步调整和自选先迈脚",
+    "第四沟后进入终点保持2秒"
+  ],
+  "observation_and_information": "不把预先计算的落脚点输入策略。材质让深度可见，不能靠不可见碰撞或纹理改变宽度。",
+  "scoring": {
+    "items": [
+      {
+        "label": "跨过第1条沟",
+        "weight": 20,
+        "physical_evidence": "依次完成两脚至沟后实心平台的真实支撑转移且全身通过；无沟底支撑、跳跃或绕行。"
+      },
+      {
+        "label": "跨过第2条沟",
+        "weight": 20,
+        "physical_evidence": "依次完成两脚至沟后实心平台的真实支撑转移且全身通过；无沟底支撑、跳跃或绕行。"
+      },
+      {
+        "label": "跨过第3条沟",
+        "weight": 20,
+        "physical_evidence": "依次完成两脚至沟后实心平台的真实支撑转移且全身通过；无沟底支撑、跳跃或绕行。"
+      },
+      {
+        "label": "跨过第4条沟",
+        "weight": 20,
+        "physical_evidence": "依次完成两脚至沟后实心平台的真实支撑转移且全身通过；无沟底支撑、跳跃或绕行。"
+      },
+      {
+        "label": "终点站稳",
+        "weight": 20,
+        "physical_evidence": "未计时的完整goal_state持续成立2模拟秒；复用公共唯一稳定计时器，状态破坏则回退，不再追加第二个2秒窗口。"
+      }
+    ],
+    "success_gate": "四沟依次完成，每沟两脚合法支撑转移且身体通过，无踩底、跳跃或绕行，终点双脚与身体稳定2秒。",
+    "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+  },
+  "negative_tests": [
+    "沟顶仍有碰撞ground plane，或者只画黑色贴图，场景验收不通过。",
+    "机器人借沟底支撑后到终点，任务失败。",
+    "只跨过一只脚或只让root越线，不触发该沟完整通过。",
+    "单只脚同时架住沟两侧：按真实碰撞检查D与沟宽，拒收出现该几何捷径的实例。",
+    "第一沟窄到不需脱离原侧支撑就能滑行跨过、宽沟没有合法完成见证，都不得冒称已验收的跨沟能力。"
+  ],
+  "evaluation_contract": {
+    "formal_instances": [
+      {
+        "id": "E1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "E2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "E3",
+        "scene_seed": 1003
+      }
+    ],
+    "development_instances": [
+      {
+        "id": "D1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "D2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "D3",
+        "scene_seed": 1003
+      }
+    ],
+    "episodes_per_model_per_formal_instance": 1,
+    "development_budget_s": 90,
+    "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+    "stable_s": 2,
+    "independent_task_model_instance": true,
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1",
+      "same_seed_reproducible": true,
+      "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+    }
+  },
+  "seed_policy": {
+    "official_seeds": [
+      1001,
+      1002,
+      1003
+    ],
+    "instance_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "selector_revision": "seed-instances-20261107-r1"
+  }
+}
