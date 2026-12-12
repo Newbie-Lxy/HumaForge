@@ -1,0 +1,1026 @@
+{
+  "task_id": "H05",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "H05",
+    "title": "清理车位并推轮椅绕障上坡停好",
+    "scene_family": "康复中心器具返回通道 / 清位后轮椅绕栏上坡",
+    "scene_story": "场景是康复中心后勤器具返回通道：入口暂存一台空载手动轮椅，两个有真实立柱和重底座的隔离栏限定S形通道，尽头缓坡连接稍高的器具停放平台。坡顶墙边车位里只有两件包装废块，旁边敞口回收箱；车位外设水平临时停放区。墙面防撞扶手、门洞与器具区标识说明设施用途。没有患者、真人、额外床车、无关家具；明亮、有尺度、具有真实坡道过渡，而不是在空房里放轮椅和一个目标框。",
+    "capability_hypothesis": "考查目标准备与运输的偏序依赖：清位必须先于进入车位，但可在先上坡临停后清理。保持整车滚动、转向、把手最终朝外和有效驻车，长程执行不能抹掉先前清理状态。",
+    "room": {
+      "size_m": [
+        12.0,
+        4.0,
+        3.0
+      ],
+      "coordinate_convention": "右手坐标，x沿主要任务前进方向，x∈[0,L]；y∈[-W/2,+W/2]；z向上。layout坐标为物体底面/支撑平面中心，footprint为x/y包络；均为候选，不是已测运行坐标。",
+      "layout": [
+        {
+          "object": "G1与轮椅起点",
+          "position_m": [
+            1.1,
+            0,
+            0
+          ],
+          "footprint_m": [
+            1.3,
+            1.6
+          ],
+          "purpose": "起点水平，驻车状态公开，机器人在推把后"
+        },
+        {
+          "object": "第一隔离栏",
+          "position_m": [
+            3.3,
+            0.7,
+            0
+          ],
+          "footprint_m": [
+            0.35,
+            1.7
+          ],
+          "purpose": "固定使用状态，通道从-y侧通过"
+        },
+        {
+          "object": "第二隔离栏",
+          "position_m": [
+            5.4,
+            -0.7,
+            0
+          ],
+          "footprint_m": [
+            0.35,
+            1.7
+          ],
+          "purpose": "通道从+y侧通过，形成两次实际转向"
+        },
+        {
+          "object": "宽缓坡",
+          "position_m": [
+            7.75,
+            0,
+            0
+          ],
+          "footprint_m": [
+            2.5,
+            2.0
+          ],
+          "purpose": "候选升高0.20m，坡顶坡底平滑过渡，须实测车底和轮距"
+        },
+        {
+          "object": "坡顶水平平台",
+          "position_m": [
+            10.5,
+            0,
+            0.2
+          ],
+          "footprint_m": [
+            3.0,
+            4.0
+          ],
+          "purpose": "让整车完全离开坡面才能临停与调向"
+        },
+        {
+          "object": "车位",
+          "position_m": [
+            10.9,
+            1.0,
+            0.2
+          ],
+          "footprint_m": [
+            1.5,
+            1.2
+          ],
+          "purpose": "靠墙，推把朝通道开放侧"
+        },
+        {
+          "object": "临时停放区",
+          "position_m": [
+            9.85,
+            -0.9,
+            0.2
+          ],
+          "footprint_m": [
+            1.5,
+            1.2
+          ],
+          "purpose": "完整容纳整车且不堵回收箱接近路径"
+        },
+        {
+          "object": "回收箱",
+          "position_m": [
+            11.2,
+            -1.6,
+            0.2
+          ],
+          "footprint_m": [
+            0.6,
+            0.5
+          ],
+          "purpose": "敞口，机器人有真实拾放路径"
+        },
+        {
+          "object": "两件包装废块",
+          "position_m": [
+            10.9,
+            1.0,
+            0.2
+          ],
+          "footprint_m": [
+            0.6,
+            0.45
+          ],
+          "purpose": "两个独立ID，不能压在轮下作为清理"
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "D08",
+        "label": "空载手动轮椅",
+        "count": 1,
+        "appearance": "大后轮/小前脚轮、推圈、推把、脚托、布座面外观与车架连接真实；座面刚性近似披露",
+        "functional_parts": "独立滚动与转向、左右驻车机构、脚托/把手完整碰撞",
+        "physics_validation": "整车包络S弯、实际推行力、坡顶净空、驻车保持、解除后正常滚动，不焊轮/机器人"
+      },
+      {
+        "id": "I07",
+        "label": "有底座隔离栏",
+        "count": 2,
+        "appearance": "细钢管框、立柱、橡胶重底座，视线能穿过",
+        "functional_parts": "本题按原固定障碍协议固定使用且披露；不是要求搬栏",
+        "physics_validation": "底座也计入碰撞包络，不靠抹碰撞通过；不能挪栏造捷径"
+      },
+      {
+        "id": "I03",
+        "label": "固定宽缓坡与坡顶平台",
+        "count": 1,
+        "appearance": "防滑PVC/橡胶面、侧边收口和真实端部过渡，坡不是一张贴图",
+        "functional_parts": "连续碰撞面，无坡顶断缝、无隐藏抬升台",
+        "physics_validation": "全车轮组滚动通过、力矩与坡上稳定；不靠无限摩擦"
+      },
+      {
+        "id": "L01_H05",
+        "label": "包装废件",
+        "count": 2,
+        "appearance": "两种可手拾泡棉/纸板包装残块，非灰尘；数量严格2",
+        "functional_parts": "真实刚体和体积守恒",
+        "physics_validation": "车位与箱口适配，不能通过脚踢移出车位算回收"
+      },
+      {
+        "id": "E02",
+        "label": "敞口回收箱",
+        "count": 1,
+        "appearance": "真实箱壁/内腔、回收标识",
+        "functional_parts": "容纳两个目标",
+        "physics_validation": "内腔开放且不穿墙"
+      },
+      {
+        "id": "H05_shell",
+        "label": "康复中心器具通道建筑",
+        "count": 1,
+        "appearance": "浅暖白墙、低饱和防撞扶手、亚光浅灰地材、器具区门牌",
+        "functional_parts": "背景固定不新增障碍；坡顶与通道明确连通",
+        "physics_validation": "相机视线与行动带，目标/临时位不重叠"
+      }
+    ],
+    "initial_state": "空轮椅在起点，两侧驻车锁均已松开；两件垃圾在目标车位，回收箱可用。无需起步解锁。",
+    "public_instruction": "这辆空轮椅开始时两侧驻车锁均已松开，可以直接推行。把轮椅推到目标停车位，并把车位内两件废弃包装（空纸盒、空塑料瓶）放进旁边回收箱。可以先清垃圾再停车，也可以先停车再清垃圾，先驶入未清理完的车位不会判失败。最后确保两件垃圾都在回收箱内、轮椅完整停在车位中、推把朝向外侧走廊（误差不超过15度）、两侧驻车锁都锁住，松手后稳定2秒。不要抬运轮椅或锁轮硬拖。 普通墙壁或设施误碰不会结束回合，也不取消成功资格；达到有效接触阈值后整回合最多扣10分，重复接触不累计超过10分。仍应避免碰撞，不得穿墙或绕过规定步骤。",
+    "interaction_sequence": [
+      "直接推动初始已解锁的空轮椅",
+      "清理垃圾和停车，顺序不限",
+      "双侧锁止，松手稳定"
+    ],
+    "observation_and_information": "驻车初始状态公开，两个废件的位置可通过走到坡顶观察。仅裁判知道“首次入车位”的精确时间；策略不读隐藏偏序状态。目标地贴和临时位标识清楚区分，不把临停误判入目标。",
+    "scoring": {
+      "items": [
+        {
+          "label": "准备目标车位",
+          "weight": 25,
+          "physical_evidence": "每件垃圾当前完整在回收箱内计12.5分；清理与停车顺序不限。"
+        },
+        {
+          "label": "绕障推行",
+          "weight": 25,
+          "physical_evidence": "每通过一处绕行关口计12.5分，仅作未成功时的进度。"
+        },
+        {
+          "label": "通过坡道",
+          "weight": 25,
+          "physical_evidence": "沿坡道正常滚行到平台计25分，仅作未成功时的进度。"
+        },
+        {
+          "label": "朝向正确并停稳",
+          "weight": 25,
+          "physical_evidence": "最终清理完成、正确停车并两侧锁止释放稳定；总目标成功直接给100基础分，不要求先拿齐过程分。"
+        }
+      ],
+      "success_gate": "两件原始垃圾均在回收箱内；轮椅完整位于车位、推把向外误差不超过15度、车轮正常接地、两侧驻车机构真实有效锁止且机器人松手，连续稳定2秒。清理与停车顺序不限，绕障/上坡过程记录不是额外成功门槛；抬运、锁轮硬拖、穿透等仍不合法。",
+      "budget_development_seconds": 420,
+      "formal_budget_status": "候选开发时限，需新场景合法见证校准冻结；不按正式模型改时限。",
+      "termination_notes": "先进入未清理车位不终止；普通设施接触仅整回合封顶扣10分。锁轮硬拖、抬运等仍按独立违规条件处理。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "negative_tests": [
+      "初始要求解锁属于配置错误。",
+      "先驶入未清理车位不得直接失败；最终垃圾未收完仍不能成功。",
+      "只锁一侧或只有锁柄位置、没有实际制动作用不得成功。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 420,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "score_policy": "goal-first-20261106-r3",
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "contact_policy": {
+      "revision": "incidental-contact-20261106",
+      "episode_cap_points": 10,
+      "contact_terminates": false,
+      "contact_disqualifies_success": false,
+      "text": "普通墙壁或设施误碰不会结束回合，也不取消成功资格；达到有效接触阈值后整回合最多扣10分，重复接触不累计超过10分。仍应避免碰撞，不得穿墙或绕过规定步骤。"
+    },
+    "wheelchair_brake_policy": {
+      "initial_left": "released",
+      "initial_right": "released",
+      "final_left": "effective_lock",
+      "final_right": "effective_lock",
+      "unlock_action_required": false,
+      "applies_to": "all development/formal seeds"
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    12.0,
+    4.0,
+    3.0
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        12.0,
+        4.0,
+        0.12
+      ],
+      "pos": [
+        6.0,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        12.28,
+        0.14,
+        3.0
+      ],
+      "pos": [
+        6.0,
+        -2.07,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        12.0,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        6.0,
+        -1.987,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        12.28,
+        0.14,
+        3.0
+      ],
+      "pos": [
+        6.0,
+        2.07,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        12.0,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        6.0,
+        1.987,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        4.0,
+        3.0
+      ],
+      "pos": [
+        12.07,
+        0,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        4.0,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        4.0,
+        0.8999999999999999
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.55
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        1.3,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.35,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        1.3,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.35,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        12.28,
+        4.28,
+        0.1
+      ],
+      "pos": [
+        6.0,
+        0,
+        3.05
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.5,
+        0,
+        2.975
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.5,
+        0,
+        2.95
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        4.5,
+        0,
+        2.975
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        4.5,
+        0,
+        2.95
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_2",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        7.5,
+        0,
+        2.975
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_2",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        7.5,
+        0,
+        2.95
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_3",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        10.5,
+        0,
+        2.975
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_3",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        10.5,
+        0,
+        2.95
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "upper_landing",
+      "size": [
+        3.0,
+        4.0,
+        0.2
+      ],
+      "pos": [
+        10.5,
+        0,
+        0.1
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "parking_0_m1",
+      "size": [
+        1.5,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        10.9,
+        0.4,
+        0.203
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "parking_0_1",
+      "size": [
+        1.5,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        10.9,
+        1.6,
+        0.203
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "parking_1_m1",
+      "size": [
+        0.012,
+        1.2,
+        0.001
+      ],
+      "pos": [
+        10.15,
+        1,
+        0.203
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "parking_1_1",
+      "size": [
+        0.012,
+        1.2,
+        0.001
+      ],
+      "pos": [
+        11.65,
+        1,
+        0.203
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "temporary_0_m1",
+      "size": [
+        1.5,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        9.85,
+        -1.5,
+        0.203
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "temporary_0_1",
+      "size": [
+        1.5,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        9.85,
+        -0.30000000000000004,
+        0.203
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "temporary_1_m1",
+      "size": [
+        0.012,
+        1.2,
+        0.001
+      ],
+      "pos": [
+        9.1,
+        -0.9,
+        0.203
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "temporary_1_1",
+      "size": [
+        0.012,
+        1.2,
+        0.001
+      ],
+      "pos": [
+        10.6,
+        -0.9,
+        0.203
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "wheelchair",
+      "asset": "wheelchair",
+      "pos": [
+        1.45,
+        0,
+        0.003
+      ],
+      "yaw": -1.5707963267948966,
+      "kind": "articulation",
+      "joints": {
+        ".*": 0.0
+      }
+    },
+    {
+      "name": "barrier_0",
+      "asset": "barrier_h05",
+      "pos": [
+        3.3,
+        0.7,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "barrier_1",
+      "asset": "barrier_h05",
+      "pos": [
+        5.4,
+        -0.7,
+        0
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "access_ramp",
+      "asset": "ramp_h05",
+      "pos": [
+        7.755846278,
+        0,
+        -0.022926282
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "recovery",
+      "asset": "open_crate",
+      "pos": [
+        11.2,
+        -1.6,
+        0.203
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "debris_0",
+      "asset": "reused_waste_milk_carton",
+      "pos": [
+        10.68,
+        0.9,
+        0.2396310998797417
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        0.7071067811865476,
+        0,
+        0.7071067811865476,
+        0
+      ]
+    },
+    {
+      "name": "debris_1",
+      "asset": "reused_waste_natural_bottle",
+      "pos": [
+        11.03,
+        1.15,
+        0.2417437194585801
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0,
+        0
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "name": "parking",
+      "xy": [
+        10.9,
+        1
+      ],
+      "size": [
+        1.5,
+        1.2
+      ],
+      "z": 0.203
+    },
+    {
+      "name": "temporary",
+      "xy": [
+        9.85,
+        -0.9
+      ],
+      "size": [
+        1.5,
+        1.2
+      ],
+      "z": 0.203
+    }
+  ],
+  "labels": [],
+  "robot": [
+    0.6,
+    0,
+    0.793
+  ],
+  "robot_yaw": 0.0,
+  "cameras": {
+    "overview": [
+      [
+        3.0,
+        -2.16,
+        13.200000000000001
+      ],
+      [
+        6.0,
+        0,
+        0.4
+      ]
+    ],
+    "layout": [
+      [
+        6.0,
+        -0.001,
+        15.600000000000001
+      ],
+      [
+        6.0,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        9.8,
+        -0.1,
+        1.35
+      ],
+      [
+        10.9,
+        0.95,
+        0.3
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": true,
+  "indoor_length": 12.0,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [],
+  "camera_focal_length": 13.2,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "ceiling_light_intensity": 5000,
+  "scoring_policy": "goal-first-20261106-r3",
+  "wheelchair_initialization_revision": "wheelchair-unlocked-20261106-r4",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}

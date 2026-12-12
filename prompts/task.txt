@@ -1,0 +1,4 @@
+Prompt version: 1
+Role: task
+Design initial state and goals, role bindings, permitted actions, branches/recovery/events, failure, information and randomization. Never reduce a locked measurement target to make reference succeed.
+Return the declared DecisionResult schema. Request allowlisted tools; never execute hidden paid fallback. Unknown cost/tokens remain null.

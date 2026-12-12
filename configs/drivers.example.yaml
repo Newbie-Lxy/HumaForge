@@ -1,0 +1,32 @@
+default: codex
+paid_api_enabled: false
+providers:
+  openai:
+    protocol: responses
+    model: REPLACE_WITH_ACCOUNT_AVAILABLE_MODEL_ID
+    endpoint: https://api.openai.com/v1/responses
+    api_key_env: OPENAI_API_KEY
+    timeout_s: 180
+    max_output_tokens: 8192
+    paid_api_enabled: false
+    reasoning: {effort: high}
+  anthropic:
+    protocol: anthropic_messages
+    model: REPLACE_WITH_ACCOUNT_AVAILABLE_MODEL_ID
+    endpoint: https://api.anthropic.com/v1/messages
+    api_key_env: ANTHROPIC_API_KEY
+    timeout_s: 180
+    max_output_tokens: 8192
+    paid_api_enabled: false
+    # thinking and output_effort are provider/model-specific; no implicit OpenAI parameter mapping.
+  compatible:
+    protocol: chat_completions
+    endpoint: https://REPLACE/v1/chat/completions
+    model: REPLACE
+    api_key_env: COMPATIBLE_API_KEY
+    timeout_s: 120
+    max_output_tokens: 4096
+    paid_api_enabled: false
+    supports_images: false
+    supports_tools: false
+    supports_structured: false

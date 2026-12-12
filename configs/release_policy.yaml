@@ -1,0 +1,5 @@
+version: validated-v1
+required_artifact_types: [IntentSpec, AssetBundle, SceneSpec, SceneInstance, RobotProfile, ProtocolSpec, TaskSpec, ScoreSpec]
+required_check_scopes: [asset_physics, scene_physics, scoring_contract, protocol_contract]
+reference_execution_required: false
+rationale: 'A successful solver is evidence, not universal task admission. Required contracts and physical validity must pass; feasibility scope and reference failures remain visible.'

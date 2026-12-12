@@ -1,0 +1,10 @@
+# Bundled layout used by the phase-2 distribution.
+# Run scripts/configure.py to resolve these paths for the current checkout.
+artisan: ./third_party/artisan_wrapper
+robolab: ./third_party/robolab
+bigym2: ./third_party/bigym2
+scenesmith: ./third_party/scenesmith
+scenesmith_python: ./third_party/scenesmith/.venv/bin/python
+usd_python: ./.venvs/core/bin/python
+cloth_python: ./.venvs/cloth/bin/python
+asset_library: ./assets

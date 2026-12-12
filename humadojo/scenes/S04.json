@@ -1,0 +1,867 @@
+{
+  "task_id": "S04",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "S04",
+    "title": "按高度递增摆放三张展台",
+    "scene_family": "展览空间｜空展台布置",
+    "scene_story": "布展尚未摆入展品的小展厅，三张有真实台面和四脚的展示台从准备区移到展墙前，形成由低到高的节奏。展墙轨道灯、墙面标题和细地面定位点说明用途；不添加展品、观众、额外家具或把答案写在台上。",
+    "capability_hypothesis": "可见高度比较、身体与家具移动包络、最终空间排序；区别I03需主动看桌底编号。",
+    "room": {
+      "size_m": [
+        6.2,
+        4.6,
+        3.1
+      ],
+      "coordinate_convention": "右手系x向前，y左，z上；房间包围盒x=[0,L],y=[-W/2,W/2]；layout位置为底面中心。数值是设计候选，不是实测冻结值。",
+      "layout": [
+        {
+          "object": "低台起点",
+          "position_m": [
+            1.2,
+            -1.1,
+            0
+          ],
+          "footprint_m": [
+            0.65,
+            0.55
+          ],
+          "purpose": "候选高.35m，顺序打乱"
+        },
+        {
+          "object": "中台起点",
+          "position_m": [
+            2.4,
+            0.8,
+            0
+          ],
+          "footprint_m": [
+            0.65,
+            0.55
+          ],
+          "purpose": "候选高.55m"
+        },
+        {
+          "object": "高台起点",
+          "position_m": [
+            1.1,
+            0.8,
+            0
+          ],
+          "footprint_m": [
+            0.65,
+            0.55
+          ],
+          "purpose": "候选高.80m"
+        },
+        {
+          "object": "第一目标位",
+          "position_m": [
+            4.9,
+            -1.25,
+            0
+          ],
+          "footprint_m": [
+            0.8,
+            0.7
+          ],
+          "purpose": "箭头起点，三位轮廓同尺寸"
+        },
+        {
+          "object": "第二目标位",
+          "position_m": [
+            4.9,
+            0,
+            0
+          ],
+          "footprint_m": [
+            0.8,
+            0.7
+          ],
+          "purpose": "同一展墙"
+        },
+        {
+          "object": "第三目标位",
+          "position_m": [
+            4.9,
+            1.25,
+            0
+          ],
+          "footprint_m": [
+            0.8,
+            0.7
+          ],
+          "purpose": "箭头终点"
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "display_tables",
+        "label": "三张固定高度四脚展台",
+        "count": 3,
+        "appearance": "同系列粉末涂装腿、平整台面、合理腿间撑，不能用三实体色方块当展台",
+        "functional_parts": "台面候选.65×.55m，高.35/.55/.80m，四脚真支撑，有限可推/搬质量",
+        "physics_validation": "逐台完整惯量/COM与倾覆验证，不只visual scale"
+      },
+      {
+        "id": "gallery_shell",
+        "label": "展墙与定位系统",
+        "count": 1,
+        "appearance": "轨道照明、哑光墙、窄边地面角标、方向箭头；高低序由几何看出",
+        "functional_parts": "三个落点大小相同，不按轮廓大小编码答案",
+        "physics_validation": "人+最大台通过准备区到任一位置有空间"
+      }
+    ],
+    "initial_state": "三台都在准备区且没有一台已落入正确目标，初始高低顺序打乱。目标位离起点需搬移，三台采用同一色系但不按高度给答案颜色。",
+    "public_instruction": "把备置区的三张空展台搬到墙前三个标记位置，沿地面箭头方向从矮到高排好。每张展台放在一个位置，保持正常直立，四个脚都落地；不要叠放或改变展台高度。全部摆好后松手并退到通道内，保持2秒。",
+    "interaction_sequence": [
+      "观察三台实际高度和箭头方向",
+      "自由选择搬运顺序，可以正常推移、拖移或抱起",
+      "每台各占一位四脚着地，全部放好后松手退开2秒"
+    ],
+    "observation_and_information": "原题是可见高度排序；不能把高度只存于隐藏元数据，也不新增读标签步骤。",
+    "scoring": {
+      "items": [
+        {
+          "label": "第一位置正确",
+          "weight": 30,
+          "physical_evidence": "最矮原展台当前在第一目标位，正常直立、四脚着地，与其他展台不接触；移开或倾覆即回退。 计分比例：0或1；语义：state。"
+        },
+        {
+          "label": "第二位置正确",
+          "weight": 30,
+          "physical_evidence": "中等高度原展台当前在第二目标位，正常直立、四脚着地，与其他展台不接触；移开或倾覆即回退。 计分比例：0或1；语义：state。"
+        },
+        {
+          "label": "第三位置正确",
+          "weight": 30,
+          "physical_evidence": "最高原展台当前在第三目标位，正常直立、四脚着地，与其他展台不接触；移开或倾覆即回退。 计分比例：0或1；语义：state。"
+        },
+        {
+          "label": "全部退开并稳定",
+          "weight": 10,
+          "physical_evidence": "三台排序与各自支撑状态共同成立，机器人已松手并退到通道内；任一目标状态失效则稳定计时清零。 计分比例：全部完整成功条件及2秒稳定窗口成立时为1，否则为0。；语义：state。"
+        }
+      ],
+      "success_gate": "3台均为原对象且分别占据3个不同目标区，沿箭头方向真实台面高度严格递增，各台正常直立、全底脚由地面支撑、相互不接触，机器人松手退开后稳定2秒。只排序标签、叠台、倾斜制造高度差或留一台在原处均不成功。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "negative_tests": [
+      "三张桌都入目标区但高度次序错误，不可成功。",
+      "把矮台垫高或叠在另一台上造出递增高度，必须拒收。",
+      "一台倒置后台面高度碰巧符合排序，不能通过正常直立和底脚支撑检查。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 360,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    6.2,
+    4.6,
+    3.1
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        6.2,
+        4.6,
+        0.12
+      ],
+      "pos": [
+        3.1,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        6.48,
+        0.14,
+        3.1
+      ],
+      "pos": [
+        3.1,
+        -2.3699999999999997,
+        1.55
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        6.2,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        3.1,
+        -2.287,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        6.48,
+        0.14,
+        3.1
+      ],
+      "pos": [
+        3.1,
+        2.3699999999999997,
+        1.55
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        6.2,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        3.1,
+        2.287,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        4.6,
+        3.1
+      ],
+      "pos": [
+        6.2700000000000005,
+        0,
+        1.55
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        4.6,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        4.6,
+        1.0
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.6
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        1.5999999999999999,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.5,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        1.5999999999999999,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.5,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        6.48,
+        4.88,
+        0.1
+      ],
+      "pos": [
+        3.1,
+        0,
+        3.15
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.55,
+        0,
+        3.075
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.55,
+        0,
+        3.0500000000000003
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        4.65,
+        0,
+        3.075
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        4.65,
+        0,
+        3.0500000000000003
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "target_0_0_m1",
+      "size": [
+        0.8,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        4.9,
+        -1.6,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_0_0_1",
+      "size": [
+        0.8,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        4.9,
+        -0.9,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_0_1_m1",
+      "size": [
+        0.012,
+        0.7,
+        0.001
+      ],
+      "pos": [
+        4.5,
+        -1.25,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_0_1_1",
+      "size": [
+        0.012,
+        0.7,
+        0.001
+      ],
+      "pos": [
+        5.300000000000001,
+        -1.25,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_1_0_m1",
+      "size": [
+        0.8,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        4.9,
+        -0.35,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_1_0_1",
+      "size": [
+        0.8,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        4.9,
+        0.35,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_1_1_m1",
+      "size": [
+        0.012,
+        0.7,
+        0.001
+      ],
+      "pos": [
+        4.5,
+        0,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_1_1_1",
+      "size": [
+        0.012,
+        0.7,
+        0.001
+      ],
+      "pos": [
+        5.300000000000001,
+        0,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_2_0_m1",
+      "size": [
+        0.8,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        4.9,
+        0.9,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_2_0_1",
+      "size": [
+        0.8,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        4.9,
+        1.6,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_2_1_m1",
+      "size": [
+        0.012,
+        0.7,
+        0.001
+      ],
+      "pos": [
+        4.5,
+        1.25,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_2_1_1",
+      "size": [
+        0.012,
+        0.7,
+        0.001
+      ],
+      "pos": [
+        5.300000000000001,
+        1.25,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "low",
+      "asset": "table_low",
+      "pos": [
+        1.2,
+        -1.1,
+        0.004
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "middle",
+      "asset": "table_mid",
+      "pos": [
+        2.4,
+        0.8,
+        0.004
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "high",
+      "asset": "table_high",
+      "pos": [
+        1.1,
+        0.8,
+        0.004
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    }
+  ],
+  "marks": [
+    {
+      "name": "target_0",
+      "xy": [
+        4.9,
+        -1.25
+      ],
+      "size": [
+        0.8,
+        0.7
+      ],
+      "z": 0.003
+    },
+    {
+      "name": "target_1",
+      "xy": [
+        4.9,
+        0
+      ],
+      "size": [
+        0.8,
+        0.7
+      ],
+      "z": 0.003
+    },
+    {
+      "name": "target_2",
+      "xy": [
+        4.9,
+        1.25
+      ],
+      "size": [
+        0.8,
+        0.7
+      ],
+      "z": 0.003
+    }
+  ],
+  "labels": [],
+  "robot": [
+    0.65,
+    -0.35,
+    0.793
+  ],
+  "robot_yaw": 0.0,
+  "cameras": {
+    "overview": [
+      [
+        5.95,
+        -2.1,
+        2.9
+      ],
+      [
+        3.6,
+        0,
+        0.15
+      ]
+    ],
+    "layout": [
+      [
+        3.1,
+        -0.001,
+        8.06
+      ],
+      [
+        3.1,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        0.3,
+        -1.9,
+        1.55
+      ],
+      [
+        1.6,
+        0.3,
+        0.5
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 6.2,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [],
+  "camera_focal_length": null,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}

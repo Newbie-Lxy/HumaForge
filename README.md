@@ -1,33 +1,66 @@
 # HumaForge
 
-### End-to-End Benchmark Generation and Evaluation for Full-Size Humanoid Robots
+HumaForge builds robot benchmark tasks from natural-language requirements. HumaDojo contains 30 humanoid tasks. This first release includes the construction framework, editable task specifications, scene specifications, evaluation code, and a mixed collection of generated and collected assets. More assets and the integrated backend distribution are planned for later releases.
 
-**From natural-language requests to interactive assets, task environments, and executable evaluation.**
+The v0.1.0 release includes 131 generated and 323 collected USD assets and a catalog of 24 robot models. It supports offline score replay and task authoring. Live generation and simulation require compatible external backends and a model worker or a controller, respectively.
 
-HumaForge is a research project for building and evaluating humanoid robot benchmarks. It brings asset generation, scene construction, task design, and scoring into one workflow, with editable intermediate outputs and feedback across stages.
+## Install the framework and download resources
 
-We are preparing our paper and open-source release. **Stay tuned for the paper, code, benchmark tasks, and assets!**
+Use Linux x86-64 with Python 3.11–3.13 and venv. Setup creates an isolated environment including CPU PyTorch for evaluation.
 
-## What we are building
+```bash
+git clone https://github.com/Newbie-Lxy/HumaForge.git
+cd HumaForge
+bash setup.sh
+```
 
-- **End-to-end benchmark generation.** Turn task requirements into assets, scenes, task specifications, and scoring programs. Generate new interactive assets when existing libraries do not meet a task's needs.
-- **Editable generation workflows.** Revise intermediate outputs and track their dependencies so that related scenes, bindings, and evaluation rules can be updated and checked together.
-- **Humanoid task evaluation.** Evaluate task progress, required actions, and conditions that must hold over time. Account for whole-body contact and support, and assess task completion separately from execution quality.
-- **A 30-task humanoid benchmark.** Cover manipulation, locomotion, and whole-body interaction with shared evaluation protocols and reusable task resources.
+This installs the framework and downloads HumaDojo's scene resources, G1 and the full asset library. Resource files are GitHub Release attachments; they are not stored in Git history. The installer verifies file hashes, supports retries and partial HTTP downloads, and skips unchanged resources.
 
-## Paper and open-source release
+```bash
+bash setup.sh --download-only  # resources only, without Python installation
+bash setup.sh --robots-all     # also download the additional robot collection
+python3 scripts/fetch_resources.py --verify
+```
 
-**We will open-source HumaForge.** Code and resources will be published progressively as they are prepared for release, with the main release planned following paper acceptance.
+To install from previously downloaded Release attachments, set `HUMAFORGE_RESOURCE_SOURCE=/path/to/release-assets` when running the same commands. Cached archives are under `.resource-cache` and can be deleted after installation.
 
-The planned release includes:
 
-- Benchmark generation tools and configuration examples
-- Humanoid task definitions, scenes, and evaluation code
-- Generated assets and asset preparation utilities
-- Documentation for setup, reproduction, and adding new tasks
+After installation:
 
-Third-party assets will retain their original attribution and licenses. Resources that cannot be redistributed will be accompanied by source links or preparation instructions.
+```bash
+.venvs/core/bin/humaforge --help
+.venvs/core/bin/humaforge --workspace ./workspace request demo "Build a robot task for placing an object in a container."
+.venvs/core/bin/humaforge --workspace ./workspace next
+```
 
-This repository currently serves as the project announcement. The implementation, benchmark files, and paper are not yet available here. Release details and usage instructions will be added as they become available.
+The request command creates a generation work item. Completing generation requires a configured model worker and generation backends.
 
-**Star or watch this repository to follow our progress. We look forward to sharing HumaForge with the community!**
+## Inspect or replay task scoring without a simulator
+
+```bash
+.venvs/core/bin/python humadojo/evaluation/cli.py --help
+.venvs/core/bin/python humadojo/evaluate.py list
+.venvs/core/bin/python humadojo/evaluate.py contract C04
+.venvs/core/bin/python humadojo/evaluate.py replay C04 path/to/physical_measurements.jsonl --out result.json
+```
+
+The replay input must contain the measurements required by the chosen task. Camera images or action descriptions alone are not sufficient. Controller code can remain separate: collect simulator measurements during execution, and feed them to the scorer. `docs/CONTROLLER_INTERFACE.md` describes this boundary.
+
+## Models and assets
+
+See the [asset loader](assets/README.md), [robot catalog](robots/README.md) and [controller interface](docs/CONTROLLER_INTERFACE.md). The HumaDojo reference scenes use the official seeds 1001, 1002 and 1003. Operators supply their own policies. The interface examples show how to provide joint efforts.
+
+## License and credit
+
+The authors dedicate all rights they hold in the code, documentation, task definitions and resources to the public domain under [CC0 1.0](LICENSE). You may use, modify, redistribute and commercialize these contributions without permission or attribution.
+
+Third-party components retain their own terms, including attribution, share-alike and commercial-use restrictions where applicable. See the [asset notices](third_party/ASSET_SOURCE_NOTICES.md), [upstream sources](third_party/sources.lock.yaml), bundled notices and individual model licenses. Asset manifests record provenance. HumaForge provides integration interfaces for existing tools including RoboLab, BiGym2, Artisan and SceneSmith.
+
+## Verify the installation
+
+Run from the repository root. The first suite checks the framework. The second checks scoring rules, physical measurements and controller interfaces using CPU fixtures.
+
+```bash
+.venvs/core/bin/python -m pytest -q tests
+PYTHONPATH=humadojo:humadojo/evaluation:src .venvs/core/bin/python -m pytest -q humadojo/evaluation
+```

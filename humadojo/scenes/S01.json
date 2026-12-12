@@ -1,0 +1,703 @@
+{
+  "task_id": "S01",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "S01",
+    "title": "从低位取箱并放到远处高层货架",
+    "scene_family": "档案与后勤｜收纳库房",
+    "scene_story": "小型档案与物资库房的一次入库动作：低位待上架区与高层正式存放架分离，目标格有正常库位标识。货架自身背撑、层板翻边、孔距和墙边收口构成真实储物设施，保持非任务层空置，避免额外箱子让目标识别变成新难点。",
+    "capability_hypothesis": "低位取物、高位可达和跨区携物共同约束；必须移动身体并判断箱体和层格的空间匹配。",
+    "room": {
+      "size_m": [
+        5.6,
+        3.8,
+        2.7
+      ],
+      "coordinate_convention": "右手系x向前，y左，z上；房间包围盒x=[0,L],y=[-W/2,W/2]；layout位置为底面中心。数值是设计候选，不是实测冻结值。",
+      "layout": [
+        {
+          "object": "低位待上架台",
+          "position_m": [
+            1.1,
+            -1.25,
+            0
+          ],
+          "footprint_m": [
+            1.0,
+            0.55
+          ],
+          "purpose": "支撑面候选.20m"
+        },
+        {
+          "object": "高层货架",
+          "position_m": [
+            4.65,
+            0.85,
+            0
+          ],
+          "footprint_m": [
+            1.4,
+            0.6
+          ],
+          "purpose": "朝向-y，目标层候选1.05–1.15m由G1测量冻结"
+        },
+        {
+          "object": "携物净通道",
+          "position_m": [
+            2.8,
+            0,
+            0
+          ],
+          "footprint_m": [
+            3.5,
+            1.5
+          ],
+          "purpose": "连接两工作区，禁止新增障碍"
+        },
+        {
+          "object": "箱体起点",
+          "position_m": [
+            1.1,
+            -1.25,
+            0.2
+          ],
+          "footprint_m": [
+            0.34,
+            0.24
+          ],
+          "purpose": "一个闭合硬箱，不是开口篮"
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "carry_box",
+        "label": "带明确握持部位的闭合硬箱",
+        "count": 1,
+        "appearance": "注塑塑料壳、真实卡扣、闭盖搭接、两侧手持位；不是无盖果篮",
+        "functional_parts": "外形候选.34×.24×.22m、有限质量，握持与封闭结构有实际碰撞",
+        "physics_validation": "含手指占用的高层放入净空，质量/惯量/COM，低位抓取路径；不凭中心点入格"
+      },
+      {
+        "id": "racks",
+        "label": "低位台与开放高层架",
+        "count": 2,
+        "appearance": "粉末涂装框架、层板折边和后部交叉撑，保持真实可制造厚度",
+        "functional_parts": "目标格净空候选宽.55深.40高.35m，高度需实际双手携箱可达",
+        "physics_validation": "载荷接触、不穿层板、箱体完整容纳且脱手可稳；禁止借梯"
+      },
+      {
+        "id": "archive_shell",
+        "label": "库房墙与照明",
+        "count": 1,
+        "appearance": "中性墙、灰地坪、侧窗或门上亮窗、库位标签",
+        "functional_parts": "不加额外可操作纸箱或关着的柜门",
+        "physics_validation": "目标层牌从初始/接近视角可辨"
+      }
+    ],
+    "initial_state": "目标箱在低架前部，低高两操作区中心相距约3.5m，双手初始释放。正式前以实际臂展与握持面测量证实不存在单一站位可完成取放；高层不因策略表现下降而临时降低。",
+    "public_instruction": "把低处的这一个收纳箱搬到高货架的标记格内，放稳后松开双手并退开一步，保持2秒。不要借用梯凳、移动货架或把箱子抛上去；途中可以合理暂放和重新抓取。",
+    "interaction_sequence": [
+      "识别库位与目标箱，降低身体形成真实抓持",
+      "取出、携物走到远处高架，允许合理暂放/重抓",
+      "对齐层格，整箱放到层板，松手退开一步稳定2秒"
+    ],
+    "observation_and_information": "目标层用正常库位铭牌和细边框标记，允许公开；不把隐藏可达姿态或GT箱坐标传给模型。",
+    "scoring": {
+      "items": [
+        {
+          "label": "取出目标箱",
+          "weight": 20,
+          "physical_evidence": "原目标箱曾从低位由机器人真实抓持取出并稳定控制，事件只计一次。 计分比例：0或1；语义：event。"
+        },
+        {
+          "label": "搬到高架",
+          "weight": 25,
+          "physical_evidence": "已合法携箱从低位跨区到达高架，且当前原箱仍位于高架操作/目标区域；箱被带回起始区则本项回退，运输历史保留。机器人放箱后按指令退开不扣分，不要求其继续留在高架操作区。 计分比例：0或1；语义：mixed。"
+        },
+        {
+          "label": "放入正确格",
+          "weight": 35,
+          "physical_evidence": "原箱当前完整在正确层格内、姿态正常且由层板承托；错层、卡边、悬空或仅手托住不计。 计分比例：0或1；语义：state。"
+        },
+        {
+          "label": "释放并稳定",
+          "weight": 20,
+          "physical_evidence": "全部目标条件成立，双手释放、机器人退开一步且箱体连续稳定2秒。 计分比例：0或1；语义：state。"
+        }
+      ],
+      "success_gate": "原目标箱实际离开低位，随机器人从低架区域运输到高架区域；最终箱体完整落在指定格承托面内、姿态正常，机器人松手且退开一步，箱体稳定2秒。放在错误层、卡在层板边缘、靠手托住或只把替代物放入均不成功。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "negative_tests": [
+      "箱中心在目标格内但半箱悬出层板，不能通过完整容纳检查。",
+      "机器人一直扶住箱体不松手，不能获得最终稳定成功。",
+      "初始箱和目标点靠得过近，固定站位即可完成，应在场景验收阶段拒收该实例。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 180,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    5.6,
+    3.8,
+    2.7
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        5.6,
+        3.8,
+        0.12
+      ],
+      "pos": [
+        2.8,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        5.88,
+        0.14,
+        2.7
+      ],
+      "pos": [
+        2.8,
+        -1.97,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        5.6,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        2.8,
+        -1.887,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        5.88,
+        0.14,
+        2.7
+      ],
+      "pos": [
+        2.8,
+        1.97,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        5.6,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        2.8,
+        1.887,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        3.8,
+        2.7
+      ],
+      "pos": [
+        5.67,
+        0,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        3.8,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        3.8,
+        0.6000000000000001
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.4000000000000004
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        1.2,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.2999999999999998,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        1.2,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.2999999999999998,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        5.88,
+        4.08,
+        0.1
+      ],
+      "pos": [
+        2.8,
+        0,
+        2.75
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.4,
+        0,
+        2.6750000000000003
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.4,
+        0,
+        2.6500000000000004
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        4.199999999999999,
+        0,
+        2.6750000000000003
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        4.199999999999999,
+        0,
+        2.6500000000000004
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "target_box_0_m1",
+      "size": [
+        0.44,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        4.2,
+        0.735,
+        1.18
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_box_0_1",
+      "size": [
+        0.44,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        4.2,
+        1.065,
+        1.18
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_box_1_m1",
+      "size": [
+        0.012,
+        0.33,
+        0.001
+      ],
+      "pos": [
+        3.98,
+        0.9,
+        1.18
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_box_1_1",
+      "size": [
+        0.012,
+        0.33,
+        0.001
+      ],
+      "pos": [
+        4.42,
+        0.9,
+        1.18
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "low_shelf",
+      "asset": "table_low",
+      "pos": [
+        1.1,
+        -1.25,
+        0.004
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "high_shelf",
+      "asset": "shelf",
+      "pos": [
+        4.65,
+        0.85,
+        0.004
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "target_box",
+      "asset": "archive_box",
+      "pos": [
+        1.1,
+        -1.25,
+        0.2
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    }
+  ],
+  "marks": [
+    {
+      "name": "target_box",
+      "xy": [
+        4.2,
+        0.9
+      ],
+      "size": [
+        0.44,
+        0.33
+      ],
+      "z": 1.18
+    }
+  ],
+  "labels": [
+    {
+      "kind": "wall",
+      "text": "STORAGE BAY / TARGET SLOT",
+      "pos": [
+        4.65,
+        1.72,
+        1.8
+      ],
+      "size": [
+        1.1,
+        0.14
+      ]
+    }
+  ],
+  "robot": [
+    0.7,
+    -1.8,
+    0.793
+  ],
+  "robot_yaw": 0.0,
+  "cameras": {
+    "overview": [
+      [
+        5.55,
+        -2.4,
+        2.55
+      ],
+      [
+        2.9,
+        0,
+        0.7
+      ]
+    ],
+    "layout": [
+      [
+        2.8,
+        -0.001,
+        7.279999999999999
+      ],
+      [
+        2.8,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        3.55,
+        -1.5,
+        1.55
+      ],
+      [
+        4.45,
+        0.85,
+        1.1
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 5.6,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [],
+  "camera_focal_length": null,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}

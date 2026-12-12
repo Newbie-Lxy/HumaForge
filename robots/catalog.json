@@ -1,0 +1,297 @@
+{
+  "source": {
+    "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+    "commit": "370c43965323c0944b433b202aac5058b5f907a9",
+    "groups": {
+      "humanoid": [
+        "unitree_g1",
+        "unitree_h1",
+        "apptronik_apollo",
+        "pal_talos",
+        "booster_t1",
+        "berkeley_humanoid",
+        "robotis_op3"
+      ],
+      "mobile_manipulator": [
+        "google_robot",
+        "hello_robot_stretch_3",
+        "pal_tiago_dual",
+        "rainbow_robotics_rby1"
+      ],
+      "quadruped": [
+        "anybotics_anymal_c",
+        "boston_dynamics_spot",
+        "unitree_go2"
+      ],
+      "arm": [
+        "franka_emika_panda",
+        "rethink_robotics_sawyer",
+        "universal_robots_ur5e",
+        "kuka_iiwa_14",
+        "kinova_gen3",
+        "agilex_piper"
+      ],
+      "hand": [
+        "shadow_hand",
+        "wonik_allegro",
+        "leap_hand"
+      ],
+      "aerial": [
+        "bitcraze_crazyflie_2"
+      ]
+    },
+    "files": 1098
+  },
+  "robots": [
+    {
+      "id": "unitree_g1",
+      "name": "Unitree G1",
+      "morphology": "humanoid",
+      "mjcf": "sources/menagerie/unitree_g1/g1_with_hands.xml",
+      "usd": "models/native_unitree_g1_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "unitree_h1",
+      "name": "Unitree H1",
+      "morphology": "humanoid",
+      "mjcf": "sources/menagerie/unitree_h1/h1.xml",
+      "usd": "models/native_unitree_h1_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "apptronik_apollo",
+      "name": "Apptronik Apollo",
+      "morphology": "humanoid",
+      "mjcf": "sources/menagerie/apptronik_apollo/apptronik_apollo.xml",
+      "usd": "models/native_apptronik_apollo_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "pal_talos",
+      "name": "PAL TALOS",
+      "morphology": "humanoid",
+      "mjcf": "sources/menagerie/pal_talos/talos_position.xml",
+      "usd": "models/native_pal_talos_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "booster_t1",
+      "name": "Booster T1",
+      "morphology": "humanoid",
+      "mjcf": "sources/menagerie/booster_t1/t1.xml",
+      "usd": "models/native_booster_t1_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "berkeley_humanoid",
+      "name": "Berkeley Humanoid",
+      "morphology": "humanoid",
+      "mjcf": "sources/menagerie/berkeley_humanoid/berkeley_humanoid.xml",
+      "usd": "models/native_berkeley_humanoid_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "robotis_op3",
+      "name": "ROBOTIS OP3",
+      "morphology": "humanoid",
+      "mjcf": "sources/menagerie/robotis_op3/op3.xml",
+      "usd": "models/native_robotis_op3_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "google_robot",
+      "name": "Google Robot",
+      "morphology": "mobile_manipulator",
+      "mjcf": "sources/menagerie/google_robot/robot.xml",
+      "usd": "models/native_google_robot_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "hello_robot_stretch_3",
+      "name": "Hello Robot Stretch 3",
+      "morphology": "mobile_manipulator",
+      "mjcf": "sources/menagerie/hello_robot_stretch_3/stretch.xml",
+      "usd": "models/native_hello_robot_stretch_3_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "pal_tiago_dual",
+      "name": "PAL TIAGo Dual",
+      "morphology": "mobile_manipulator",
+      "mjcf": "sources/menagerie/pal_tiago_dual/tiago_dual_position.xml",
+      "usd": "models/native_pal_tiago_dual_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "rainbow_robotics_rby1",
+      "name": "Rainbow RBY1",
+      "morphology": "mobile_manipulator",
+      "mjcf": "sources/menagerie/rainbow_robotics_rby1/rby1a_1.2.xml",
+      "usd": "models/native_rainbow_robotics_rby1_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required",
+      "simulation_options": {
+        "integrator": "implicitfast",
+        "solver": "Newton",
+        "iterations": 30,
+        "tolerance": 1e-06,
+        "cone": "elliptic",
+        "impratio": 100,
+        "timestep": 0.002
+      },
+      "options_source": "sources/menagerie/rainbow_robotics_rby1/scene_rby1a_1.2.xml"
+    },
+    {
+      "id": "anybotics_anymal_c",
+      "name": "ANYbotics ANYmal C",
+      "morphology": "quadruped",
+      "mjcf": "sources/menagerie/anybotics_anymal_c/anymal_c.xml",
+      "usd": "models/native_anybotics_anymal_c_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "boston_dynamics_spot",
+      "name": "Boston Dynamics Spot",
+      "morphology": "quadruped",
+      "mjcf": "sources/menagerie/boston_dynamics_spot/spot.xml",
+      "usd": "models/native_boston_dynamics_spot_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "unitree_go2",
+      "name": "Unitree Go2",
+      "morphology": "quadruped",
+      "mjcf": "sources/menagerie/unitree_go2/go2.xml",
+      "usd": "models/native_unitree_go2_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "franka_emika_panda",
+      "name": "Franka Panda",
+      "morphology": "arm",
+      "mjcf": "sources/menagerie/franka_emika_panda/panda.xml",
+      "usd": "models/native_franka_emika_panda_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "rethink_robotics_sawyer",
+      "name": "Rethink Sawyer",
+      "morphology": "arm",
+      "mjcf": "sources/menagerie/rethink_robotics_sawyer/sawyer.xml",
+      "usd": "models/native_rethink_robotics_sawyer_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "universal_robots_ur5e",
+      "name": "Universal Robots UR5e",
+      "morphology": "arm",
+      "mjcf": "sources/menagerie/universal_robots_ur5e/ur5e.xml",
+      "usd": "models/native_universal_robots_ur5e_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "kuka_iiwa_14",
+      "name": "KUKA iiwa 14",
+      "morphology": "arm",
+      "mjcf": "sources/menagerie/kuka_iiwa_14/iiwa14.xml",
+      "usd": "models/native_kuka_iiwa_14_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "kinova_gen3",
+      "name": "Kinova Gen3",
+      "morphology": "arm",
+      "mjcf": "sources/menagerie/kinova_gen3/gen3.xml",
+      "usd": "models/native_kinova_gen3_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "agilex_piper",
+      "name": "AgileX PiPER",
+      "morphology": "arm",
+      "mjcf": "sources/menagerie/agilex_piper/piper.xml",
+      "usd": "models/native_agilex_piper_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "shadow_hand",
+      "name": "Shadow Hand",
+      "morphology": "hand",
+      "mjcf": "sources/menagerie/shadow_hand/right_hand.xml",
+      "usd": "models/native_shadow_hand_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "wonik_allegro",
+      "name": "Wonik Allegro",
+      "morphology": "hand",
+      "mjcf": "sources/menagerie/wonik_allegro/right_hand.xml",
+      "usd": "models/native_wonik_allegro_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "leap_hand",
+      "name": "LEAP Hand",
+      "morphology": "hand",
+      "mjcf": "sources/menagerie/leap_hand/right_hand.xml",
+      "usd": "models/native_leap_hand_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    },
+    {
+      "id": "bitcraze_crazyflie_2",
+      "name": "Bitcraze Crazyflie 2",
+      "morphology": "aerial",
+      "mjcf": "sources/menagerie/bitcraze_crazyflie_2/cf2.xml",
+      "usd": "models/native_bitcraze_crazyflie_2_pbr.usdc",
+      "model_loading": true,
+      "static_usd": true,
+      "humadojo_controller": "external adapter required"
+    }
+  ]
+}

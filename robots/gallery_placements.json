@@ -1,0 +1,386 @@
+[
+  {
+    "id": "unitree_g1",
+    "name": "Unitree G1",
+    "xyz": [
+      2.2,
+      1.8,
+      0
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "unitree_h1",
+    "name": "Unitree H1",
+    "xyz": [
+      0,
+      1.85,
+      0
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "apptronik_apollo",
+    "name": "Apptronik Apollo",
+    "xyz": [
+      1.1,
+      1.85,
+      0
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "pal_talos",
+    "name": "PAL TALOS",
+    "xyz": [
+      -1.15,
+      1.85,
+      0
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "booster_t1",
+    "name": "Booster T1",
+    "xyz": [
+      -2.25,
+      1.8,
+      0
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "berkeley_humanoid",
+    "name": "Berkeley Humanoid",
+    "xyz": [
+      -3.55,
+      1.8,
+      0.38
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "robotis_op3",
+    "name": "ROBOTIS OP3",
+    "xyz": [
+      3.35,
+      1.7,
+      0.38
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "google_robot",
+    "name": "Google Robot",
+    "xyz": [
+      -4.5,
+      0.65,
+      0
+    ],
+    "yaw": -70,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "hello_robot_stretch_3",
+    "name": "Hello Robot Stretch 3",
+    "xyz": [
+      -4.6,
+      -1.0,
+      0
+    ],
+    "yaw": -65,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "pal_tiago_dual",
+    "name": "PAL TIAGo Dual",
+    "xyz": [
+      4.65,
+      1.0,
+      0
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "rainbow_robotics_rby1",
+    "name": "Rainbow RBY1",
+    "xyz": [
+      4.45,
+      -0.8,
+      0
+    ],
+    "yaw": -110,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "anybotics_anymal_c",
+    "name": "ANYbotics ANYmal C",
+    "xyz": [
+      -2.7,
+      -2.0,
+      0
+    ],
+    "yaw": -65,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "boston_dynamics_spot",
+    "name": "Boston Dynamics Spot",
+    "xyz": [
+      -1.25,
+      -2.1,
+      0
+    ],
+    "yaw": -65,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "unitree_go2",
+    "name": "Unitree Go2",
+    "xyz": [
+      0.0,
+      -2.1,
+      0
+    ],
+    "yaw": -65,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "franka_emika_panda",
+    "name": "Franka Panda",
+    "xyz": [
+      -2.85,
+      -0.1,
+      0.65
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "rethink_robotics_sawyer",
+    "name": "Rethink Sawyer",
+    "xyz": [
+      -1.65,
+      -0.1,
+      0.65
+    ],
+    "yaw": -85,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "universal_robots_ur5e",
+    "name": "Universal Robots UR5e",
+    "xyz": [
+      -0.45,
+      -0.1,
+      0.65
+    ],
+    "yaw": 180,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "kuka_iiwa_14",
+    "name": "KUKA iiwa 14",
+    "xyz": [
+      0.75,
+      -0.1,
+      0.65
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "kinova_gen3",
+    "name": "Kinova Gen3",
+    "xyz": [
+      1.9,
+      -0.1,
+      0.65
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "agilex_piper",
+    "name": "AgileX PiPER",
+    "xyz": [
+      3.0,
+      -0.1,
+      0.65
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "shadow_hand",
+    "name": "Shadow Hand",
+    "xyz": [
+      0.85,
+      -2.5,
+      0.47
+    ],
+    "yaw": -90,
+    "scale": 1,
+    "orientation": [
+      0,
+      -90,
+      0
+    ]
+  },
+  {
+    "id": "wonik_allegro",
+    "name": "Wonik Allegro",
+    "xyz": [
+      1.48,
+      -2.5,
+      0.47
+    ],
+    "yaw": 180,
+    "scale": 1,
+    "orientation": [
+      -90,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "leap_hand",
+    "name": "LEAP Hand",
+    "xyz": [
+      2.0,
+      -2.5,
+      0.47
+    ],
+    "yaw": 180,
+    "scale": 1,
+    "orientation": [
+      -90,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "bitcraze_crazyflie_2",
+    "name": "Bitcraze Crazyflie 2",
+    "xyz": [
+      2.37,
+      -2.5,
+      0.47
+    ],
+    "yaw": 0,
+    "scale": 1,
+    "orientation": [
+      0,
+      0,
+      0
+    ]
+  }
+]

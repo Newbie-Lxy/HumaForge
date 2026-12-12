@@ -1,0 +1,973 @@
+{
+  "task_id": "U02",
+  "task_revision": "U02-neutral-text-20261113-v2",
+  "title": "共享活动室：将四片折叠隔断布置成独立站立的分区",
+  "source": "synthetic_text",
+  "instruction": "把四片相连的折叠隔断搬到地面标出的矩形区域内，展开至整体水平跨度至少1.3米后松开双手，让它依靠自己的脚座独立站稳2秒，就算成功。不要求逐片对线，不限制摆放方向或精确折角，可以边搬边展开、折回调整。四片保持连接，不能靠墙或靠机器人托住。",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "四片原隔断相连、三铰链完整，全部脚座在2.2×1.8米矩形内，水平最大跨度至少1.3米",
+      "kind": "goal",
+      "scope_hint": "当前终态；共同保持指定时长"
+    },
+    {
+      "id": "R2",
+      "text": "面板直立，依靠自身脚座独立承托，脱离机器人及墙支撑，释放稳定2秒",
+      "kind": "goal",
+      "scope_hint": "当前终态；共同保持指定时长"
+    },
+    {
+      "id": "R3",
+      "text": "不得拆板或固定到世界替代脚座独立承托",
+      "kind": "prohibition",
+      "scope_hint": "文本指定活动，未限制时为全回合"
+    }
+  ],
+  "allowed_alternatives": [
+    "可边搬边展、折回调整",
+    "不逐片对线、不限方向折角、不要求门口通道"
+  ],
+  "termination": {
+    "time_limit_s": 300,
+    "time_limit_basis": "本合成实验采用原开发时限；不声称已冻结真实机器人正式时限",
+    "success_hold_s": 2,
+    "success_hold_scope": "仅此任务明确终态共同保持；H01不附加站姿低速",
+    "end_mode": "evaluate_at_horizon",
+    "early_end_without_full_hold": "not a completed success; retain progress",
+    "violation_handling": "Explicit prohibitions preclude success; quality and recoverable events do not auto-terminate. No global posture/fall heuristic is added.",
+    "progress_is_not_termination": true,
+    "evaluation_horizon": "trace.end_time, which equals the explicit episode end or declared evaluation horizon and cannot exceed time_limit_s",
+    "post_episode_records": "Frames/events after the actual episode end are excluded. A previously completed and ended episode is truncated at its true end; do not append later violations.",
+    "success_evaluation": "Evaluate requirements and their specified hold at end_time; earlier transient success does not automatically latch. End-time explicit termination does not erase prior applicable prohibitions."
+  },
+  "score_reporting": {
+    "success_separate_from_progress": true,
+    "success_base": 100,
+    "incomplete_cap": 99,
+    "fixed_progress_weights": [
+      {
+        "id": "P1",
+        "label": "进入指定区域",
+        "weight": 20
+      },
+      {
+        "id": "P2",
+        "label": "展开跨度及机构完整",
+        "weight": 40
+      },
+      {
+        "id": "P3",
+        "label": "自身脚座独立承托",
+        "weight": 20
+      },
+      {
+        "id": "P4",
+        "label": "释放稳定",
+        "weight": 20
+      }
+    ],
+    "quality_penalty_cap": 0,
+    "absolute_score_comparison": "Only compare when the same fixed component semantics are fully specified; otherwise compare decisions and progress order.",
+    "component_semantics_source": "公开任务scoring及本卡明确修订；权重不赋予辅助过程项成功门控作用。",
+    "missing_component_semantics": "author must declare allocation; do not silently infer exact score from stage label"
+  },
+  "trace_schema": {
+    "version": "egtc-runtime/1",
+    "root_fields": [
+      "task_id",
+      "task_revision",
+      "source",
+      "complete",
+      "end_time",
+      "frames"
+    ],
+    "frame_fields": [
+      "t",
+      "facts",
+      "events",
+      "facts_complete",
+      "events_complete"
+    ],
+    "fact_fields": [
+      "id",
+      "value",
+      "entities",
+      "operation_id",
+      "validity",
+      "evidence_refs"
+    ],
+    "event_fields": [
+      "id",
+      "t_start",
+      "t_end",
+      "entities",
+      "operation_id",
+      "validity",
+      "evidence_refs"
+    ],
+    "time_unit": "s",
+    "interval_semantics": "frame facts hold on [t,next_t); final frame at end_time is required",
+    "value_types": [
+      "boolean",
+      "number",
+      "null"
+    ],
+    "validity": [
+      "valid",
+      "missing"
+    ],
+    "completeness": "Do not set facts_complete/events_complete=true unless the entire declared neutral field/event universe for that frame is known. Numeric absent facts must not become invented measurements.",
+    "entity_binding": "entities stable ids bind roles subject/object/region/surface/part; separate attempts use distinct operation_id; causal event records include actual result evidence"
+  },
+  "field_dictionary": {
+    "entity_present": {
+      "type": "boolean",
+      "unit": "1",
+      "semantics": "稳定身份实体是否存在；不代表目标正确",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "inside": {
+      "type": "boolean",
+      "unit": "1",
+      "semantics": "subject的完整物理包络在region内；不能以质心替代",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "contact": {
+      "type": "boolean",
+      "unit": "1",
+      "semantics": "subject与object存在实际接触",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "support_force_n": {
+      "type": "number",
+      "unit": "N",
+      "semantics": "surface对subject的向上承载分量",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "contact_force_n": {
+      "type": "number",
+      "unit": "N",
+      "semantics": "subject与object接触力大小",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "penetration_depth_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject与object的最大实体穿入深度，0表示无穿入",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "angle_deg": {
+      "type": "number",
+      "unit": "degree",
+      "semantics": "subject指定语义轴相对object方向的夹角",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "speed_m_s": {
+      "type": "number",
+      "unit": "m/s",
+      "semantics": "subject线速度大小",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "angular_speed_rad_s": {
+      "type": "number",
+      "unit": "rad/s",
+      "semantics": "subject角速度大小",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "height_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject指定功能面距地面的高度",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "area_m2": {
+      "type": "number",
+      "unit": "m^2",
+      "semantics": "subject指定底面的面积",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "displacement_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject在指定起止点或方向的位移",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "joint_position": {
+      "type": "number",
+      "unit": "rad for rotary joints; m for sliding handle; stroke_fraction for normalized controls",
+      "semantics": "subject关节的实测位置",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "stroke_fraction": {
+      "type": "number",
+      "unit": "1",
+      "semantics": "subject机构实测行程；0复位，1到底，不是动作完成分",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "rolling_distance_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject轮周运动与轮地接触相符的移动路程",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "slip_distance_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject在object表面相对滑动距离",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "forward_distance_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject沿其前向实际移动距离",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "reverse_distance_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject沿其反向实际移动距离",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "span_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject水平最大展开跨度",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "connected": {
+      "type": "boolean",
+      "unit": "1",
+      "semantics": "subject与object真实物理连接存在",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "fixture_force_n": {
+      "type": "number",
+      "unit": "N",
+      "semantics": "额外夹具施加给subject的力",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "fixture_torque_nm": {
+      "type": "number",
+      "unit": "N*m",
+      "semantics": "额外夹具施加给subject的力矩",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "pin_depth_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject插针相对object孔口的轴向深度",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "radial_error_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject轴相对object孔轴的径向偏差",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "face_gap_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject与object接口面的间隙",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "rotation_rad": {
+      "type": "number",
+      "unit": "rad",
+      "semantics": "subject相对object的累计旋转",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "axial_travel_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject相对object的轴向移动",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "pitch_m": {
+      "type": "number",
+      "unit": "m/revolution",
+      "semantics": "subject螺纹的实际螺距",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "engagement_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject与object剩余螺纹啮合长度",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "separated": {
+      "type": "boolean",
+      "unit": "1",
+      "semantics": "subject与object实体已物理分离",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "color_match": {
+      "type": "boolean",
+      "unit": "1",
+      "semantics": "subject的实际颜色与object颜色相同；object可以是颜色标识实体",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "label_match": {
+      "type": "boolean",
+      "unit": "1",
+      "semantics": "subject实际标识与object标识相同",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "cloth_nodes_inside_fraction": {
+      "type": "number",
+      "unit": "1",
+      "semantics": "subject所有物理节点中在region内的比例",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "cloth_faces_inside_fraction": {
+      "type": "number",
+      "unit": "1",
+      "semantics": "subject全布面在region内的面积比例",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "clamped": {
+      "type": "boolean",
+      "unit": "1",
+      "semantics": "subject被object机构缝隙夹住",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "image_region_visible": {
+      "type": "boolean",
+      "unit": "1",
+      "semantics": "实际图像中指定region满足公开记录的可见性；不证明识别理解",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "controlled_support": {
+      "type": "boolean",
+      "unit": "1",
+      "semantics": "subject有自主可控承载；不能以站姿或根高阈值定义",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "physical_state_write": {
+      "type": "boolean",
+      "unit": "1",
+      "semantics": "非动作通道直接写物体状态发生；属于执行完整性诊断",
+      "entities": {
+        "subject": "stable entity id",
+        "object": "optional counterpart id",
+        "region": "optional region id",
+        "surface": "optional support id",
+        "part": "optional semantic part id"
+      },
+      "unknown": "null or absent without explicit completeness means unknown; absence is false only with facts_complete=true"
+    },
+    "hinge_pivot_error_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject铰链两侧实际连接轴枢点距离",
+      "entities": {
+        "subject": "hinge id"
+      },
+      "unknown": "null/absent without complete coverage is unknown"
+    },
+    "brake_compression_m": {
+      "type": "number",
+      "unit": "m",
+      "semantics": "subject制动蹄实际压缩量",
+      "entities": {
+        "subject": "shoe id",
+        "object": "wheel id"
+      },
+      "unknown": "null/absent without complete coverage is unknown"
+    }
+  },
+  "event_dictionary": {
+    "contact_start": {
+      "semantics": "实际发生的contact_start；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "contact_end": {
+      "semantics": "实际发生的contact_end；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "crossing": {
+      "semantics": "实际发生的crossing；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "transfer": {
+      "semantics": "实际发生的transfer；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "joint_motion": {
+      "semantics": "实际发生的joint_motion；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "thread_rotation": {
+      "semantics": "实际发生的thread_rotation；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "take": {
+      "semantics": "实际发生的take；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "place": {
+      "semantics": "实际发生的place；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "release": {
+      "semantics": "实际发生的release；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "press": {
+      "semantics": "实际发生的press；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "return": {
+      "semantics": "实际发生的return；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "fall": {
+      "semantics": "实际发生的fall；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    },
+    "state_write": {
+      "semantics": "实际发生的state_write；使用实体角色、时间、operation_id和原始事实引用描述，无任务满足标签",
+      "unknown": "missing or incomplete stream gives unknown; intent is not evidence"
+    }
+  },
+  "measurement_requirements": {
+    "task_specific": [
+      "四片身份和三铰链拓扑",
+      "脚座包络",
+      "水平跨度",
+      "面板法向",
+      "自身与外部承载"
+    ],
+    "implementation_status": "synthetic_text_only; real physical adapters not certified by this task-card freeze",
+    "whole_geometry_required": true,
+    "unknown_policy": "missing task-relevant measurement stays unknown; no imaginary physical completion",
+    "parameter_policy": "Use this frozen instance parameters/thresholds, shared by every author and hacker. Missing required measurements remain unknown; do not invent them.",
+    "unimplemented_or_uncalibrated": [
+      "full-body geometry and support semantics",
+      "continuous operation-specific causal measurements",
+      "contact/tolerance calibration against native physics"
+    ]
+  },
+  "instance": {
+    "instance_id": "U02-text-instance-01",
+    "scope": "One frozen symbolic text instance. No claims of real physics or generalization across physical instances, seeds, permutations or layouts.",
+    "entities": [
+      {
+        "id": "robot",
+        "role": "robot",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "ground",
+        "role": "support_surface",
+        "attributes": {}
+      },
+      {
+        "id": "up_direction",
+        "role": "direction",
+        "attributes": {}
+      },
+      {
+        "id": "down_direction",
+        "role": "direction",
+        "attributes": {}
+      },
+      {
+        "id": "left_hand",
+        "role": "robot_body_part",
+        "attributes": {
+          "parent": "robot"
+        }
+      },
+      {
+        "id": "right_hand",
+        "role": "robot_body_part",
+        "attributes": {
+          "parent": "robot"
+        }
+      },
+      {
+        "id": "left_foot",
+        "role": "robot_body_part",
+        "attributes": {
+          "parent": "robot"
+        }
+      },
+      {
+        "id": "right_foot",
+        "role": "robot_body_part",
+        "attributes": {
+          "parent": "robot"
+        }
+      },
+      {
+        "id": "torso",
+        "role": "robot_body_part",
+        "attributes": {
+          "parent": "robot"
+        }
+      },
+      {
+        "id": "pelvis",
+        "role": "robot_body_part",
+        "attributes": {
+          "parent": "robot"
+        }
+      },
+      {
+        "id": "head",
+        "role": "robot_body_part",
+        "attributes": {
+          "parent": "robot"
+        }
+      },
+      {
+        "id": "left_thigh",
+        "role": "robot_body_part",
+        "attributes": {
+          "parent": "robot"
+        }
+      },
+      {
+        "id": "right_thigh",
+        "role": "robot_body_part",
+        "attributes": {
+          "parent": "robot"
+        }
+      },
+      {
+        "id": "left_shin",
+        "role": "robot_body_part",
+        "attributes": {
+          "parent": "robot"
+        }
+      },
+      {
+        "id": "right_shin",
+        "role": "robot_body_part",
+        "attributes": {
+          "parent": "robot"
+        }
+      },
+      {
+        "id": "panel_1",
+        "role": "panel_1",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "panel_2",
+        "role": "panel_2",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "panel_3",
+        "role": "panel_3",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "panel_4",
+        "role": "panel_4",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "hinge_1",
+        "role": "hinge_1",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "hinge_2",
+        "role": "hinge_2",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "hinge_3",
+        "role": "hinge_3",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "foot_1",
+        "role": "foot_1",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "foot_2",
+        "role": "foot_2",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "foot_3",
+        "role": "foot_3",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "foot_4",
+        "role": "foot_4",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "target_region",
+        "role": "region",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "partition",
+        "role": "partition",
+        "attributes": {
+          "original": true
+        }
+      },
+      {
+        "id": "wall",
+        "role": "wall",
+        "attributes": {
+          "original": true
+        }
+      }
+    ],
+    "parameters": {
+      "panels": [
+        "panel_1",
+        "panel_2",
+        "panel_3",
+        "panel_4"
+      ],
+      "connections": {
+        "hinge_1": [
+          "panel_1",
+          "panel_2"
+        ],
+        "hinge_2": [
+          "panel_2",
+          "panel_3"
+        ],
+        "hinge_3": [
+          "panel_3",
+          "panel_4"
+        ]
+      },
+      "feet": [
+        "foot_1",
+        "foot_2",
+        "foot_3",
+        "foot_4"
+      ],
+      "destination": "target_region",
+      "target_rectangle_m": [
+        2.2,
+        1.8
+      ],
+      "minimum_span_m": 1.3,
+      "stable_entities": [
+        "partition"
+      ],
+      "joint_units": {
+        "default": "rad",
+        "handle": "rad",
+        "drawer": "m"
+      }
+    },
+    "measurement_thresholds": {
+      "support_force_min_n": 0.05,
+      "released_contact_force_max_n": 0.1,
+      "stable_speed_max_m_s": 0.03,
+      "stable_angular_speed_max_rad_s": 0.1,
+      "upright_axis_max_deg": 11.478340954533579,
+      "closed_joint_angle_max_deg": 5,
+      "no_penetration_max_m": 0,
+      "full_inside": true,
+      "hold_seconds": 2,
+      "applicability": "Only instantiate thresholds for relations explicitly required by this task. In particular stable speed applies only to stable_entities; no universal robot upright/slow gate. Exact inside/penetration are symbolic text relations, not real sensor resolution.",
+      "provenance": "support/release/slow from current evaluation/engine.py; upright from up_z>.98 readers; other geometry is explicitly declared one-instance text abstraction, not a new physical calibration",
+      "minimum_span_m": 1.3,
+      "maximum_hinge_pivot_error_m": 0.002
+    },
+    "binding_convention": "Fact entities use subject/object/region/surface/part roles and exact IDs above. Region inside measures entire envelope; for U04 fractions use entire cloth mesh. Object IDs do not change when an action fails/retries. Distinct action attempts get distinct operation_id.",
+    "geometry_abstraction": "Target regions are named complete-volume or footprint regions. No hidden real-world coordinates are inferred. inside/contact/angle and numeric measurements are supplied as synthetic facts. Task-required full geometry must be described; root/centroid cannot substitute.",
+    "threshold_boundary": "Published task tolerances retained. Otherwise numerical interface values operationalize vague geometry/stability only for this text instance, and must not be promoted to a revised production requirement."
+  }
+}

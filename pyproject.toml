@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "humaforge"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.20,<5", "PyYAML>=6,<7", "usd-core>=25"]
+[project.optional-dependencies]
+robots = ["mujoco>=3.9,<4", "numpy>=1.26"]
+cloth = ["numpy>=1.26,<2"]
+test = ["pillow>=10", "pytest>=8", "numpy>=1.26", "scipy>=1.11", "usd-core>=25"]
+[project.scripts]
+autobench = "autobench.cli:main"
+humaforge = "autobench.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]

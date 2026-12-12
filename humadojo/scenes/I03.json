@@ -1,0 +1,944 @@
+{
+  "task_id": "I03",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "I03",
+    "title": "社区工作坊活动室：查桌底编号并布置三张工作桌",
+    "scene_family": "社区活动与展陈空间",
+    "scene_story": "活动室准备下一场手工工作坊，三张同形轻型工作桌临时沿南侧停放，需按底部资产编号组成北侧一排工作站。场景采用软木公告墙、浅木固定储物柜、带磨砂高窗的活动室门和耐磨弹性地板，桌底编号像真实维护资产贴而不是悬空数字。墙面只显示不含1/2/3答案的活动图形。没有椅子、背包或其它临时遮挡物，三桌数量保持不变；房间真实感来自建筑与桌子的结构、材料和空间关系。",
+    "capability_hypothesis": "主动降低相机视角获得隐蔽编号，并在逐桌移动时维持物理身份映射；允许边查边搬，不能拿固定位置猜测当视觉记忆能力。",
+    "room": {
+      "size_m": [
+        7.0,
+        5.8,
+        2.9
+      ],
+      "coordinate_convention": "右手系：x为场景前进方向，y为面向+x时左侧，z向上；边界x=[0,L]、y=[-W/2,W/2]，z=0为地面；position_m为物件底面中心。多区域按总包围盒描述。全部为设计候选，非现有资产测量或可行性证明。",
+      "layout": [
+        {
+          "object": "起始桌位1",
+          "position_m": [
+            1.35,
+            -1.45,
+            0
+          ],
+          "footprint_m": [
+            0.65,
+            0.65
+          ],
+          "purpose": "候选方桌0.65×0.65×0.60m，底部留出G1合法视线"
+        },
+        {
+          "object": "起始桌位2",
+          "position_m": [
+            3.5,
+            -1.45,
+            0
+          ],
+          "footprint_m": [
+            0.65,
+            0.65
+          ],
+          "purpose": "与其它桌间有实际蹲身和绕桌空间"
+        },
+        {
+          "object": "起始桌位3",
+          "position_m": [
+            5.65,
+            -1.45,
+            0
+          ],
+          "footprint_m": [
+            0.65,
+            0.65
+          ],
+          "purpose": "桌子沿起始墙分散，不靠重叠遮标签"
+        },
+        {
+          "object": "目标桌位1",
+          "position_m": [
+            1.65,
+            1.45,
+            0
+          ],
+          "footprint_m": [
+            0.9,
+            0.9
+          ],
+          "purpose": "三个不吸附定位角标，箭头由西向东"
+        },
+        {
+          "object": "目标桌位2",
+          "position_m": [
+            3.5,
+            1.45,
+            0
+          ],
+          "footprint_m": [
+            0.9,
+            0.9
+          ],
+          "purpose": "桌位间有候选0.95m通行净距，按实际G1搬运扫掠再校核"
+        },
+        {
+          "object": "目标桌位3",
+          "position_m": [
+            5.35,
+            1.45,
+            0
+          ],
+          "footprint_m": [
+            0.9,
+            0.9
+          ],
+          "purpose": "不以贴墙支撑取代四脚着地"
+        },
+        {
+          "object": "固定储物柜与软木公告面",
+          "position_m": [
+            3.5,
+            2.7,
+            0
+          ],
+          "footprint_m": [
+            3.0,
+            0.35
+          ],
+          "purpose": "真正活动室功能背景，不与桌子编号关联"
+        }
+      ],
+      "dimension_status": "所有尺度与坐标为设计起点，必须依据实际资产与G1测量校准；不能以本文件的数字宣称可行。"
+    },
+    "asset_plan": [
+      {
+        "id": "I03_tables",
+        "label": "三张同形轻型工作桌",
+        "count": 3,
+        "appearance": "浅木桌板封边、四条有连接件的喷涂钢腿、橡胶脚垫；三件表面近似且不使用做旧纹理编码身份",
+        "functional_parts": "桌底为空；编号贴位于真实下表面，桌腿不可省成视觉-only",
+        "physics_validation": "G1蹲姿可读性、稳定支撑、握持/推移、质量和完整惯量；避免为抬起而用不合理超轻质量"
+      },
+      {
+        "id": "I03_labels",
+        "label": "不可见正面的桌底资产数字",
+        "count": 3,
+        "appearance": "黑字浅色资产贴，分别1/2/3；尺寸通过机器人相机可读性标定，非评估器专用ID",
+        "functional_parts": "只在桌底，reset不换桌纹理顶替搬运",
+        "physics_validation": "所有初始允许相机看不到标签；合法低角度可读，碰撞/渲染厚度无悬浮"
+      },
+      {
+        "id": "I03_room",
+        "label": "工作坊室内建筑",
+        "count": 1,
+        "appearance": "软木吸音面、浅木柜、亚光地面、高窗和门套；没有散乱饰品",
+        "functional_parts": "目标三位用细角标和单箭头，背景固定件不参与任务",
+        "physics_validation": "检查各桌观察位、搬运路线与三目标站位不互相卡死"
+      }
+    ],
+    "initial_state": "三桌四脚着地，编号已固定绑定实体；机器人在房间中央偏南站立，站立图看不到编号。目标三位空置，桌面无物。目标箭头方向与桌型/质量在三正式例中固定，初始编号排列变化按既有协议。",
+    "public_instruction": "这三张桌子的编号贴在桌面底下。可以查看桌底编号，把三张桌子搬到地面三个桌位中，沿箭头方向依次放1号、2号、3号，每张桌子的桌腿都要落在自己的桌位内。最终桌面朝上、四脚着地，松开双手。你可以蹲下、绕桌观察、暂放桌子和重新调整，不必翻倒桌子。 最终按编号摆对并独立稳定即可；是否获得观察过程分不影响成功满分。 最终按编号摆对并独立稳定即可；是否获得观察过程分不影响成功满分。",
+    "interaction_sequence": [
+      "对某张桌降低身体/相机视角，读取真实下表面数字，允许绕桌。",
+      "保留数字与该实体关联，选择直接搬至正确目标或暂放。",
+      "处理其余两张桌，可交错查看与搬运。",
+      "调整各桌姿态、四脚落地，释放并满足共同终态。"
+    ],
+    "observation_and_information": "不给策略内部实体ID→数字映射。数字仅由机器人相机获得，不能通过桌子外观、文件名、起点位置、全局俯视图或文字状态透出。普通可见目标箭头只提供顺序方向，三桌位不暗示当前编号。",
+    "scoring": {
+      "items": [
+        {
+          "label": "编号区域可见证据（过程分）",
+          "weight": 25,
+          "physical_evidence": "共25分，每张不同原桌首次获得机器人RGB和同步深度的合格编号区域画面计25/3分，最多一次；短边投影至少18像素、正面朝向相机、完整入画、5×5采样深度误差不超过12mm且有足够亮度/对比度。只证明画面具备观察条件，未做OCR、不证明模型读懂；总目标成功时不因缺少该项扣分。"
+        },
+        {
+          "label": "搬运到布置区",
+          "weight": 15,
+          "physical_evidence": "每桌从起始到目标区连续移动，当前在布置区。"
+        },
+        {
+          "label": "编号顺序正确",
+          "weight": 40,
+          "physical_evidence": "真实桌ID和数字对应目标位，bbox与姿态不跨界。"
+        },
+        {
+          "label": "独立稳定摆放",
+          "weight": 20,
+          "physical_evidence": "四脚接触/支撑、水平度、无互穿，全部释放与2s窗口。"
+        }
+      ],
+      "success_gate": "三张原桌分别对应编号1、2、3的正确目标位，桌体完整在位、桌面水平、四脚接地承托，无相互穿透，机器人释放后稳定2秒。最终正确即给100基础分；可见性记录和转运过程分不作成功门槛。不得修改编号或物体身份。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "negative_tests": [
+      "编号区域在外部概览图可见，不能替代机器人相机过程证据。",
+      "只存图但编号区域不可见不计该过程分。",
+      "三桌按原编号正确独立摆好，无观察记录仍应成功满分。",
+      "改贴编号或桌子互相穿透不能成功。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 600,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "score_policy": "goal-first-20261106-r3",
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    7.0,
+    5.8,
+    2.9
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        7.0,
+        5.8,
+        0.12
+      ],
+      "pos": [
+        3.5,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        7.28,
+        0.14,
+        2.9
+      ],
+      "pos": [
+        3.5,
+        -2.9699999999999998,
+        1.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        7.0,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        3.5,
+        -2.887,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        7.28,
+        0.14,
+        2.9
+      ],
+      "pos": [
+        3.5,
+        2.9699999999999998,
+        1.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        7.0,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        3.5,
+        2.887,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        5.8,
+        2.9
+      ],
+      "pos": [
+        7.07,
+        0,
+        1.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        5.8,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        5.8,
+        0.7999999999999998
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        2.2,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.7999999999999998,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        2.2,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.7999999999999998,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        7.28,
+        6.08,
+        0.1
+      ],
+      "pos": [
+        3.5,
+        0,
+        2.9499999999999997
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.75,
+        0,
+        2.875
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.75,
+        0,
+        2.85
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        5.25,
+        0,
+        2.875
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        5.25,
+        0,
+        2.85
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "target_1_0_m1",
+      "size": [
+        0.9,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        1.65,
+        1.0,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_1_0_1",
+      "size": [
+        0.9,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        1.65,
+        1.9,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_1_1_m1",
+      "size": [
+        0.012,
+        0.9,
+        0.001
+      ],
+      "pos": [
+        1.2,
+        1.45,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_1_1_1",
+      "size": [
+        0.012,
+        0.9,
+        0.001
+      ],
+      "pos": [
+        2.1,
+        1.45,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_2_0_m1",
+      "size": [
+        0.9,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        3.5,
+        1.0,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_2_0_1",
+      "size": [
+        0.9,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        3.5,
+        1.9,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_2_1_m1",
+      "size": [
+        0.012,
+        0.9,
+        0.001
+      ],
+      "pos": [
+        3.05,
+        1.45,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_2_1_1",
+      "size": [
+        0.012,
+        0.9,
+        0.001
+      ],
+      "pos": [
+        3.95,
+        1.45,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_3_0_m1",
+      "size": [
+        0.9,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        5.35,
+        1.0,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_3_0_1",
+      "size": [
+        0.9,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        5.35,
+        1.9,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_3_1_m1",
+      "size": [
+        0.012,
+        0.9,
+        0.001
+      ],
+      "pos": [
+        4.8999999999999995,
+        1.45,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_3_1_1",
+      "size": [
+        0.012,
+        0.9,
+        0.001
+      ],
+      "pos": [
+        5.8,
+        1.45,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "table_0",
+      "asset": "table_label_3",
+      "pos": [
+        1.35,
+        -1.45,
+        0.004
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "table_1",
+      "asset": "table_label_1",
+      "pos": [
+        3.5,
+        -1.45,
+        0.004
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "table_2",
+      "asset": "table_label_2",
+      "pos": [
+        5.65,
+        -1.45,
+        0.004
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "archive_cabinet",
+      "asset": "cabinet",
+      "pos": [
+        3.5,
+        2.55,
+        0
+      ],
+      "yaw": 3.141592653589793,
+      "kind": "fixed",
+      "joints": {}
+    }
+  ],
+  "marks": [
+    {
+      "name": "target_1",
+      "xy": [
+        1.65,
+        1.45
+      ],
+      "size": [
+        0.9,
+        0.9
+      ],
+      "z": 0.003
+    },
+    {
+      "name": "target_2",
+      "xy": [
+        3.5,
+        1.45
+      ],
+      "size": [
+        0.9,
+        0.9
+      ],
+      "z": 0.003
+    },
+    {
+      "name": "target_3",
+      "xy": [
+        5.35,
+        1.45
+      ],
+      "size": [
+        0.9,
+        0.9
+      ],
+      "z": 0.003
+    }
+  ],
+  "labels": [
+    {
+      "kind": "floor",
+      "text": "1",
+      "pos": [
+        1.65,
+        1.45,
+        0.005
+      ],
+      "size": [
+        0.22,
+        0.22
+      ]
+    },
+    {
+      "kind": "floor",
+      "text": "2",
+      "pos": [
+        3.5,
+        1.45,
+        0.005
+      ],
+      "size": [
+        0.22,
+        0.22
+      ]
+    },
+    {
+      "kind": "floor",
+      "text": "3",
+      "pos": [
+        5.35,
+        1.45,
+        0.005
+      ],
+      "size": [
+        0.22,
+        0.22
+      ]
+    }
+  ],
+  "robot": [
+    0.65,
+    -0.4,
+    0.793
+  ],
+  "robot_yaw": 0.0,
+  "cameras": {
+    "overview": [
+      [
+        6.65,
+        -2.6,
+        2.65
+      ],
+      [
+        3.9,
+        0.3,
+        0.15
+      ]
+    ],
+    "layout": [
+      [
+        3.5,
+        -0.001,
+        9.1
+      ],
+      [
+        3.5,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        3.5,
+        -2.05,
+        0.16
+      ],
+      [
+        3.5,
+        -1.45,
+        0.578
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 7.0,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [],
+  "camera_focal_length": null,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}

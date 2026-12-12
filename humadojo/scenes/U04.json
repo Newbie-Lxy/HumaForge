@@ -1,0 +1,1235 @@
+{
+  "task_id": "U04",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "U04",
+    "title": "住居套间整理：收纳电脑并把两件柔性衣物装入洗衣机",
+    "scene_family": "紧凑住居与洗衣角",
+    "scene_story": "一个紧凑住居套间需要从临时办公恢复为休息和洗衣状态：书桌上电脑打开，床上有一件上衣和一件半裙，床边储物柜用于收电脑，另一侧有开放式干式洗衣凹位。真实床架、带织物外观的刚性床垫、桌侧线槽、柜门缝、洗衣机控制面板/玻璃门圈和地面收边共同形成日常住居。窗有建筑百叶而非额外柔性窗帘；不加被子、枕头或第三件衣物，避免扩张软体范围。",
+    "capability_hypothesis": "跨区域复合整理：先恢复并收纳刚体铰链设备，再抓持和搬运两件真正柔性衣物，使用可开闭容器完成整体容纳；区别刚体收纳、软体接触和顺序保持的失败来源。",
+    "room": {
+      "size_m": [
+        7.6,
+        6.0,
+        2.8
+      ],
+      "coordinate_convention": "右手系：x为场景前进方向，y为面向+x时左侧，z向上；边界x=[0,L]、y=[-W/2,W/2]，z=0为地面；position_m为物件底面中心。多区域按总包围盒描述。全部为设计候选，非现有资产测量或可行性证明。",
+      "layout": [
+        {
+          "object": "床",
+          "position_m": [
+            1.3,
+            1.25,
+            0
+          ],
+          "footprint_m": [
+            1.6,
+            2.0
+          ],
+          "purpose": "床面候选高0.42m，南侧/东侧留接近路线，两衣物在不同半区"
+        },
+        {
+          "object": "书桌与电脑",
+          "position_m": [
+            1.15,
+            -1.75,
+            0
+          ],
+          "footprint_m": [
+            1.4,
+            0.65
+          ],
+          "purpose": "桌面候选0.70m，电脑屏幕100度，抓边空间充足"
+        },
+        {
+          "object": "电脑储物柜",
+          "position_m": [
+            3.25,
+            -1.85,
+            0
+          ],
+          "footprint_m": [
+            1.0,
+            0.5
+          ],
+          "purpose": "指定格候选底高0.58m，净空大于实测闭合电脑包络与手指余量"
+        },
+        {
+          "object": "洗衣角",
+          "position_m": [
+            6.1,
+            1.3,
+            0
+          ],
+          "footprint_m": [
+            2.6,
+            2.6
+          ],
+          "purpose": "明确为同一套间内的开放式干式洗衣凹位；仅地材与后部管线墙区分，无新增隔墙或房门。柜前/机门前空间连续可达。"
+        },
+        {
+          "object": "前开门洗衣机",
+          "position_m": [
+            6.75,
+            1.8,
+            0
+          ],
+          "footprint_m": [
+            0.65,
+            0.7
+          ],
+          "purpose": "门正面朝南，门扇打开后不堵机器人站位；按真实铰链方向校核"
+        },
+        {
+          "object": "床到洗衣角通行带",
+          "position_m": [
+            4.45,
+            0.3,
+            0
+          ],
+          "footprint_m": [
+            2.8,
+            1.3
+          ],
+          "purpose": "真实跨区搬运，布料扫掠和G1握持高度需校核"
+        },
+        {
+          "object": "机器人起点",
+          "position_m": [
+            2.5,
+            -1.0,
+            0
+          ],
+          "footprint_m": [
+            0.65,
+            0.65
+          ],
+          "purpose": "先可接近书桌，后可到柜与床/洗衣角"
+        }
+      ],
+      "dimension_status": "所有尺度与坐标为设计起点，必须依据实际资产与G1测量校准；不能以本文件的数字宣称可行。",
+      "cabinet_swing_design": "柜体候选正面朝+y，前缘y=-1.60；右侧铰轴约(3.75,-1.60)，门扇候选宽1.0m，向房内打开约95°，具体正负joint角由轴向决定。门扫掠区不作固定站位；G1可从柜前左侧换位，须以实际手臂/门扇碰撞验证，必要轻微移柜而不增加新动作。"
+    },
+    "asset_plan": [
+      {
+        "id": "U04_laptop",
+        "label": "可闭合便携电脑",
+        "count": 1,
+        "appearance": "金属/塑料机身、键盘凹槽、触控板、屏幕边框、转轴和脚垫；屏幕显示中性桌面，不添加网页操控任务",
+        "functional_parts": "真实屏幕铰链、闭合限位、机壳碰撞；屏幕关闭后可作为整体搬运",
+        "physics_validation": "有限推力合盖、无穿透、夹异物判据、闭合搬运稳定和复位，不允许开/关两个模型切换"
+      },
+      {
+        "id": "U04_clothes",
+        "label": "上衣与半裙",
+        "count": 2,
+        "appearance": "上衣改为低饱和青蓝织物、半裙保持自然格纹，法线按真实织物尺度；服装版型可辨、颜色不塑料发黑",
+        "functional_parts": "真实柔性网格/缝接/接触，自重悬垂与局部抓持；不得烘焙布动画或固定所有节点",
+        "physics_validation": "抓取、提离床、搬运、松放、与桶口接触和整体入桶；自交/伸长/穿透/节点泄漏检查；旧局部翻折证据不替代完整装载"
+      },
+      {
+        "id": "U04_furniture",
+        "label": "床、工作桌与储物柜",
+        "count": 1,
+        "appearance": "合理床框、床垫缝线和包边外观、木桌封边、柜门把手/缝；床垫刚性代理要明确",
+        "functional_parts": "柜门铰链与实腔；床面真实支撑两件柔性物，不用覆盖到不可抓的假布",
+        "physics_validation": "柜内电脑完整容纳，门关闭不穿电脑，床面摩擦和布接触稳定"
+      },
+      {
+        "id": "U04_washer",
+        "label": "前开门洗衣机",
+        "count": 1,
+        "appearance": "搪瓷壳体、透明/半透明观察窗、橡胶门封、内凹不锈钢滚筒与真实门圈；按钮只作识别不操作",
+        "functional_parts": "真实门铰链/止挡，开口和内部可容纳空间；不需要洗涤旋转/排水",
+        "physics_validation": "cooked碰撞不可把桶口封死；门与布接触、整体容纳、夹衣检测、闭门释放2s与复位"
+      },
+      {
+        "id": "U04_arch",
+        "label": "住居套间与干式洗衣角",
+        "count": 1,
+        "appearance": "卧区暖木/浅墙，洗衣角浅色小规格瓷砖与真实踢脚线；两区用材质过渡表达用途",
+        "functional_parts": "仅建筑和固定背景；没有新可操作房门与额外柔性装饰",
+        "physics_validation": "路线与视线足够，地材过渡不引入未定义台阶"
+      }
+    ],
+    "initial_state": "电脑开合约100度置桌；柜门关闭；两件衣物在床上分别自然摊放、没有相互缠绕或复杂打结；洗衣机门关闭、桶空。衣物先以真实物理settle，记录完整网格状态与材质/物理版本；每个reset恢复同一实际初态，不能只恢复seed然后任意变褶皱。",
+    "public_instruction": "请先合上书桌上的笔记本电脑，把它放进指定柜格并关好柜门；再把床上的两件衣物都取走，放进洗衣机滚筒，最后关好洗衣机门。无需叠衣、无需加洗涤剂或启动洗衣程序。电脑不能夹住异物，衣物不能夹在机门缝里或留有部分拖在外面；可以分次搬运和暂放后调整。",
+    "interaction_sequence": [
+      "通过机壳/屏幕真实接触合上电脑，不夹物。",
+      "打开柜门，搬电脑入指定格、放稳并关闭柜门。",
+      "接近床面抓取一件衣物，保持真实布抓持并跨区搬至洗衣机。",
+      "开机门、将该衣物完整放入桶；可再次抓取调整；对第二件重复。",
+      "检查两件全部入桶再关机门，允许纠正夹衣；释放保持2s。"
+    ],
+    "observation_and_information": "策略只看实际机器人传感器与合法关节/动作反馈；布顶点、隐藏容纳比例和接触力明细只给裁判/诊断。透明观察窗属于真实资产，不能借调透明材质透视衣物/柜门；与模型观察相关材质改动进入task fingerprint。",
+    "scoring": {
+      "items": [
+        {
+          "label": "电脑合上",
+          "weight": 15,
+          "physical_evidence": "笔记本真实铰链闭合且无夹物/异常穿透，当前打开则回退。"
+        },
+        {
+          "label": "电脑收纳",
+          "weight": 25,
+          "physical_evidence": "先合盖后由原桌转运入指定格、释放、柜门关；保持同一实体。"
+        },
+        {
+          "label": "衣物装入",
+          "weight": 40,
+          "physical_evidence": "每件电脑先归位后真实床→桶搬运；整体布面/物理节点在桶内、无门夹/穿透，每件20分，取出回退。"
+        },
+        {
+          "label": "机门关闭并完成",
+          "weight": 20,
+          "physical_evidence": "全任务共同终态+机门真关闭+无夹衣+释放2s，不只查门角和质心。"
+        }
+      ],
+      "success_gate": "电脑闭合、完整置于柜格且柜门关闭；两件衣物完整进入滚筒，机门关闭后无衣物穿门、夹门或垂在外侧；机器人释放，物体状态稳定2秒。柔性衣物的“完整进入”须依据布面/顶点或等价物理表示的整体容纳，不得仅用质心入桶或可见外观消失判成功。 全部历史事件、实际接触与连续2秒终态检查通过；同一回合身份不变，不用模型自述完成代替判据。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "negative_tests": [
+      "衣物用刚性立方体或刚性衣服形状代替，只能算替代任务，不能验收原任务。",
+      "衣物质心在滚筒里但大半布面夹在门外，应不成功。",
+      "机门关闭动画穿过衣物或衣物自动消失，不成功。",
+      "两件衣物用同一件复制或在转移中替换entity不能计双件。",
+      "电脑尚未归位就把衣物最终入桶，不满足公开两段顺序。",
+      "把机门碰撞关闭后穿布合门不通过；衣服被隐藏或删掉也不算入桶。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 480,
+      "formal_budget_status": "development budget frozen at 480 s; formal admission still requires full-garment native contact, settling and reset receipts",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    7.6,
+    6.0,
+    2.8
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        7.6,
+        6.0,
+        0.12
+      ],
+      "pos": [
+        3.8,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        7.88,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        3.8,
+        -3.07,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        7.6,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        3.8,
+        -2.987,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        7.88,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        3.8,
+        3.07,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        7.6,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        3.8,
+        2.987,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        6.0,
+        2.8
+      ],
+      "pos": [
+        7.67,
+        0,
+        1.4
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        6.0,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        6.0,
+        0.6999999999999997
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        2.3,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.85,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        2.3,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.85,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        7.88,
+        6.28,
+        0.1
+      ],
+      "pos": [
+        3.8,
+        0,
+        2.8499999999999996
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.2666666666666666,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.2666666666666666,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        3.7999999999999994,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        3.7999999999999994,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_2",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        6.333333333333333,
+        0,
+        2.775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_2",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        6.333333333333333,
+        0,
+        2.75
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "laundry_tile_zone",
+      "size": [
+        2.4,
+        2.5,
+        0.0005
+      ],
+      "pos": [
+        6.2,
+        1.4,
+        0.0003
+      ],
+      "finish": "floor",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "laundry_service_wall",
+      "size": [
+        2.2,
+        0.025,
+        1.25
+      ],
+      "pos": [
+        6.3,
+        2.985,
+        0.625
+      ],
+      "finish": "column",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "desk_cable_trunking",
+      "size": [
+        1.35,
+        0.065,
+        0.065
+      ],
+      "pos": [
+        1.15,
+        -2.035,
+        0.625
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "bed",
+      "asset": "bed",
+      "pos": [
+        1.299999713897705,
+        1.248817801475525,
+        1.1920928955078125e-07
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        1.0,
+        -3.418606127070234e-07,
+        -2.1224106916406527e-08,
+        1.2196720433621522e-07
+      ]
+    },
+    {
+      "name": "mattress",
+      "asset": "mattress_v2",
+      "pos": [
+        1.3000004291534424,
+        1.0791218280792236,
+        0.1935306191444397
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        1.0,
+        2.202565838160808e-06,
+        1.3401030628301669e-05,
+        1.9997708022856386e-06
+      ]
+    },
+    {
+      "name": "desk",
+      "asset": "desk_u04",
+      "pos": [
+        1.15,
+        -1.75,
+        0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "laptop",
+      "asset": "laptop_gpu_visual_v2",
+      "pos": [
+        1.1500030755996704,
+        -1.7499938011169434,
+        0.6999903917312622
+      ],
+      "yaw": 3.141592653589793,
+      "kind": "articulation",
+      "joints": {
+        "joint_screen_hinge": 1.7455037832260132
+      },
+      "rot": [
+        -1.77941401489079e-05,
+        -0.00017114165530074388,
+        0.0003127754607703537,
+        0.9999998807907104
+      ]
+    },
+    {
+      "name": "wardrobe_u04_cabinet",
+      "asset": "wardrobe_u04",
+      "pos": [
+        3.25,
+        -2.690000057220459,
+        1.1920928955078125e-07
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "wardrobe_u04",
+      "subprim": "cabinet",
+      "rot": [
+        1.0,
+        1.048633180289471e-08,
+        1.048633180289471e-08,
+        2.372473772993544e-09
+      ]
+    },
+    {
+      "name": "wardrobe_u04_drawer_glass",
+      "asset": "wardrobe_u04",
+      "pos": [
+        2.7899999618530273,
+        -2.7100000381469727,
+        0.7450001835823059
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "wardrobe_u04",
+      "subprim": "drawer_glass",
+      "rot": [
+        1.0,
+        2.8864582946042106e-10,
+        6.858096385892754e-24,
+        -6.4708658667642e-24
+      ]
+    },
+    {
+      "name": "wardrobe_u04_door_right",
+      "asset": "wardrobe_u04",
+      "pos": [
+        3.759999990463257,
+        -2.368000030517578,
+        0.2800000309944153
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "wardrobe_u04",
+      "subprim": "door_right",
+      "rot": [
+        0.9999999403953552,
+        1.2387378234279822e-08,
+        -7.749179076199653e-09,
+        9.676732304342295e-09
+      ]
+    },
+    {
+      "name": "wardrobe_u04_drawer_low",
+      "asset": "wardrobe_u04",
+      "pos": [
+        2.7899999618530273,
+        -2.7100000381469727,
+        0.31500017642974854
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "wardrobe_u04",
+      "subprim": "drawer_low",
+      "rot": [
+        1.0,
+        4.956088872631881e-10,
+        9.799583574340948e-24,
+        2.046617577061772e-24
+      ]
+    },
+    {
+      "name": "wardrobe_u04_drawer_mid",
+      "asset": "wardrobe_u04",
+      "pos": [
+        2.7899999618530273,
+        -2.7100000381469727,
+        0.5250001549720764
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "wardrobe_u04",
+      "subprim": "drawer_mid",
+      "rot": [
+        1.0,
+        4.956088872631881e-10,
+        -1.1153210511993218e-23,
+        1.5692368225454664e-24
+      ]
+    },
+    {
+      "name": "wardrobe_u04_door_left",
+      "asset": "wardrobe_u04",
+      "pos": [
+        2.740000009536743,
+        -2.368000030517578,
+        0.28000009059906006
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "wardrobe_u04",
+      "subprim": "door_left",
+      "rot": [
+        0.9999999403953552,
+        -1.9605856493853935e-08,
+        3.2787923487376247e-09,
+        9.700627856545907e-09
+      ]
+    },
+    {
+      "name": "wardrobe_u04_basket",
+      "asset": "wardrobe_u04",
+      "pos": [
+        2.7899999618530273,
+        -2.7100000381469727,
+        0.09500014036893845
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "wardrobe_u04",
+      "subprim": "basket",
+      "rot": [
+        1.0,
+        1.648276626298184e-09,
+        -1.1923160251948592e-24,
+        3.8277747820467164e-24
+      ]
+    },
+    {
+      "name": "wardrobe_u04_tray",
+      "asset": "wardrobe_u04",
+      "pos": [
+        2.7899999618530273,
+        -2.7100000381469727,
+        0.9600001573562622
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "wardrobe_u04",
+      "subprim": "tray",
+      "rot": [
+        1.0,
+        8.661926731434733e-11,
+        1.4116286259619369e-25,
+        -1.622535894062362e-23
+      ]
+    },
+    {
+      "name": "washer_u04_Washer_body",
+      "asset": "washer_u04",
+      "pos": [
+        6.0000081062316895,
+        1.80037260055542,
+        -5.960464477539063e-08
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "washer_u04",
+      "subprim": "Washer/body",
+      "rot": [
+        1.3377491825394827e-07,
+        -2.394532998550858e-07,
+        -2.405294594609586e-07,
+        1.0
+      ]
+    },
+    {
+      "name": "washer_u04_Washer_service_release",
+      "asset": "washer_u04",
+      "pos": [
+        6.191999435424805,
+        1.51437246799469,
+        0.18299993872642517
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "washer_u04",
+      "subprim": "Washer/service_release",
+      "rot": [
+        2.1175911513182655e-07,
+        4.7618673448823756e-08,
+        2.8758005754525584e-08,
+        0.9999999403953552
+      ]
+    },
+    {
+      "name": "washer_u04_Washer_door_release",
+      "asset": "washer_u04",
+      "pos": [
+        6.218007564544678,
+        1.540372371673584,
+        0.4790000021457672
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "washer_u04",
+      "subprim": "Washer/door_release",
+      "rot": [
+        2.273997097290703e-07,
+        1.7104554217439727e-08,
+        4.81219899484131e-08,
+        1.0
+      ]
+    },
+    {
+      "name": "washer_u04_Washer_selector",
+      "asset": "washer_u04",
+      "pos": [
+        5.960007667541504,
+        1.4853721857070923,
+        0.7519998550415039
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "washer_u04",
+      "subprim": "Washer/selector",
+      "rot": [
+        3.7641672179233865e-07,
+        3.695770089962025e-07,
+        3.1170003467195784e-08,
+        1.0
+      ]
+    },
+    {
+      "name": "washer_u04_Washer_drum",
+      "asset": "washer_u04",
+      "pos": [
+        6.0000081062316895,
+        2.041872501373291,
+        0.47000008821487427
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "washer_u04",
+      "subprim": "Washer/drum",
+      "rot": [
+        2.082084051835409e-07,
+        2.3033797091898123e-10,
+        -1.257077855143507e-07,
+        1.0
+      ]
+    },
+    {
+      "name": "washer_u04_Washer_door",
+      "asset": "washer_u04",
+      "pos": [
+        5.785007953643799,
+        1.4793723821640015,
+        0.4699997007846832
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "washer_u04",
+      "subprim": "Washer/door",
+      "rot": [
+        -2.3192460503196344e-05,
+        -6.912308947448764e-08,
+        -1.924026094002329e-07,
+        1.0
+      ]
+    },
+    {
+      "name": "washer_u04_Cover_service_cover",
+      "asset": "washer_u04",
+      "pos": [
+        6.202007293701172,
+        1.479248285293579,
+        0.11212287843227386
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "washer_u04",
+      "subprim": "Cover/service_cover",
+      "rot": [
+        7.163217219385842e-08,
+        2.8570752874657046e-06,
+        -0.07777907699346542,
+        0.9969705939292908
+      ]
+    }
+  ],
+  "marks": [],
+  "labels": [
+    {
+      "kind": "wall_north",
+      "text": "LAUNDRY",
+      "pos": [
+        6.75,
+        2.965,
+        1.45
+      ],
+      "size": [
+        0.44,
+        0.1
+      ]
+    }
+  ],
+  "robot": [
+    2.5,
+    -1.0,
+    0.793
+  ],
+  "robot_yaw": -2.45,
+  "cameras": {
+    "overview": [
+      [
+        7.35,
+        -0.65,
+        2.6
+      ],
+      [
+        3.5,
+        0.1,
+        0.65
+      ]
+    ],
+    "layout": [
+      [
+        3.8,
+        -0.001,
+        9.879999999999999
+      ],
+      [
+        3.8,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        1.95,
+        -0.85,
+        1.35
+      ],
+      [
+        1.15,
+        -1.75,
+        0.82
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 7.6,
+  "notes": [],
+  "practical_lights": [
+    {
+      "pos": [
+        6.4,
+        1.4,
+        2.73
+      ],
+      "width": 0.7,
+      "height": 0.25,
+      "intensity": 4500,
+      "color": [
+        0.94,
+        0.97,
+        1.0
+      ]
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "wardrobe_u04",
+      "asset": "wardrobe_u04",
+      "pos": [
+        3.25,
+        -2.69,
+        0.0
+      ],
+      "rot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "washer_u04",
+      "asset": "washer_u04",
+      "pos": [
+        6.0,
+        1.8,
+        0.0
+      ],
+      "rot": [
+        6.123233995736766e-17,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "camera_focal_length": 13.2,
+  "garments": [
+    {
+      "name": "blouse",
+      "asset": "assets/garments/blouse",
+      "pos": [
+        1.3,
+        0.77,
+        0.5530231088057067
+      ],
+      "rotation": [
+        [
+          2.220446049250313e-16,
+          -2.220446049250313e-16,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          -2.220446049250313e-16
+        ],
+        [
+          0.0,
+          1.0,
+          2.220446049250313e-16
+        ]
+      ],
+      "rotated_bounds": [
+        [
+          -0.45706536666685155,
+          -0.4445764737320401,
+          -0.16302310880570675
+        ],
+        [
+          0.3134775630298694,
+          0.45929397300450003,
+          0.15423842295762913
+        ]
+      ],
+      "manifest_sha256": "b45881ce10ad7dc08d71ec514953dcd6fd3e626601cabadd634c4a5142b8847a",
+      "mesh_sha256": "e2ab957ece57cc3c444f39fb680820e69640c95f79371e1b2385342c7a0aaf9e",
+      "seed_path": "assets/runtime_data/garment_blouse.npz",
+      "seed_sha256": "0c93e5ef901e839bedb9be8fcd52c71ca15a9cbf93ecfeb984985f3c96e4bcf5",
+      "seed_scope": "Actual prior U04_r4 final nodal positions and velocities; new simulation initialization, not continuous execution replay"
+    },
+    {
+      "name": "skirt",
+      "asset": "assets/garments/skirt",
+      "pos": [
+        1.3,
+        1.6,
+        0.5474314275486194
+      ],
+      "rotation": [
+        [
+          2.220446049250313e-16,
+          -2.220446049250313e-16,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          -2.220446049250313e-16
+        ],
+        [
+          0.0,
+          1.0,
+          2.220446049250313e-16
+        ]
+      ],
+      "rotated_bounds": [
+        [
+          -0.3304225354491432,
+          -0.2505180909235246,
+          -0.15743142754861933
+        ],
+        [
+          0.38253433746990695,
+          0.2551601041429843,
+          0.18518612805819898
+        ]
+      ],
+      "manifest_sha256": "06228733274ff3ba0ab3afb802fe2d80ee895141d9ca9dc87479d967caa05a65",
+      "mesh_sha256": "4d7b3aebd8232173be827cacff0182f90a8daf4dc4af8f9a6b59c0a8ed873442",
+      "seed_path": "assets/runtime_data/garment_skirt.npz",
+      "seed_sha256": "19cab058dcf2d6be20811851dd81157a70306898d834610330d3785398d95553",
+      "seed_scope": "Actual prior U04_r4 final nodal positions and velocities; new simulation initialization, not continuous execution replay"
+    }
+  ],
+  "obstacle_aabbs_xy": null,
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}

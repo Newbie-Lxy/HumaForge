@@ -1,0 +1,156 @@
+{
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "end_time": {
+      "type": "number"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "t": {
+            "type": "number"
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entities": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "operation_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "validity": {
+                  "enum": [
+                    "valid",
+                    "missing",
+                    "stale",
+                    "unsupported",
+                    "inconsistent"
+                  ]
+                },
+                "evidence_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "value": {
+                  "type": [
+                    "boolean",
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "value"
+              ]
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entities": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "operation_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "validity": {
+                  "enum": [
+                    "valid",
+                    "missing",
+                    "stale",
+                    "unsupported",
+                    "inconsistent"
+                  ]
+                },
+                "evidence_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "t_start": {
+                  "type": "number"
+                },
+                "t_end": {
+                  "type": "number"
+                },
+                "time_uncertainty": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "t_start",
+                "t_end"
+              ]
+            }
+          },
+          "facts_complete": {
+            "type": "boolean"
+          },
+          "events_complete": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "t"
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "task_id",
+    "task_revision",
+    "complete",
+    "end_time",
+    "frames"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

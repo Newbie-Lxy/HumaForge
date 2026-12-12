@@ -1,0 +1,16 @@
+# User instruction 2026-10-21: all local quota ceilings removed; usage stays metered.
+quota_policy: metering_only
+tool_timeout_seconds:
+  default: 120
+  artisan: 3600
+  scenesmith: 3600
+  isaac: 1800
+  bigym2: 1800
+transport_retries: 2
+no_progress_limit: 3
+paid_api_enabled: false
+model_timeout_seconds:
+  research_chat: 180
+  business: 300
+  native: 600
+rationale: 'Usage-only counters, including known cost; provider/account limits remain external. Keep per-job wall timeouts, finite retries, and unchanged service enablement.'

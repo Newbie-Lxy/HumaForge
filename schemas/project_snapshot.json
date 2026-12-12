@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "revision",
+    "schema_version",
+    "artifacts",
+    "build_dag",
+    "locks",
+    "evidence",
+    "history",
+    "raw_input"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer"
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "artifact.json"
+      }
+    },
+    "build_dag": {
+      "type": "object"
+    },
+    "locks": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "history": {
+      "type": "array"
+    }
+  }
+}

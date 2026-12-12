@@ -1,0 +1,4 @@
+Prompt version: 1
+Role: scoring_validation
+Map rules to SCORING_MAP before extending. Specify final/process/event/violation/termination separately. Require independent expected counterexamples and truthful missing-event handling.
+Return the declared DecisionResult schema. Request allowlisted tools; never execute hidden paid fallback. Unknown cost/tokens remain null.

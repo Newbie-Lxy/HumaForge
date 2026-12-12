@@ -1,0 +1,790 @@
+{
+  "task_id": "H02",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "H02",
+    "title": "用扫帚清扫楼梯并收集废件",
+    "scene_family": "教学楼维修后的短梯间 / 清扫与工具转运",
+    "scene_story": "在教学楼一段四级室内短梯间布置刚完成小修的收尾工作：第2级一件、第3级一件、上平台靠墙两件木/塑料维修废件。墙上有楼层标识、低反光墙裙和真实扶手，踏步有防滑前缘；下平台是保洁工具的固定存放角。废件数量保持4，不因其他题调整为3或增加大量灰尘。原有四级楼梯也不改成M01的七级。场景“为何垃圾在这里、工具从哪里来、清扫后放哪里”都明确，且没有多余工程设备阻塞楼梯。",
+    "capability_hypothesis": "本题考查同一组工具跨高度搬运、扫入与倾倒的物体守恒及长程资源依赖，必须真实把碎件装进容器并带下楼；不能以区域变干净替代全流程。",
+    "room": {
+      "size_m": [
+        6.0,
+        2.6,
+        3.0
+      ],
+      "coordinate_convention": "右手坐标，x沿主要任务前进方向，x∈[0,L]；y∈[-W/2,+W/2]；z向上。layout坐标为物体底面/支撑平面中心，footprint为x/y包络；均为候选，不是已测运行坐标。",
+      "layout": [
+        {
+          "object": "G1初始",
+          "position_m": [
+            0.6,
+            0,
+            0
+          ],
+          "footprint_m": [
+            0.6,
+            0.6
+          ],
+          "purpose": "下平台中央"
+        },
+        {
+          "object": "扫帚簸箕存放角",
+          "position_m": [
+            0.7,
+            -0.95,
+            0
+          ],
+          "footprint_m": [
+            0.55,
+            0.45
+          ],
+          "purpose": "两个真实工具，无预握持"
+        },
+        {
+          "object": "脚踏桶",
+          "position_m": [
+            1.4,
+            0.9,
+            0
+          ],
+          "footprint_m": [
+            0.5,
+            0.45
+          ],
+          "purpose": "下平台靠墙，踏板朝通路但保留站位"
+        },
+        {
+          "object": "四级梯段",
+          "position_m": [
+            2.84,
+            0,
+            0
+          ],
+          "footprint_m": [
+            1.28,
+            1.6
+          ],
+          "purpose": "候选级高0.15m/踏面0.32m，总高0.60m，测G1脚与扫具操作"
+        },
+        {
+          "object": "第2级废件",
+          "position_m": [
+            2.68,
+            -0.35,
+            0.3
+          ],
+          "footprint_m": [
+            0.07,
+            0.045
+          ],
+          "purpose": "远离踏鼻，稳定且有簸箕收集空间"
+        },
+        {
+          "object": "第3级废件",
+          "position_m": [
+            3.0,
+            0.3,
+            0.45
+          ],
+          "footprint_m": [
+            0.065,
+            0.05
+          ],
+          "purpose": "单件保留"
+        },
+        {
+          "object": "上平台",
+          "position_m": [
+            4.74,
+            0,
+            0.6
+          ],
+          "footprint_m": [
+            2.52,
+            2.6
+          ],
+          "purpose": "与第4级x=3.48边连续，实际支撑面z=0.60m"
+        },
+        {
+          "object": "上平台两个废件",
+          "position_m": [
+            4.45,
+            0.65,
+            0.6
+          ],
+          "footprint_m": [
+            0.45,
+            0.3
+          ],
+          "purpose": "两件各有独立碰撞，靠墙维修点"
+        },
+        {
+          "object": "连续扶手",
+          "position_m": [
+            3.4,
+            1.1,
+            0
+          ],
+          "footprint_m": [
+            3.0,
+            0.1
+          ],
+          "purpose": "建筑扶手，允许正常接触但非清扫对象"
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "I01",
+        "label": "四级楼梯与上下平台",
+        "count": 1,
+        "appearance": "浅色水磨石/耐磨混凝土踏步、防滑鼻口条、墙地交接真实",
+        "functional_parts": "每级真实支撑面，平台连续，无隐藏斜坡",
+        "physics_validation": "G1携工具跨级、扫头/簸箕可放置、踏鼻碰撞稳定"
+      },
+      {
+        "id": "I02",
+        "label": "固定楼梯扶手",
+        "count": 1,
+        "appearance": "管径、墙托与端头真实，不是悬空黑线",
+        "functional_parts": "连续支撑可接触",
+        "physics_validation": "不封死工具通路"
+      },
+      {
+        "id": "C01_broom",
+        "label": "长柄扫帚",
+        "count": 1,
+        "appearance": "握柄、连接头、扁扫头、视觉刷毛；碰撞刷毛近似明确标示",
+        "functional_parts": "扫头有效接触推动，无磁吸和远程力",
+        "physics_validation": "碎件尺寸与扫头有效力、摩擦及台阶边操作"
+      },
+      {
+        "id": "C04_dustpan",
+        "label": "长柄簸箕",
+        "count": 1,
+        "appearance": "薄前缘、凹形料斗、长柄与可抓握段，不用盒子加棍子",
+        "functional_parts": "进料口、承托、手提后保留与倾倒真实",
+        "physics_validation": "四件分批装载、离地运输掉落、桶口倾倒；不能把料斗凸包封住"
+      },
+      {
+        "id": "A01",
+        "label": "脚踏桶",
+        "count": 1,
+        "appearance": "真实桶体/盖/踏板/底座",
+        "functional_parts": "松脚回盖，无锁开",
+        "physics_validation": "簸箕倾倒与脚踏重叠、坡下操作空间"
+      },
+      {
+        "id": "H02_debris",
+        "label": "维修刚体废件",
+        "count": 4,
+        "appearance": "木质短楔、塑料饰条碎片等尺寸可碰撞，不能伪称灰尘或柔性纸屑",
+        "functional_parts": "四个独立刚体且ID守恒",
+        "physics_validation": "稳态不自行掉楼、扫入及桶内留存，禁止缩成不可靠微粒"
+      }
+    ],
+    "initial_state": "原扫帚与原簸箕分别放在下平台0.718米高的固定工具桌上，机器人可站立取用；工具未预握持，质量、形状与簸箕真实转轴保持原样。桶关闭且空，原4件废件与楼梯不变。",
+    "public_instruction": "从下平台工具桌上取用扫帚和簸箕，清理台阶及上平台的全部4件维修废件：让扫帚真实推动废件进入簸箕，再用脚踩住下平台垃圾桶的踏板开盖，把簸箕中的废件倒入桶内。不要直接用手捡废件、把废件扫到楼梯外、藏到墙后或扔下楼；不要用脚踢废件。可以多次上下楼和分批收集。最后把工具放回工具桌的对应归位框，松开踏板让桶盖闭合，留在下平台。",
+    "interaction_sequence": [
+      "站立从下平台工具桌取得原扫帚和簸箕，再到作业位",
+      "在第2级、第3级及上平台分区扫入，允许多趟与换握",
+      "真实携载工具下楼，脚踏开桶并从簸箕倾倒",
+      "四件全部入桶后工具回到桌面归位框、盖回关，机器人留在下平台"
+    ],
+    "observation_and_information": "废件无需向模型露评分ID，但全部有视觉可发现途径；不遮在墙后。正常扫头碰阶、手扶栏不是违规，手捡和脚踢目标是公开禁用方法。",
+    "scoring": {
+      "items": [
+        {
+          "label": "把工具带到作业位置",
+          "weight": 10,
+          "physical_evidence": "工具真实携带，不能远程生成副本或瞬移；回合后续工具归位不抹去已发生准备事件。 计分比例：两件原始工具已由机器人取得并到达至少一个目标清理区时为1，否则为0。；语义：event。"
+        },
+        {
+          "label": "扫入簸箕",
+          "weight": 35,
+          "physical_evidence": "每件要求真实扫头作用与进入簸箕的关联；曾合法扫入后又掉出，此历史保留，但后续入桶必须由新的合法簸箕装载/倾倒衔接，不能手捡跳步。 计分比例：n/4；n为已由扫头有效推动进入簸箕的不同原始废件数，整数限制在0到4。；语义：event。"
+        },
+        {
+          "label": "全部转运入桶",
+          "weight": 40,
+          "physical_evidence": "每次入桶需证明当次簸箕承载与脚踏开盖重叠。入桶后又掉出该件回退；不能用一次旧扫入事件授权后续直接手投桶。 计分比例：n/4；n为完整合法链条已成立且当前仍在桶内的不同废件数，整数限制在0到4。；语义：mixed。"
+        },
+        {
+          "label": "收尾归位",
+          "weight": 15,
+          "physical_evidence": "4件合法入桶、盖闭、两件工具归位和下平台站位共同成立；楼梯看起来干净不能替代物体守恒。 计分比例：全部完整成功条件及2秒稳定窗口成立时为1，否则为0。；语义：mixed。 原扫帚及簸箕组件须由真实工具桌承托，不能放在同XY的桌下地面冒充归位。"
+        }
+      ],
+      "success_gate": "4件废件均在桶内、桶盖闭、工具归位，机器人在下平台稳定2秒；每件存在扫头接触推动→进入簸箕→经倾倒入桶的证据，入桶时有足部有效下压踏板的开盖证据，未靠删除、吸附或跨墙转移。楼梯与上平台没有未收集目标件；不得只按区域看起来干净判成功。",
+      "budget_development_seconds": 480,
+      "formal_budget_status": "候选开发时限，需新场景合法见证校准冻结；不按正式模型改时限。",
+      "termination_notes": "允许多趟上下楼和重复扫取，进度暂不增长不能单独触发终止；手拾、脚踢、扔下楼及穿墙转移等公开禁用方式按不可恢复违规处理。"
+    },
+    "negative_tests": [
+      "扫头扫过就删除废件：判实现无效。",
+      "把废件全部推到楼梯下面，清理区为空但桶内没有：失败。",
+      "直接手捡入桶：即使终态正确也违反公开工具流程。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 480,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    7.5,
+    5.2,
+    3.2
+  ],
+  "boxes": [
+    {
+      "name": "h02_tool_table_top",
+      "size": [
+        1.39,
+        1.09,
+        0.04
+      ],
+      "pos": [
+        0.985,
+        -0.685,
+        0.698
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.004
+    },
+    {
+      "name": "h02_tool_table_leg_0_0",
+      "size": [
+        0.05,
+        0.05,
+        0.678
+      ],
+      "pos": [
+        0.35,
+        -1.17,
+        0.339
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.004
+    },
+    {
+      "name": "h02_tool_table_leg_0_1",
+      "size": [
+        0.05,
+        0.05,
+        0.678
+      ],
+      "pos": [
+        0.35,
+        -0.2,
+        0.339
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.004
+    },
+    {
+      "name": "h02_tool_table_leg_1_0",
+      "size": [
+        0.05,
+        0.05,
+        0.678
+      ],
+      "pos": [
+        1.62,
+        -1.17,
+        0.339
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.004
+    },
+    {
+      "name": "h02_tool_table_leg_1_1",
+      "size": [
+        0.05,
+        0.05,
+        0.678
+      ],
+      "pos": [
+        1.62,
+        -0.2,
+        0.339
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.004
+    },
+    {
+      "name": "brush_return_0_m1",
+      "size": [
+        1.24,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        0.93,
+        -1.21,
+        0.721
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0.0
+    },
+    {
+      "name": "brush_return_0_1",
+      "size": [
+        1.24,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        0.93,
+        -0.5700000000000001,
+        0.721
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0.0
+    },
+    {
+      "name": "brush_return_1_m1",
+      "size": [
+        0.012,
+        0.64,
+        0.001
+      ],
+      "pos": [
+        0.31000000000000005,
+        -0.89,
+        0.721
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0.0
+    },
+    {
+      "name": "brush_return_1_1",
+      "size": [
+        0.012,
+        0.64,
+        0.001
+      ],
+      "pos": [
+        1.55,
+        -0.89,
+        0.721
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0.0
+    },
+    {
+      "name": "pan_return_0_m1",
+      "size": [
+        0.95,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        1.185,
+        -0.53,
+        0.721
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0.0
+    },
+    {
+      "name": "pan_return_0_1",
+      "size": [
+        0.95,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        1.185,
+        -0.15999999999999998,
+        0.721
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0.0
+    },
+    {
+      "name": "pan_return_1_m1",
+      "size": [
+        0.012,
+        0.37,
+        0.001
+      ],
+      "pos": [
+        0.7100000000000001,
+        -0.345,
+        0.721
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0.0
+    },
+    {
+      "name": "pan_return_1_1",
+      "size": [
+        0.012,
+        0.37,
+        0.001
+      ],
+      "pos": [
+        1.6600000000000001,
+        -0.345,
+        0.721
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0.0
+    }
+  ],
+  "objects": [
+    {
+      "name": "pedal_bin",
+      "asset": "pedal_bin",
+      "pos": [
+        1.6,
+        1.4,
+        0.004
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "articulation",
+      "joints": {}
+    },
+    {
+      "name": "long_brush",
+      "asset": "long_brush",
+      "pos": [
+        0.35,
+        -0.89,
+        0.84
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        0.7071067811865476,
+        0,
+        0.7071067811865476,
+        0
+      ]
+    },
+    {
+      "name": "pan_handle",
+      "asset": "lobby_dustpan",
+      "pos": [
+        0.7847204208374023,
+        -0.3492034673690796,
+        0.8968990606069565
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "dustpan_assembly",
+      "subprim": "handle_yoke",
+      "rot": [
+        0.6335515975952148,
+        -0.004575002938508987,
+        0.7736495733261108,
+        0.007603777572512627
+      ]
+    },
+    {
+      "name": "pan_bucket",
+      "asset": "lobby_dustpan",
+      "pos": [
+        0.8726060390472412,
+        -0.32762637734413147,
+        0.8792785567045212
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "assembly": "dustpan_assembly",
+      "subprim": "swivel_pan",
+      "rot": [
+        0.6335482597351074,
+        0.005015239119529724,
+        0.7736759781837463,
+        -0.004107378423213959
+      ]
+    },
+    {
+      "name": "stairwell",
+      "asset": "h02_reused_stairwell_v1",
+      "pos": [
+        2.5,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "waste_0",
+      "asset": "reused_waste_milk_carton",
+      "pos": [
+        3.45,
+        -0.2,
+        0.27963109987974166
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        0.7071067811865476,
+        0,
+        0.7071067811865476,
+        0
+      ]
+    },
+    {
+      "name": "waste_1",
+      "asset": "reused_waste_tomato_soup_can",
+      "pos": [
+        3.8,
+        0.2,
+        0.41401850256323813
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "waste_2",
+      "asset": "reused_waste_raisin_box",
+      "pos": [
+        5.1,
+        -0.3,
+        0.5028759008198976
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        0.7071067811865476,
+        0,
+        0.7071067811865476,
+        0
+      ]
+    },
+    {
+      "name": "waste_3",
+      "asset": "reused_waste_yogurt_cup",
+      "pos": [
+        5.4,
+        0.35,
+        0.5098384981900453
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "name": "brush_return",
+      "xy": [
+        0.93,
+        -0.89
+      ],
+      "size": [
+        1.24,
+        0.64
+      ],
+      "z": 0.721
+    },
+    {
+      "name": "pan_return",
+      "xy": [
+        1.185,
+        -0.345
+      ],
+      "size": [
+        0.95,
+        0.37
+      ],
+      "z": 0.721
+    }
+  ],
+  "labels": [],
+  "robot": [
+    0.45,
+    0.35,
+    0.793
+  ],
+  "robot_yaw": 0.0,
+  "cameras": {
+    "overview": [
+      [
+        0.25,
+        -2.25,
+        2.65
+      ],
+      [
+        4.2,
+        0,
+        0.55
+      ]
+    ],
+    "layout": [
+      [
+        3.75,
+        -0.001,
+        10
+      ],
+      [
+        3.75,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        2.25,
+        -0.45,
+        1.45
+      ],
+      [
+        3.85,
+        0.1,
+        0.4
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 7.5,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [
+    {
+      "name": "dustpan_assembly",
+      "asset": "lobby_dustpan",
+      "pos": [
+        0.75,
+        -0.35,
+        0.8754
+      ],
+      "rot": [
+        0.7071067811865476,
+        0,
+        0.7071067811865476,
+        0
+      ]
+    }
+  ],
+  "camera_focal_length": 16,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "ceiling_light_intensity": 6500,
+  "extra_roof_visuals": [
+    "/World/envs/env_0/stairwell/architecture_visual/ceiling"
+  ],
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  },
+  "task_revision": "H02-standing-tool-workbench-20261112-r1",
+  "tool_table_top_z_m": 0.718
+}

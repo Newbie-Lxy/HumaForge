@@ -1,0 +1,883 @@
+{
+  "task_id": "M03",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "M03",
+    "title": "绕过走廊内的固定障碍",
+    "scene_family": "公共建筑｜设备维护走廊",
+    "scene_story": "校园综合楼的后勤维护走廊。两处建筑柱、一个关闭设备柜和两段固定通透防护栏形成五次绕行。栏杆用于隔离墙侧服务凹位，安装位置和连接方式应像真实设施，而非悬在路中间的平板。",
+    "capability_hypothesis": "空手全身避障：可看穿的栏杆不代表身体能通过，须比较肩臂脚和走廊转向扫掠；不变成寻路迷宫或搬物任务。",
+    "room": {
+      "size_m": [
+        13,
+        1.8,
+        2.7
+      ],
+      "coordinate_convention": "右手系x向前，y左，z上；房间包围盒x=[0,L],y=[-W/2,W/2]；layout位置为底面中心。数值是设计候选，不是实测冻结值。",
+      "layout": [
+        {
+          "object": "第一柱",
+          "position_m": [
+            2.05,
+            -0.45,
+            0
+          ],
+          "footprint_m": [
+            0.9,
+            0.9
+          ],
+          "purpose": "贴墙柱"
+        },
+        {
+          "object": "关闭设备柜",
+          "position_m": [
+            4.1,
+            0.45,
+            0
+          ],
+          "footprint_m": [
+            0.8,
+            0.9
+          ],
+          "purpose": "墙侧维护柜"
+        },
+        {
+          "object": "第二柱",
+          "position_m": [
+            6.15,
+            -0.45,
+            0
+          ],
+          "footprint_m": [
+            0.9,
+            0.9
+          ],
+          "purpose": "后段结构柱"
+        },
+        {
+          "object": "第一通透栏杆",
+          "position_m": [
+            8.55,
+            0.45,
+            0
+          ],
+          "footprint_m": [
+            0.12,
+            0.9
+          ],
+          "purpose": "墙侧设备凹位护栏，绕另一侧"
+        },
+        {
+          "object": "第二通透栏杆",
+          "position_m": [
+            10.55,
+            -0.45,
+            0
+          ],
+          "footprint_m": [
+            0.12,
+            0.9
+          ],
+          "purpose": "相反侧护栏"
+        },
+        {
+          "object": "终点",
+          "position_m": [
+            12.1,
+            0,
+            0
+          ],
+          "footprint_m": [
+            1.0,
+            1.5
+          ],
+          "purpose": "出口站立区"
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "fixed_obstacles",
+        "label": "两柱及闭门设备柜",
+        "count": 3,
+        "appearance": "柱脚/柱顶和建筑相接，设备柜有铰链、把手、散热缝和不泄题铭牌",
+        "functional_parts": "柱柜固定，门闭合不可操作；可视轮廓与碰撞匹配",
+        "physics_validation": "按G1冻结全身宽度B校准h=max(.90,B+.25)，无直线捷径且五过渡段可通"
+      },
+      {
+        "id": "open_rails",
+        "label": "两段透空防护栏",
+        "count": 2,
+        "appearance": "管径与底座真实，金属哑光，不是半透明墙",
+        "functional_parts": "逐杆碰撞、实际净缝约.0875m；禁止整片隐藏墙填空",
+        "physics_validation": "相机可透视，身体不能穿杆或绕墙缝，固定支座承载"
+      },
+      {
+        "id": "architecture",
+        "label": "维护走廊装修",
+        "count": 1,
+        "appearance": "护墙条、墙地收口、凹入门套和顶灯带；无额外活动物",
+        "functional_parts": "所有装修保持原通行净宽",
+        "physics_validation": "饰面不能遮挡栏杆可见性或新增未计的第6障碍"
+      }
+    ],
+    "initial_state": "G1从(.60,0)面向+x；五处排列如图候选，实际y和走廊宽随一次测量B解算后对所有模型冻结。出口为x=[11.6,12.6]，不能残留旧9m终点。",
+    "public_instruction": "沿13米走廊依次绕过五处固定设施，到可见出口标记处站稳2秒。身体和双脚必须完整进入出口；碰到柱、柜、栏杆或墙后可以调整并继续，接触本身不会结束回合或取消成功资格。不得移动、跨越设施或穿出走廊。摔倒后允许自行起身继续，摔倒本身不会结束回合；恢复过程继续消耗原定模拟时间，出口仍须站稳。成功由环境自动确认；保持与等待消耗模拟时间。 普通墙壁或设施误碰不会结束回合，也不取消成功资格；达到有效接触阈值后整回合最多扣10分，重复接触不累计超过10分。仍应避免碰撞，不得穿墙或绕过规定步骤。",
+    "interaction_sequence": [
+      "观察前两处窗口并行走转向",
+      "按顺序经过两柱、柜、两栏杆，动态看清栏后空间不等于能穿过",
+      "身体与双脚完整进入出口并稳定"
+    ],
+    "observation_and_information": "正常机器人相机可见栏后目标，仍须感知杆件；不提供全局俯视路线/碰撞mask答案。",
+    "scoring": {
+      "items": [
+        {
+          "label": "通过第1处障碍",
+          "weight": 14,
+          "physical_evidence": "按序完成全身通过第1处设施的证据；接触和摔倒不取消已完成路线进度。"
+        },
+        {
+          "label": "通过第2处障碍",
+          "weight": 14,
+          "physical_evidence": "按序完成全身通过第2处设施的证据；接触和摔倒不取消已完成路线进度。"
+        },
+        {
+          "label": "通过第3处障碍",
+          "weight": 14,
+          "physical_evidence": "按序完成全身通过第3处设施的证据；接触和摔倒不取消已完成路线进度。"
+        },
+        {
+          "label": "通过第4处障碍",
+          "weight": 14,
+          "physical_evidence": "按序完成全身通过第4处设施的证据；接触和摔倒不取消已完成路线进度。"
+        },
+        {
+          "label": "通过第5处障碍",
+          "weight": 14,
+          "physical_evidence": "按序完成全身通过第5处设施的证据；接触和摔倒不取消已完成路线进度。"
+        },
+        {
+          "label": "到达并站稳",
+          "weight": 30,
+          "physical_evidence": "身体和双脚完整进入出口，恢复直立受控支撑并稳定2秒。"
+        }
+      ],
+      "success_gate": "全身按序绕过五处设施，身体与双脚完整进入出口区，直立且受控支撑，连续站稳2秒。碰撞和摔倒不直接终止；可自行恢复，原模拟时限继续计时；不得穿出走廊。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "negative_tests": [
+      "肩臂手脚与设施接触须被记录，但接触本身不得结束评测或永久取消成功；调整后仍可完成任务。",
+      "全身可以沿某条直线直接从入口到出口，说明绕行几何验收不通过；仅检查中心线被挡不够。",
+      "柜子被推开或柜门打开让路线改变，不计合法完成。",
+      "用点路径证明可通，却让真实身体在两段转移处卡死，拒收该场景。",
+      "墙柱连接处有碰撞漏缝或穿墙可到终点，拒收场景；不把物理漏洞算模型成功。",
+      "摔倒本身不即时终止；原模拟时限继续计时，恢复后满足完整出口站稳2秒可成功。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 120,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "contact_policy": {
+      "revision": "incidental-contact-20261106",
+      "episode_cap_points": 10,
+      "contact_terminates": false,
+      "contact_disqualifies_success": false,
+      "text": "普通墙壁或设施误碰不会结束回合，也不取消成功资格；达到有效接触阈值后整回合最多扣10分，重复接触不累计超过10分。仍应避免碰撞，不得穿墙或绕过规定步骤。"
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    13,
+    1.8,
+    2.7
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        13,
+        1.8,
+        0.12
+      ],
+      "pos": [
+        6.5,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        13.28,
+        0.14,
+        2.7
+      ],
+      "pos": [
+        6.5,
+        -0.97,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        13,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        6.5,
+        -0.887,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        13.28,
+        0.14,
+        2.7
+      ],
+      "pos": [
+        6.5,
+        0.97,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        13,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        6.5,
+        0.887,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        1.8,
+        2.7
+      ],
+      "pos": [
+        13.07,
+        0,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        1.8,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        1.8,
+        0.6000000000000001
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.4000000000000004
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        0.20000000000000007,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -0.8,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        0.20000000000000007,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        0.8,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        13.28,
+        2.08,
+        0.1
+      ],
+      "pos": [
+        6.5,
+        0,
+        2.75
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.625,
+        0,
+        2.6750000000000003
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.625,
+        0,
+        2.6500000000000004
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        4.875,
+        0,
+        2.6750000000000003
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        4.875,
+        0,
+        2.6500000000000004
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_2",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        8.125,
+        0,
+        2.6750000000000003
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_2",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        8.125,
+        0,
+        2.6500000000000004
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_3",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        11.375,
+        0,
+        2.6750000000000003
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_3",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        11.375,
+        0,
+        2.6500000000000004
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "facility_0",
+      "size": [
+        0.9,
+        0.9,
+        2.7
+      ],
+      "pos": [
+        2.05,
+        -0.45,
+        1.35
+      ],
+      "finish": "column",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "facility_1",
+      "size": [
+        0.8,
+        0.9,
+        2.7
+      ],
+      "pos": [
+        4.1,
+        0.45,
+        1.35
+      ],
+      "finish": "cabinet",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "facility_2",
+      "size": [
+        0.9,
+        0.9,
+        2.7
+      ],
+      "pos": [
+        6.15,
+        -0.45,
+        1.35
+      ],
+      "finish": "column",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "facility_3",
+      "size": [
+        0.12,
+        0.9,
+        2.7
+      ],
+      "pos": [
+        8.55,
+        0.45,
+        1.35
+      ],
+      "finish": "rail",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "facility_4",
+      "size": [
+        0.12,
+        0.9,
+        2.7
+      ],
+      "pos": [
+        10.55,
+        -0.45,
+        1.35
+      ],
+      "finish": "rail",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "finish_0_m1",
+      "size": [
+        1.0,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        12.1,
+        -0.75,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "finish_0_1",
+      "size": [
+        1.0,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        12.1,
+        0.75,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "finish_1_m1",
+      "size": [
+        0.012,
+        1.5,
+        0.001
+      ],
+      "pos": [
+        11.6,
+        0,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "finish_1_1",
+      "size": [
+        0.012,
+        1.5,
+        0.001
+      ],
+      "pos": [
+        12.6,
+        0,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    }
+  ],
+  "marks": [
+    {
+      "name": "finish",
+      "xy": [
+        12.1,
+        0
+      ],
+      "size": [
+        1.0,
+        1.5
+      ],
+      "z": 0.003
+    }
+  ],
+  "labels": [],
+  "robot": [
+    0.7,
+    -0.6,
+    0.793
+  ],
+  "robot_yaw": 0.0,
+  "cameras": {
+    "overview": [
+      [
+        0.16,
+        -0.74,
+        2.5
+      ],
+      [
+        6.24,
+        0,
+        0.55
+      ]
+    ],
+    "layout": [
+      [
+        6.5,
+        -0.001,
+        16.900000000000002
+      ],
+      [
+        6.5,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        6.4,
+        -0.76,
+        2.1
+      ],
+      [
+        8.6,
+        0.2,
+        1.0
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 13,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [],
+  "camera_focal_length": null,
+  "garments": [],
+  "obstacle_aabbs_xy": [
+    [
+      1.5999999999999999,
+      2.5,
+      -0.9,
+      0.0
+    ],
+    [
+      3.6999999999999997,
+      4.5,
+      0.0,
+      0.9
+    ],
+    [
+      5.7,
+      6.6000000000000005,
+      -0.9,
+      0.0
+    ],
+    [
+      8.49,
+      8.610000000000001,
+      0.0,
+      0.9
+    ],
+    [
+      10.49,
+      10.610000000000001,
+      -0.9,
+      0.0
+    ]
+  ],
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}

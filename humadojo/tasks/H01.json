@@ -1,0 +1,297 @@
+{
+  "id": "H01",
+  "title": "收书关屉并与篮球到教室外集合点",
+  "scene_family": "教学楼课间转换 / 课桌收书后带球出门",
+  "scene_story": "教室课桌旁有一个上层抽屉已打开的低柜，柜子位于桌子南侧，抽屉上口不受桌面遮挡。书放在课桌靠柜的一侧，篮球仍在原来的椅子下。机器人收书关抽屉，并与篮球到教室外集合点。",
+  "capability_hypothesis": "桌面书经开放上口收纳、关闭滑动抽屉、接触移动篮球及人球到达室外集合点。",
+  "room": {
+    "size_m": [
+      7.2,
+      6.0,
+      3.1
+    ],
+    "coordinate_convention": "右手坐标，x沿主要任务前进方向，x∈[0,L]；y∈[-W/2,+W/2]；z向上。layout坐标为物体底面/支撑平面中心，footprint为x/y包络；均为候选，不是已测运行坐标。",
+    "layout": [
+      {
+        "object": "目标课桌",
+        "position_m": [
+          3.65,
+          -1.65,
+          0
+        ],
+        "footprint_m": [
+          1.0,
+          0.6
+        ],
+        "purpose": "面向教室，抽屉开口朝-x，桌前操作带清楚"
+      },
+      {
+        "object": "目标椅",
+        "position_m": [
+          2.95,
+          -1.65,
+          0
+        ],
+        "footprint_m": [
+          0.5,
+          0.55
+        ],
+        "purpose": "椅下篮球可观察并可通过搬椅取出"
+      },
+      {
+        "object": "篮球",
+        "position_m": [
+          2.95,
+          -1.65,
+          0
+        ],
+        "footprint_m": [
+          0.24,
+          0.24
+        ],
+        "purpose": "球底在地面，不能与椅腿相交"
+      },
+      {
+        "object": "书",
+        "position_m": [
+          3.355,
+          -2.2,
+          0.723
+        ],
+        "footprint_m": [
+          0.25,
+          0.18
+        ],
+        "purpose": "原书放在课桌边缘，重心仍在桌面上；露出约6厘米边缘供原生手接近"
+      },
+      {
+        "object": "已固定打开的门洞",
+        "position_m": [
+          5.5,
+          -1.65,
+          0
+        ],
+        "footprint_m": [
+          0.15,
+          1.05
+        ],
+        "purpose": "无门槛且门不需操作"
+      },
+      {
+        "object": "门外集合地贴",
+        "position_m": [
+          6.5,
+          -1.65,
+          0
+        ],
+        "footprint_m": [
+          1.0,
+          1.1
+        ],
+        "purpose": "位于真实走廊，需机器人整体跨门"
+      },
+      {
+        "object": "远景课桌两组",
+        "position_m": [
+          2.4,
+          1.65,
+          0
+        ],
+        "footprint_m": [
+          2.5,
+          1.0
+        ],
+        "purpose": "与工作流隔开，不进入合法路线/不添加操作义务"
+      },
+      {
+        "object": "黑板与课程墙牌",
+        "position_m": [
+          0.05,
+          0,
+          1.0
+        ],
+        "footprint_m": [
+          0.02,
+          2.5
+        ],
+        "purpose": "教室功能识别，文字不提供任务隐藏答案"
+      },
+      {
+        "object": "教室与走廊完整隔墙（有门洞）",
+        "position_m": [
+          5.5,
+          0,
+          0
+        ],
+        "footprint_m": [
+          0.15,
+          6.0
+        ],
+        "purpose": "带孔建筑墙包围盒，不填门洞。仅y=[-2.175,-1.125]开1.05m洞；x>5.575为真实走廊，墙端封闭，不能从门旁绕过。"
+      },
+      {
+        "object": "开局打开的独立抽屉柜",
+        "position_m": [
+          3.4,
+          -2.71,
+          0.001
+        ],
+        "footprint_m": [
+          0.38,
+          0.54
+        ],
+        "purpose": "在课桌南侧，原上层抽屉开28cm，桌面不遮挡上口"
+      }
+    ]
+  },
+  "asset_plan": [
+    {
+      "id": "H01_desk",
+      "label": "一体带抽屉课桌",
+      "count": 1,
+      "appearance": "浅木纹台面、包边、钢腿、抽屉正面和把手、合理板厚",
+      "functional_parts": "滑轨/止挡、真实内腔、书能平放且抽屉可闭",
+      "physics_validation": "内腔/开口尺寸、滑动有限力、书夹边负例、抽屉reset"
+    },
+    {
+      "id": "F09",
+      "label": "可移动学校椅",
+      "count": 1,
+      "appearance": "成型座背、钢管腿、脚垫；椅下横杆位置不可把篮球封死",
+      "functional_parts": "椅可搬，椅下空间真实",
+      "physics_validation": "球半径和各方向取出扫掠；搬椅不无意弹飞球"
+    },
+    {
+      "id": "H01_book",
+      "label": "闭合教材",
+      "count": 1,
+      "appearance": "硬/软封面、书脊、纸页边和封面排版，非无纹理砖块",
+      "functional_parts": "闭合刚体，非翻页任务",
+      "physics_validation": "质量与抓握；尺寸适配抽屉内腔和关门"
+    },
+    {
+      "id": "L02",
+      "label": "篮球",
+      "count": 1,
+      "appearance": "橙褐色橡胶/皮面颗粒、黑沟线，非纯橙光滑球",
+      "functional_parts": "刚体球，摩擦/滚动符合已登记近似",
+      "physics_validation": "手部稳定抓持和椅下取出，不能粘手"
+    },
+    {
+      "id": "H01_school_shell",
+      "label": "教室与连通走廊建筑",
+      "count": 1,
+      "appearance": "真实门套、窗玻璃、窗台、黑板边框、顶灯与课桌连续尺度",
+      "functional_parts": "门固定打开且披露；背景不进入操作带",
+      "physics_validation": "门宽/路径与持球机器人包络、视觉遮挡和出口连通"
+    }
+  ],
+  "initial_state": "上层抽屉开局打开28厘米、上口无遮挡；原书放在课桌边缘，约6厘米书边露出桌面，重心仍由桌面支撑；篮球仍在原椅下。",
+  "public_instruction": "篮球开局在课桌旁椅子的座面下方。桌旁抽屉柜的上层抽屉开局已经打开，可以直接从上方放入书。把课桌上的这本书完整放进该上层抽屉并关好，并让你和这个篮球一起到教室外现有集合框内。收书与移动篮球没有先后顺序。篮球可以推、踢或抱着移动，不要求持续手持或结束时拿在手里，也不要求坐下或把椅子放回原位。完成时原书仍完整放在关闭的上层抽屉内，你和原篮球都在教室外集合框内。不得抛扔书、穿透家具或墙面，也不得通过改动物体状态完成。",
+  "interaction_sequence": [
+    "将课桌上的原书从已打开的上层抽屉上口放入，并关闭抽屉；无需先开抽屉，与移动篮球没有顺序限制。",
+    "用原生机器人实际接触使原篮球移动，推、踢、抱均可，不要求离地。",
+    "机器人和原球通过既有门洞到教室外原集合框；末态复查原书仍在关闭的正确抽屉内。"
+  ],
+  "observation_and_information": "篮球初态在合理靠桌椅子的下方，机器人可改变视角或移动椅子观察与操作；球和书任务不设先后顺序。教室外既有集合框通过真实地面标识可见，不提供隐藏坐标。",
+  "scoring": {
+    "items": [
+      {
+        "label": "原书放入正确抽屉",
+        "weight": 20,
+        "physical_evidence": "原机器人实际作用使原书经合法开口进入正确内腔并由该抽屉实际承托；允许接触推送和开口内自重落放，不强制抓起或持续手持。当前状态，拿出则回退。"
+      },
+      {
+        "label": "书在内且抽屉关闭",
+        "weight": 15,
+        "physical_evidence": "当前原书完整在正确抽屉内并有承托，抽屉闭合；重新打开或书移出则回退。"
+      },
+      {
+        "label": "让原篮球实际移动",
+        "weight": 25,
+        "physical_evidence": "排除无机器人因果的初始自然沉降/漂移；真实机器人直接接触原球，或同物理子步有可证实的机器人→原椅/书→原球接触链，接触后产生至少3cm水平球心位移即记录事件。球不必先完全静止，不要求手持或拿离椅下。"
+      },
+      {
+        "label": "人与原球到教室外集合点",
+        "weight": 40,
+        "physical_evidence": "完整成功条件共同保持原2秒观测稳定窗口：当前原书在关闭的正确抽屉内，机器人与原球在教室外既有集合框。无需末态持球、站姿、空手、坐下、椅子复位或取球顺序。"
+      }
+    ],
+    "success_gate": "当前原书身份正确、经合法入口完整在正确抽屉内并实际承托，抽屉闭合；机器人和原篮球同在教室外既有集合框，受控且没有原保留安全违规。原2秒共同状态观测窗口不要求站姿或低速度；移动球过程事件不额外成为满分门槛。",
+    "budget_development_seconds": 240,
+    "formal_budget_status": "候选开发时限，需新场景合法见证校准冻结；不按正式模型改时限。",
+    "termination_notes": "仅保留原书抛落、家具穿透、机器人跌倒、状态写、身份/拓扑改动等保留安全项；取消仅因球踢推、放手、未持续手持或首次取球顺序触发的失败。",
+    "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+  },
+  "negative_tests": [
+    "初始篮球自然沉降/漂移没有机器人因果接触不得赚25分。",
+    "先移动篮球、推滚球或踢球不因顺序/未手持判失败。",
+    "只机器人或只球到框，不满分；错球身份不能满分。",
+    "末态书被拿出/错抽屉/无承托/抽屉重开，不能满分。",
+    "无手持、未坐下、未满足旧站姿字段，但新终态条件成立可满分。",
+    "书/球穿透家具、状态写、跌倒、身份/拓扑改变仍不能满分。"
+  ],
+  "evaluation_contract": {
+    "formal_instances": [
+      {
+        "id": "E1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "E2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "E3",
+        "scene_seed": 1003
+      }
+    ],
+    "development_instances": [
+      {
+        "id": "D1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "D2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "D3",
+        "scene_seed": 1003
+      }
+    ],
+    "episodes_per_model_per_formal_instance": 1,
+    "development_budget_s": 240,
+    "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+    "stable_s": 2,
+    "independent_task_model_instance": true,
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1",
+      "same_seed_reproducible": true,
+      "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+    }
+  },
+  "seed_policy": {
+    "official_seeds": [
+      1001,
+      1002,
+      1003
+    ],
+    "instance_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "selector_revision": "seed-instances-20261107-r1"
+  }
+}

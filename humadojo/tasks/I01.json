@@ -1,0 +1,215 @@
+{
+  "id": "I01",
+  "title": "选择匹配挂板并完成三销挂装",
+  "scene_family": "设施维护工坊",
+  "scene_story": "这不是展台上的抽象拼块，而是社区场馆设备间一次更换检修盖板的工作。西侧矮备件台上有三件同规格备件；东侧墙面嵌有一个留出空位的通风设备外壳和真实挂装架。墙裙、管线线槽、检修工作照明和柜体收边说明设备间的用途。背景限一组固定壁柜与一条封闭线槽，不摆散乱工具、不增额外候选，也不把维修变成拆线或带电作业。",
+  "capability_hypothesis": "在外观不足以判断兼容性时，通过主动翻转获得背面销位信息，再把物件身份、接口匹配和跨区搬运联系起来；区分“看见正确结构”“正确安装”和偶然把板挡在洞前”。",
+  "room": {
+    "size_m": [
+      6.4,
+      4.8,
+      2.8
+    ],
+    "coordinate_convention": "右手系：x为场景前进方向，y为面向+x时左侧，z向上；边界x=[0,L]、y=[-W/2,W/2]，z=0为地面；position_m为物件底面中心。多区域按总包围盒描述。全部为设计候选，非现有资产测量或可行性证明。",
+    "layout": [
+      {
+        "object": "备件台",
+        "position_m": [
+          1.05,
+          -0.05,
+          0
+        ],
+        "footprint_m": [
+          1.5,
+          0.75
+        ],
+        "purpose": "台面候选高0.68m；三板正面向上，间距容纳双手取放，板背销由真实台面支承/浅垫块保护而非穿台"
+      },
+      {
+        "object": "检修设备与挂装架",
+        "position_m": [
+          5.7,
+          0.0,
+          0
+        ],
+        "footprint_m": [
+          0.4,
+          1.3
+        ],
+        "purpose": "面向西，架下缘候选高0.7m，板中心约0.95m；最终按G1手型冻结"
+      },
+      {
+        "object": "机器人起点",
+        "position_m": [
+          2.1,
+          -1.1,
+          0
+        ],
+        "footprint_m": [
+          0.65,
+          0.65
+        ],
+        "purpose": "站立可见板正面和架，但看不到背面销"
+      },
+      {
+        "object": "壁柜与封闭线槽",
+        "position_m": [
+          3.4,
+          2.15,
+          0
+        ],
+        "footprint_m": [
+          2,
+          0.35
+        ],
+        "purpose": "固定设备储存背景，不在台到架的2m宽操作带"
+      },
+      {
+        "object": "合法转运带",
+        "position_m": [
+          3.45,
+          -0.1,
+          0
+        ],
+        "footprint_m": [
+          3.2,
+          1.8
+        ],
+        "purpose": "翻板、换握和走行空间；不会靠背景遮住接口"
+      }
+    ],
+    "dimension_status": "所有尺度与坐标为设计起点，必须依据实际资产与G1测量校准；不能以本文件的数字宣称可行。"
+  },
+  "asset_plan": [
+    {
+      "id": "I01_panels",
+      "label": "同正面粉末涂层金属检修板",
+      "count": 3,
+      "appearance": "候选0.35×0.45m、薄折边、圆角、两侧实际可抓边缘；三者同色同质量同正面纹理，背部金属销真实建模",
+      "functional_parts": "每板3带帽销；正确板及两错板布局沿原投影坐标，不发生镜像错误；薄板与局部折边可简化为刚体",
+      "physics_validation": "有限力插入、下滑、承托、释放、拆卸；遍历允许翻转旋转排除错板能装；重测槽口cooked碰撞与完整惯量"
+    },
+    {
+      "id": "I01_mount",
+      "label": "壁挂通风设备外壳与三孔安装架",
+      "count": 1,
+      "appearance": "有进风百叶的固定外壳、内凹暗色背景、边缘螺钉和真实三孔；螺钉仅建筑固定细节不成为操作对象",
+      "functional_parts": "大孔/窄槽/背后容销空间均真实；外壳背墙固定合乎结构，挂板不固定世界",
+      "physics_validation": "检查三点承托和下滑行程，板背间隙不穿壳；无hidden attractor"
+    },
+    {
+      "id": "I01_table",
+      "label": "低备件工作台",
+      "count": 1,
+      "appearance": "浅灰覆面、铝合金框架、边缘封条；台面无答案编号",
+      "functional_parts": "台面和腿真实支撑，可保护销的浅垫块三者相同且不遮住翻转路径",
+      "physics_validation": "稳定与抓边/翻转扫掠检查"
+    },
+    {
+      "id": "I01_shell",
+      "label": "维修间建筑与少量固定背景",
+      "count": 1,
+      "appearance": "浅暖灰墙、深灰护墙、树脂地面细接缝、实用灯具、单组壁柜",
+      "functional_parts": "非任务件固定是建筑安装，不制造活动障碍",
+      "physics_validation": "墙柜均在操作包络外，镜面不泄漏背面信息"
+    }
+  ],
+  "initial_state": "机器人从备件台前约1m站立开始；三板正面朝上，销在背面不可见，架空缺。台面、抓边、设备架已settle，三板不靠静态悬浮约束。正式三例只轮换正确件位置，不让做旧纹理、质量或内部命名标出答案。",
+  "public_instruction": "从备件台上的三块板中选出能与墙上挂槽架匹配的一块，把三根销全部插入对应大孔并向下挂稳，松开双手。可以翻看背面、试探和调整，但不要求提交看清背面的证据；装对并稳定即可。其余两块板留在备件台上；不得强压不匹配的板、拆销或改动安装架。",
+  "interaction_sequence": [
+    "自选方法确定匹配板",
+    "正确挂装三根销",
+    "松手独立保持"
+  ],
+  "observation_and_information": "策略可用真实机器人相机观察或试探，不提供隐藏销配置/正确板ID。裁判用真实身份、插销落座和承托关系判断最终安装；背面可见性只可作诊断，不计观察分或成功资格。",
+  "scoring": {
+    "items": [
+      {
+        "label": "匹配板转运",
+        "weight": 30,
+        "physical_evidence": "匹配板经手部搬到安装区，作为未成功时的进度。"
+      },
+      {
+        "label": "三销落座",
+        "weight": 50,
+        "physical_evidence": "按已正确落座并实际承托、无穿透的销数/3计分。"
+      },
+      {
+        "label": "释放保持",
+        "weight": 20,
+        "physical_evidence": "正确板三销落座并独立保持，其他板仍在备件台，释放稳定2秒。"
+      }
+    ],
+    "success_gate": "正确板的三根销全部进入对应窄槽且由挂槽承托，无穿透；机器人释放，其他两板在备件台上，连续稳定2秒。无需背面观察记录或转运过程分；总目标完成给100基础分。",
+    "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+  },
+  "negative_tests": [
+    "最终正确挂装但无背面清晰帧，也应成功满分。",
+    "错板或销未完整落座不得成功。",
+    "只有观察或靠近、无实际挂装承托不得成功。"
+  ],
+  "evaluation_contract": {
+    "formal_instances": [
+      {
+        "id": "E1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "E2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "E3",
+        "scene_seed": 1003
+      }
+    ],
+    "development_instances": [
+      {
+        "id": "D1",
+        "scene_seed": 1001
+      },
+      {
+        "id": "D2",
+        "scene_seed": 1002
+      },
+      {
+        "id": "D3",
+        "scene_seed": 1003
+      }
+    ],
+    "episodes_per_model_per_formal_instance": 1,
+    "development_budget_s": 300,
+    "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+    "stable_s": 2,
+    "independent_task_model_instance": true,
+    "score_policy": "goal-first-20261106-r3",
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1",
+      "same_seed_reproducible": true,
+      "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+    }
+  },
+  "seed_policy": {
+    "official_seeds": [
+      1001,
+      1002,
+      1003
+    ],
+    "instance_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "selector_revision": "seed-instances-20261107-r1"
+  }
+}

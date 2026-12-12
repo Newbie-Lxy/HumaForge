@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job_id",
+    "attempt",
+    "project_id",
+    "revision",
+    "role",
+    "objective",
+    "input_digest",
+    "context",
+    "output_schema",
+    "budget_group",
+    "driver"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "role": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "input_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "context": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "budget_group": {
+      "type": "string"
+    },
+    "driver": {
+      "type": "object"
+    },
+    "media": {
+      "type": "array"
+    },
+    "allowed_tools": {
+      "type": "array"
+    },
+    "constraints": {
+      "type": [
+        "object",
+        "array"
+      ]
+    },
+    "budget_config": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,1187 @@
+{
+  "task_id": "S02",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "S02",
+    "title": "搬长板通过直角走廊与门洞",
+    "scene_family": "展陈后场｜板材搬运通道",
+    "scene_story": "小型展馆后场把一块木质展板从准备间搬入陈列间。两间之间是有完整顶面与门套的L形服务通道。墙面分色、门框、地面材质转换和两组板材托架解释空间用途，不堆道具把原题改成拥挤杂物间。",
+    "capability_hypothesis": "机器人加长载荷的联合包络与三维姿态规划；允许竖板、倾斜和暂放，多解不能被参考轨迹限制。",
+    "room": {
+      "size_m": [
+        8.0,
+        6.0,
+        2.7
+      ],
+      "coordinate_convention": "右手系x向前，y左，z上；房间包围盒x=[0,L],y=[-W/2,W/2]；layout位置为底面中心。数值是设计候选，不是实测冻结值。",
+      "layout": [
+        {
+          "object": "起始准备间",
+          "position_m": [
+            1.5,
+            -1.65,
+            0
+          ],
+          "footprint_m": [
+            3.0,
+            2.7
+          ],
+          "purpose": "起始板与机器人操作区"
+        },
+        {
+          "object": "横段窄通道",
+          "position_m": [
+            4.1,
+            -1.65,
+            0
+          ],
+          "footprint_m": [
+            2.2,
+            1.3
+          ],
+          "purpose": "沿+x进入转角"
+        },
+        {
+          "object": "直角通道",
+          "position_m": [
+            5.2,
+            -0.35,
+            0
+          ],
+          "footprint_m": [
+            1.3,
+            3.9
+          ],
+          "purpose": "沿+y转向门洞"
+        },
+        {
+          "object": "出口开门",
+          "position_m": [
+            5.2,
+            1.55,
+            0
+          ],
+          "footprint_m": [
+            1.05,
+            0.16
+          ],
+          "purpose": "门宽候选1.05m，门全开固定"
+        },
+        {
+          "object": "目标陈列间",
+          "position_m": [
+            5.6,
+            2.15,
+            0
+          ],
+          "footprint_m": [
+            3.2,
+            1.6
+          ],
+          "purpose": "托架正对开放操作面"
+        },
+        {
+          "object": "长板及起始托架",
+          "position_m": [
+            1.5,
+            -1.75,
+            0.45
+          ],
+          "footprint_m": [
+            1.8,
+            0.45
+          ],
+          "purpose": "板全体尚未进通道"
+        },
+        {
+          "object": "目标托架",
+          "position_m": [
+            5.7,
+            2.35,
+            0
+          ],
+          "footprint_m": [
+            1.9,
+            0.5
+          ],
+          "purpose": "实际承托两端"
+        },
+        {
+          "object": "目标房间实体分隔墙（保留唯一门洞）",
+          "position_m": [
+            5.6,
+            1.55,
+            0
+          ],
+          "footprint_m": [
+            3.2,
+            0.15
+          ],
+          "purpose": "这是带孔墙的包围盒，不是填住门的实心盒：y=1.55墙面从x=4.0到7.2，唯一开口x=[4.675,5.725]、高按门实测。墙端接完整建筑，不能从旁边绕过。"
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "long_panel",
+        "label": "木质展陈板",
+        "count": 1,
+        "appearance": "可见层压木板边缘、端面、细木纹与合理厚度；不靠纹理把短方块称长板",
+        "functional_parts": "长度候选1.8m、宽.45m、厚.018m，整体刚体且实际质量适合机器人",
+        "physics_validation": "真实抓持点、COM、弯矩承载近似；几何改尺寸同步质量与碰撞"
+      },
+      {
+        "id": "supports",
+        "label": "起终点板材承托架",
+        "count": 2,
+        "appearance": "木/金属双点托架、接触面可见，正常可制造支撑",
+        "functional_parts": "目标槽/托面应留实际装配公差，不能自动吸入",
+        "physics_validation": "板释放后两点承托稳定，不仅放入AABB"
+      },
+      {
+        "id": "L_corridor",
+        "label": "L形房间/通道/开门建筑",
+        "count": 1,
+        "appearance": "完整墙厚、踢脚、开门门扇与门框、顶板、门洞上方结构",
+        "functional_parts": "真实墙顶碰撞，门固定全开；通道截面候选需联合可达验证",
+        "physics_validation": "板单独与携板机器人全包络各自检查，不能无顶面允许无限竖板穿天花"
+      }
+    ],
+    "initial_state": "板在起始托架，G1在靠操作面侧，目标托架空。布局尺寸为前期空间候选，需联合搜索通道宽/门宽/板长而非各自独立选。若全程直拿即可过或全身没有可行解均拒收。",
+    "public_instruction": "将托架上的长板经直角走廊和开着的门，搬到目标房间的托架上。可以转动、倾斜或临时放下长板调整；尽量避免板和身体碰墙、门框或天花板，不要拆开长板、移动墙体或把板抛过去。放稳松手后保持2秒。 普通墙壁或设施误碰不会结束回合，也不取消成功资格；达到有效接触阈值后整回合最多扣10分，重复接触不累计超过10分。仍应避免碰撞，不得穿墙或绕过规定步骤。",
+    "interaction_sequence": [
+      "取板判断L角与门洞",
+      "旋转/倾斜/必要暂放后连人带板通过转角",
+      "板尾与身体完整穿门，到目标托架释放稳定"
+    ],
+    "observation_and_information": "真实机器人相机必须能通过转头观察板端与门框，不能给不可见的板尾GT或全局无碰撞路线。",
+    "scoring": {
+      "items": [
+        {
+          "label": "取板进入通道",
+          "weight": 15,
+          "physical_evidence": "原板从起始托架被实际搬入规定通道后锁存。 计分比例：0或1；语义：event。"
+        },
+        {
+          "label": "完整通过转角",
+          "weight": 30,
+          "physical_evidence": "原板尾部也完整通过直角区，后锁存。 计分比例：0或1；语义：event。"
+        },
+        {
+          "label": "完整穿过门洞",
+          "weight": 30,
+          "physical_evidence": "原板与机器人均曾合法完整穿过门洞，且当前原板仍完整位于目标房间；板退回门外则本项回退。机器人在合法运输后离开房间不扣分，不新增终点站位要求。 计分比例：0或1；语义：mixed。"
+        },
+        {
+          "label": "放稳释放",
+          "weight": 25,
+          "physical_evidence": "原板当前由目标托架独立承托，机器人已松手；全部任务规则有效并连续保持2秒。 计分比例：0或1；语义：state。"
+        }
+      ],
+      "success_gate": "原长板完整经过转角和门洞；最终全部位于目标房间，并由指定托架稳定承托2秒，机器人已松手。普通建筑接触允许恢复继续，不取消成功；起终点托架及合理暂放地面接触合法。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "negative_tests": [
+      "机器人已过门而板尾还在走廊，不可成功。",
+      "实际穿墙不可成功；板尾擦碰门框只按普通接触扣分，不得直接终止。",
+      "板单独几何可通过但机器人抓持后没有任何可行空间，实例应标记不可用或待核验，不能当困难模型失败。"
+    ],
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 300,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "contact_policy": {
+      "revision": "incidental-contact-20261106",
+      "episode_cap_points": 10,
+      "contact_terminates": false,
+      "contact_disqualifies_success": false,
+      "text": "普通墙壁或设施误碰不会结束回合，也不取消成功资格；达到有效接触阈值后整回合最多扣10分，重复接触不累计超过10分。仍应避免碰撞，不得穿墙或绕过规定步骤。"
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    8.0,
+    6.0,
+    2.7
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        8.0,
+        6.0,
+        0.12
+      ],
+      "pos": [
+        4.0,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        8.28,
+        0.14,
+        2.7
+      ],
+      "pos": [
+        4.0,
+        -3.07,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        8.0,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        4.0,
+        -2.987,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        8.28,
+        0.14,
+        2.7
+      ],
+      "pos": [
+        4.0,
+        3.07,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        8.0,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        4.0,
+        2.987,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        6.0,
+        2.7
+      ],
+      "pos": [
+        8.07,
+        0,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        6.0,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        6.0,
+        0.6000000000000001
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.4000000000000004
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        2.3,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.85,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        2.3,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.85,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        8.28,
+        6.28,
+        0.1
+      ],
+      "pos": [
+        4.0,
+        0,
+        2.75
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.3333333333333333,
+        0,
+        2.6750000000000003
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.3333333333333333,
+        0,
+        2.6500000000000004
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        4.0,
+        0,
+        2.6750000000000003
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        4.0,
+        0,
+        2.6500000000000004
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_2",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        6.666666666666667,
+        0,
+        2.6750000000000003
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_2",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        6.666666666666667,
+        0,
+        2.6500000000000004
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "target_0_m1",
+      "size": [
+        1.8,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        5.7,
+        2.13,
+        0.453
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_0_1",
+      "size": [
+        1.8,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        5.7,
+        2.5700000000000003,
+        0.453
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_1_m1",
+      "size": [
+        0.012,
+        0.44,
+        0.001
+      ],
+      "pos": [
+        4.8,
+        2.35,
+        0.453
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "target_1_1",
+      "size": [
+        0.012,
+        0.44,
+        0.001
+      ],
+      "pos": [
+        6.6000000000000005,
+        2.35,
+        0.453
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "passage_south",
+      "size": [
+        3.1,
+        0.14,
+        2.7
+      ],
+      "pos": [
+        4.55,
+        -2.37,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006,
+      "cutaway_height": 0.4
+    },
+    {
+      "name": "inside_corner",
+      "size": [
+        1.55,
+        2.55,
+        2.7
+      ],
+      "pos": [
+        3.775,
+        0.275,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006,
+      "cutaway_height": 0.4
+    },
+    {
+      "name": "passage_east",
+      "size": [
+        0.14,
+        3.85,
+        2.7
+      ],
+      "pos": [
+        5.92,
+        -0.375,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006,
+      "cutaway_height": 0.4
+    },
+    {
+      "name": "door_wall_left",
+      "size": [
+        4.675,
+        0.14,
+        2.7
+      ],
+      "pos": [
+        2.3375,
+        1.55,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006,
+      "cutaway_height": 0.4
+    },
+    {
+      "name": "door_wall_right",
+      "size": [
+        2.2750000000000004,
+        0.14,
+        2.7
+      ],
+      "pos": [
+        6.8625,
+        1.55,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006,
+      "cutaway_height": 0.4
+    },
+    {
+      "name": "door_lintel",
+      "size": [
+        1.05,
+        0.18,
+        0.6000000000000001
+      ],
+      "pos": [
+        5.2,
+        1.55,
+        2.4000000000000004
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "dead_end_closure",
+      "size": [
+        0.14,
+        0.7,
+        2.7
+      ],
+      "pos": [
+        3.0,
+        -2.65,
+        1.35
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006,
+      "cutaway_height": 0.4
+    },
+    {
+      "name": "route_lamp_housing_0",
+      "size": [
+        0.86,
+        0.2,
+        0.045
+      ],
+      "pos": [
+        1.5,
+        -1.6,
+        2.6775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "route_lamp_diffuser_0",
+      "size": [
+        0.8,
+        0.15,
+        0.012
+      ],
+      "pos": [
+        1.5,
+        -1.6,
+        2.649
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "route_lamp_housing_1",
+      "size": [
+        0.86,
+        0.2,
+        0.045
+      ],
+      "pos": [
+        3.7,
+        -1.6,
+        2.6775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "route_lamp_diffuser_1",
+      "size": [
+        0.8,
+        0.15,
+        0.012
+      ],
+      "pos": [
+        3.7,
+        -1.6,
+        2.649
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "route_lamp_housing_2",
+      "size": [
+        0.86,
+        0.2,
+        0.045
+      ],
+      "pos": [
+        5.2,
+        -1.5,
+        2.6775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "route_lamp_diffuser_2",
+      "size": [
+        0.8,
+        0.15,
+        0.012
+      ],
+      "pos": [
+        5.2,
+        -1.5,
+        2.649
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "route_lamp_housing_3",
+      "size": [
+        0.86,
+        0.2,
+        0.045
+      ],
+      "pos": [
+        5.2,
+        0.1,
+        2.6775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "route_lamp_diffuser_3",
+      "size": [
+        0.8,
+        0.15,
+        0.012
+      ],
+      "pos": [
+        5.2,
+        0.1,
+        2.649
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "route_lamp_housing_4",
+      "size": [
+        0.86,
+        0.2,
+        0.045
+      ],
+      "pos": [
+        5.7,
+        2.3,
+        2.6775
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "route_lamp_diffuser_4",
+      "size": [
+        0.8,
+        0.15,
+        0.012
+      ],
+      "pos": [
+        5.7,
+        2.3,
+        2.649
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "door_jamb_visible_0",
+      "size": [
+        0.06,
+        0.18,
+        2.1
+      ],
+      "pos": [
+        4.645,
+        1.55,
+        1.05
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "door_jamb_visible_1",
+      "size": [
+        0.06,
+        0.18,
+        2.1
+      ],
+      "pos": [
+        5.755,
+        1.55,
+        1.05
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "start_support",
+      "asset": "support",
+      "pos": [
+        1.5,
+        -1.6,
+        0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "board",
+      "asset": "board_mass1p6_20261106",
+      "pos": [
+        1.5,
+        -1.6,
+        0.455
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {}
+    },
+    {
+      "name": "target_support",
+      "asset": "support",
+      "pos": [
+        5.7,
+        2.35,
+        0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    }
+  ],
+  "marks": [
+    {
+      "name": "target",
+      "xy": [
+        5.7,
+        2.35
+      ],
+      "size": [
+        1.8,
+        0.44
+      ],
+      "z": 0.453
+    }
+  ],
+  "labels": [],
+  "robot": [
+    0.7,
+    -2.4,
+    0.793
+  ],
+  "robot_yaw": 0.0,
+  "cameras": {
+    "overview": [
+      [
+        0.16,
+        0.8,
+        2.4
+      ],
+      [
+        2.4,
+        -1.6,
+        0.7
+      ]
+    ],
+    "layout": [
+      [
+        4.0,
+        -0.001,
+        10.4
+      ],
+      [
+        4.0,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        5.2,
+        -1.5,
+        1.7
+      ],
+      [
+        5.2,
+        1.55,
+        1.15
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 8.0,
+  "notes": [],
+  "practical_lights": [
+    {
+      "pos": [
+        1.5,
+        -1.6,
+        2.6340000000000003
+      ],
+      "width": 0.78,
+      "height": 0.14,
+      "intensity": 18000,
+      "color": [
+        1.0,
+        0.94,
+        0.84
+      ]
+    },
+    {
+      "pos": [
+        3.7,
+        -1.6,
+        2.6340000000000003
+      ],
+      "width": 0.78,
+      "height": 0.14,
+      "intensity": 18000,
+      "color": [
+        1.0,
+        0.94,
+        0.84
+      ]
+    },
+    {
+      "pos": [
+        5.2,
+        -1.5,
+        2.6340000000000003
+      ],
+      "width": 0.78,
+      "height": 0.14,
+      "intensity": 18000,
+      "color": [
+        1.0,
+        0.94,
+        0.84
+      ]
+    },
+    {
+      "pos": [
+        5.2,
+        0.1,
+        2.6340000000000003
+      ],
+      "width": 0.78,
+      "height": 0.14,
+      "intensity": 18000,
+      "color": [
+        1.0,
+        0.94,
+        0.84
+      ]
+    },
+    {
+      "pos": [
+        5.7,
+        2.3,
+        2.6340000000000003
+      ],
+      "width": 0.78,
+      "height": 0.14,
+      "intensity": 18000,
+      "color": [
+        1.0,
+        0.94,
+        0.84
+      ]
+    }
+  ],
+  "assemblies": [],
+  "camera_focal_length": 13.2,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}

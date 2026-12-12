@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ArtifactEnvelope",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "type",
+    "schema_version",
+    "content_hash",
+    "inputs",
+    "producer",
+    "evidence_refs"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "type": {
+      "enum": [
+        "AssetBlueprint",
+        "AssetBundle",
+        "BindingMap",
+        "ChangeRequest",
+        "CheckReport",
+        "DecisionRecord",
+        "DerivedOverride",
+        "IntentSpec",
+        "MeasurementSpec",
+        "ProtocolSpec",
+        "ResourceQuery",
+        "ResourceSelection",
+        "RobotProfile",
+        "RunManifest",
+        "SceneInstance",
+        "SceneSpec",
+        "ScoreSpec",
+        "TaskSpec"
+      ]
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "inputs": {
+      "type": "array"
+    },
+    "producer": {
+      "type": "object"
+    },
+    "evidence_refs": {
+      "type": "array"
+    }
+  }
+}

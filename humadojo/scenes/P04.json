@@ -1,0 +1,930 @@
+{
+  "task_id": "P04",
+  "instance_id": "E1",
+  "seed": 1001,
+  "design": {
+    "id": "P04",
+    "title": "展开短梯登高更换灯泡并返回地面",
+    "scoring": {
+      "items": [
+        {
+          "label": "梯子展开锁止",
+          "weight": 15,
+          "physical_evidence": "工作前及工作中实时检查，不锁存曾锁好后解锁的状态；受载期间解锁属于公开违规。 计分比例：当前梯架展开锁止、梯脚在有效支撑区且未倾覆时为1，否则为0。；语义：state。"
+        },
+        {
+          "label": "登梯到作业位",
+          "weight": 25,
+          "physical_evidence": "不能以根节点高度、悬浮或踩梯顶代替。合法下梯后保留已发生登梯事件，不要求结束时留在梯上。 计分比例：先合法锁梯，再经允许踏步实际承载进入作业姿态时为1，否则为0。；语义：event。"
+        },
+        {
+          "label": "更换完成",
+          "weight": 40,
+          "physical_evidence": "两子项各20分，均要求发生于合法梯上作业阶段。旧件后来掉出或新件掉落则相应项回退；把旧件旋回不算新件安装。 计分比例：(a+b)/2；a为旧件合法退牙分离且当前在收纳篮的0/1值，b为新件合法入牙旋入、松手且当前保持的0/1值。；语义：mixed。"
+        },
+        {
+          "label": "下梯终态",
+          "weight": 20,
+          "physical_evidence": "机器人经合法下梯返回地面，双脚站稳，同时重检梯锁、旧件篮内收纳及新件保持。梯上装好但没下梯只得部分进度。 计分比例：全部完整成功条件及2秒地面稳定窗口成立时为1，否则为0。；语义：mixed。"
+        }
+      ],
+      "success_gate": "新灯泡经过正确入牙与旋入后达到登记安装区间并在松手后保持，旧灯泡已完全脱离灯座且在收纳篮稳定；机器人经历合法踏步支撑的登梯过程并最终双脚回到地面站稳。梯子仍展开锁止，无倾覆或异常滑移，整体终态保持2秒。若提供灯亮反馈，只能由正确装配状态驱动，不能单独代表成功。",
+      "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
+    },
+    "scene_family": "校园设施维护：高位照明服务间",
+    "scene_story": "社区建筑的照明维护角，墙面高位服务灯座需要换泡。折合A字短梯在旁侧真实靠墙存放，灯旁有固定双格零件架，地面留出展开与上下梯净空。高位灯座的安装座、墙体和梯子承重构造构成完整真实场景；不增加灯罩、电线整理、开关操作或无关天花障碍。",
+    "capability_hypothesis": "工具部署和锁止之后，在有限踏步支撑中进行灯泡旋拧/对轴/换手与小件保全，再完整下梯；不能用低灯座、已展开梯子或升高根节点绕过人形特有多接触难点。",
+    "room": {
+      "size_m": [
+        4.8,
+        4.2,
+        3.0
+      ],
+      "coordinate_convention": "米；x沿房间长向从0到L，y以房间中线为0、范围[-W/2,W/2]，z向上。position_m为物体底面中心，footprint_m为平面长宽；墙装部件底面高度与实际交互中心另按资产bbox登记。所有数值为候选，需固定G1/资产测量校准，同版本冻结，不因被测模型改变。",
+      "layout": [
+        {
+          "object": "高位墙装灯座服务支架",
+          "position_m": [
+            2.6,
+            1.65,
+            2.0
+          ],
+          "footprint_m": [
+            0.35,
+            0.25
+          ],
+          "purpose": "2.0m只是候选；最终必须地面稳定姿态不可完成、合法踏步姿态可完成，按G1实测冻结"
+        },
+        {
+          "object": "折合短梯存放位",
+          "position_m": [
+            0.75,
+            0.9,
+            0
+          ],
+          "footprint_m": [
+            0.6,
+            0.35
+          ],
+          "purpose": "初始真实靠墙/简单支承槽存放，机器人能解除接触取走；不锁根节点"
+        },
+        {
+          "object": "梯子展开工作区",
+          "position_m": [
+            2.6,
+            0.85,
+            0
+          ],
+          "footprint_m": [
+            1.45,
+            1.55
+          ],
+          "purpose": "预留真实展开与登梯路径，方向朝灯座，不是隐形定位卡槽"
+        },
+        {
+          "object": "高位双格零件架",
+          "position_m": [
+            3.1,
+            1.52,
+            1.75
+          ],
+          "footprint_m": [
+            0.5,
+            0.22
+          ],
+          "purpose": "两格高于地面操作区但在登梯可达范围，不要求携带灯泡爬梯"
+        },
+        {
+          "object": "机器人起点",
+          "position_m": [
+            1.1,
+            -0.95,
+            0
+          ],
+          "footprint_m": [
+            0.6,
+            0.6
+          ],
+          "purpose": "先接近折梯，足部通路无摆件"
+        }
+      ]
+    },
+    "asset_plan": [
+      {
+        "id": "P04-ladder",
+        "label": "可展开锁止A字短梯",
+        "count": 1,
+        "appearance": "窄金属梯档带防滑纹、侧梁、铰链轴、展开撑杆、橡胶脚垫均有真实厚度和接缝；正常适度使用痕迹，不用木梯外观配不可见钢架碰撞。",
+        "functional_parts": "真实折展铰链、机械展开限位、可操作锁止、至少可用作业踏步；顶盖明确非承载禁踩。",
+        "physics_validation": "有限力展开/锁止/解锁复位，梯脚接触和等效G1载荷及偏载验证；脚垫摩擦合理，载荷时不靠固定根/巨大质量止滑。折合初态凭真实靠墙接触稳定。"
+      },
+      {
+        "id": "P04-light-kit",
+        "label": "灯座、旧泡、新泡",
+        "count": 1,
+        "appearance": "奶白漫反射或磨砂球壳、金属螺纹底座、陶瓷/耐热塑料灯座；新旧以明确收纳标签区分，不靠新泡魔法发光。",
+        "functional_parts": "旧件连续退牙脱离、新件轴向对准入牙与有限扭矩旋入、松手保持；无电气/玻璃破碎模拟。",
+        "physics_validation": "同规格组件独立验证退牙、退出空间、入牙错轴失败、保持与拔脱；禁止转够圈后自动传送或无工具接触触发释放。"
+      },
+      {
+        "id": "P04-parts-shelf",
+        "label": "固定双格零件架",
+        "count": 1,
+        "appearance": "两格均有可见底/侧边，标签“新”“旧”；架体与墙有真实安装支点。",
+        "functional_parts": "初始新格一枚新泡，旧格为空；托槽防滚但仍可用手合法取出。",
+        "physics_validation": "G1在合法踏步上的两格都可达；旧泡存入后有真实支撑，不会因无限小口隙卡住取放。"
+      }
+    ],
+    "initial_state": "旧灯泡已预装在2.0m高的灯座内；新灯泡在旁边1.50m高的同一个收纳篮里，无独立旧件格。新灯泡初始位置在公开提示中说明。",
+    "public_instruction": "墙上的灯座里已装着旧灯泡，灯座右侧高架的收纳篮里已备好一只新灯泡；从地面初始视角可能看不见篮内灯泡，无须另找。把A字梯移到灯座下合适的位置，展开并锁止，登上允许作业的踏步。旋下旧灯泡并轻放进同一个收纳篮，再取出新灯泡、正确旋入灯座并松手确认保持，然后下梯回到地面站稳。篮内不分新旧格，也不要求精确落点；可以先拿出新灯泡再调整操作顺序。不要丢下灯泡、站在梯顶禁止承载部位或从地面操作灯座。梯子最后保持展开锁止即可。",
+    "interaction_sequence": [
+      "搬出折梯，在灯座下方合理位置展开到真实支撑构型并操作锁止。",
+      "检查梯脚稳定，通过合法承重踏步上到可作业姿态，保留有效足部/手部支撑。",
+      "旋出旧泡并放到旧格；从新格取新泡，对轴、入牙、旋入，松手检验保持。",
+      "从合法踏步下到地面，梯仍展开锁止，新旧件状态正确，共同稳定2秒。"
+    ],
+    "observation_and_information": "模型只见真实相机/登记本体感觉，锁止状态可通过实际机构位置观察，不直接给hidden lock=true。灯泡新旧身份对应初始登记和可见格标签，裁判可追踪ID但模型不接受答案式对象状态。可用参考路径只供开发验证，不能注入正式策略。",
+    "negative_tests": [
+      "机器人未登梯却完成插装、梯子未锁止直接站上、只升高根坐标，应拒收。",
+      "旧件未换、新件靠近灯座但没有入牙、灯亮由独立开关触发，都不能成功。",
+      "换好后仍留在梯上、灯泡掉落、梯架倾覆或脚踩非承重顶盖，均不满足成功。",
+      "地面直接够到灯座、站顶盖、梯子受载时解锁、只把机器人根Z拉高：拒收完整成功或实现。",
+      "新泡未真正入牙，旧泡又装回，或旧泡掉落后脚本补进格：不能换泡成功。",
+      "独立加载夹具验证梯稳却宣称G1已上梯：分阶段状态错误。",
+      "换泡完成但仍在梯上：最多保留对应阶段分，下梯20分与success均不给。"
+    ],
+    "evaluation_budget": {
+      "development_initial_s": 600,
+      "stable_s": 2,
+      "formal_budget_status": "真实合法开发见证后按统一协议冻结；当前未物理验证",
+      "seeds": {
+        "development": [
+          1001,
+          1002,
+          1003
+        ],
+        "formal": [
+          101,
+          202,
+          303
+        ]
+      },
+      "episodes_per_model_per_formal_instance": 1
+    },
+    "evaluation_contract": {
+      "formal_instances": [
+        {
+          "id": "E1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "E2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "E3",
+          "scene_seed": 1003
+        }
+      ],
+      "development_instances": [
+        {
+          "id": "D1",
+          "scene_seed": 1001
+        },
+        {
+          "id": "D2",
+          "scene_seed": 1002
+        },
+        {
+          "id": "D3",
+          "scene_seed": 1003
+        }
+      ],
+      "episodes_per_model_per_formal_instance": 1,
+      "development_budget_s": 600,
+      "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
+      "stable_s": 2,
+      "independent_task_model_instance": true,
+      "seed_policy": {
+        "official_seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "instance_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "selector_revision": "seed-instances-20261107-r1",
+        "same_seed_reproducible": true,
+        "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
+      }
+    },
+    "seed_policy": {
+      "official_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "instance_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "selector_revision": "seed-instances-20261107-r1"
+    }
+  },
+  "room": [
+    4.8,
+    4.2,
+    3.0
+  ],
+  "boxes": [
+    {
+      "name": "floor",
+      "size": [
+        4.8,
+        4.2,
+        0.12
+      ],
+      "pos": [
+        2.4,
+        0,
+        -0.06
+      ],
+      "finish": "floor",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_south",
+      "size": [
+        5.08,
+        0.14,
+        3.0
+      ],
+      "pos": [
+        2.4,
+        -2.17,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_south",
+      "size": [
+        4.8,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        2.4,
+        -2.087,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "wall_north",
+      "size": [
+        5.08,
+        0.14,
+        3.0
+      ],
+      "pos": [
+        2.4,
+        2.17,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "plinth_north",
+      "size": [
+        4.8,
+        0.025,
+        0.075
+      ],
+      "pos": [
+        2.4,
+        2.087,
+        0.0375
+      ],
+      "finish": "plinth",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "wall_east",
+      "size": [
+        0.14,
+        4.2,
+        3.0
+      ],
+      "pos": [
+        4.87,
+        0,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_below",
+      "size": [
+        0.14,
+        4.2,
+        0.9
+      ],
+      "pos": [
+        -0.07,
+        0,
+        0.45
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "wall_west_above",
+      "size": [
+        0.14,
+        4.2,
+        0.8999999999999999
+      ],
+      "pos": [
+        -0.07,
+        0,
+        2.55
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_0",
+      "size": [
+        0.14,
+        1.4000000000000001,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        -1.4,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_jamb_1",
+      "size": [
+        0.14,
+        1.4000000000000001,
+        1.2
+      ],
+      "pos": [
+        -0.07,
+        1.4,
+        1.5
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0.006
+    },
+    {
+      "name": "window_sill",
+      "size": [
+        0.22,
+        1.52,
+        0.035
+      ],
+      "pos": [
+        -0.01,
+        0,
+        0.895
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ceiling",
+      "size": [
+        5.08,
+        4.48,
+        0.1
+      ],
+      "pos": [
+        2.4,
+        0,
+        3.05
+      ],
+      "finish": "wall",
+      "collision": true,
+      "cutaway": true,
+      "bevel": 0.006
+    },
+    {
+      "name": "fixture_0",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        1.2,
+        0,
+        2.975
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_0",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        1.2,
+        0,
+        2.95
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "fixture_1",
+      "size": [
+        0.82,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        3.5999999999999996,
+        0,
+        2.975
+      ],
+      "finish": "trim",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "diffuser_1",
+      "size": [
+        0.77,
+        0.27,
+        0.008
+      ],
+      "pos": [
+        3.5999999999999996,
+        0,
+        2.95
+      ],
+      "finish": "lamp",
+      "collision": false,
+      "cutaway": true,
+      "bevel": 0
+    },
+    {
+      "name": "ladder_storage_channel_base",
+      "size": [
+        0.6,
+        0.14,
+        0.003
+      ],
+      "pos": [
+        0.75,
+        1.615,
+        0.0015
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ladder_storage_channel_lip_0",
+      "size": [
+        0.6,
+        0.003,
+        0.03
+      ],
+      "pos": [
+        0.75,
+        1.5465,
+        0.018
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ladder_storage_channel_lip_1",
+      "size": [
+        0.6,
+        0.003,
+        0.03
+      ],
+      "pos": [
+        0.75,
+        1.6835,
+        0.018
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "lamp_wall_plate",
+      "size": [
+        0.16,
+        0.018,
+        0.22
+      ],
+      "pos": [
+        2.6,
+        2.085,
+        2.05
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "lamp_mount_arm",
+      "size": [
+        0.035,
+        0.17,
+        0.035
+      ],
+      "pos": [
+        2.6,
+        1.99,
+        2.055
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ladder_work_area_0_m1",
+      "size": [
+        0.8,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        2.6,
+        0.35,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ladder_work_area_0_1",
+      "size": [
+        0.8,
+        0.012,
+        0.001
+      ],
+      "pos": [
+        2.6,
+        1.35,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ladder_work_area_1_m1",
+      "size": [
+        0.012,
+        1.0,
+        0.001
+      ],
+      "pos": [
+        2.2,
+        0.85,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "ladder_work_area_1_1",
+      "size": [
+        0.012,
+        1.0,
+        0.001
+      ],
+      "pos": [
+        3.0,
+        0.85,
+        0.003
+      ],
+      "finish": "mark",
+      "collision": false,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "parts_shelf",
+      "size": [
+        0.58,
+        0.4,
+        0.035
+      ],
+      "pos": [
+        2.95,
+        1.84,
+        1.4825
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "parts_bracket_2_74",
+      "size": [
+        0.035,
+        0.3,
+        0.12
+      ],
+      "pos": [
+        2.74,
+        1.94,
+        1.405
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    },
+    {
+      "name": "parts_bracket_3_16",
+      "size": [
+        0.035,
+        0.3,
+        0.12
+      ],
+      "pos": [
+        3.16,
+        1.94,
+        1.405
+      ],
+      "finish": "trim",
+      "collision": true,
+      "cutaway": false,
+      "bevel": 0
+    }
+  ],
+  "objects": [
+    {
+      "name": "window_0",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        -0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "window_1",
+      "asset": "window",
+      "pos": [
+        -0.04,
+        0.35,
+        0.9
+      ],
+      "yaw": 1.5707963267948966,
+      "kind": "fixed",
+      "joints": {}
+    },
+    {
+      "name": "ladder",
+      "asset": "ladder",
+      "pos": [
+        0.7590762972831726,
+        1.9793065786361694,
+        0.0017101764678955078
+      ],
+      "yaw": 3.141592653589793,
+      "kind": "articulation",
+      "joints": {
+        "joint_rear_hinge": 0.5002259612083435,
+        "joint_lock_slide": 0.017968961969017982,
+        "spreader_left_front_hinge": -1.1286638975143433,
+        "spreader_right_front_hinge": -1.1284918785095215,
+        "spreader_left_rear_hinge": 0.6680557131767273,
+        "spreader_right_rear_hinge": 0.6682799458503723
+      },
+      "rot": [
+        -4.4923979203304043e-07,
+        -6.155482878966723e-08,
+        0.004913975950330496,
+        0.9999879598617554
+      ]
+    },
+    {
+      "name": "socket",
+      "asset": "e27_socket",
+      "pos": [
+        2.6,
+        1.9,
+        2.0
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {},
+      "rot": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "old_bulb",
+      "asset": "e27_bulb",
+      "pos": [
+        2.6,
+        1.9,
+        2.0092
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "new_bulb",
+      "asset": "e27_bulb",
+      "pos": [
+        2.812467279434204,
+        1.8002570867538452,
+        1.5201959609985352
+      ],
+      "yaw": 0,
+      "kind": "rigid",
+      "joints": {},
+      "rot": [
+        -0.7434023022651672,
+        -0.16745346784591675,
+        0.6057508587837219,
+        -0.22886276245117188
+      ]
+    },
+    {
+      "name": "parts_basket",
+      "asset": "tray",
+      "pos": [
+        2.95,
+        1.84,
+        1.5
+      ],
+      "yaw": 0,
+      "kind": "fixed",
+      "joints": {}
+    }
+  ],
+  "marks": [
+    {
+      "name": "ladder_work_area",
+      "xy": [
+        2.6,
+        0.85
+      ],
+      "size": [
+        0.8,
+        1.0
+      ],
+      "z": 0.003
+    }
+  ],
+  "labels": [
+    {
+      "kind": "wall_north",
+      "text": "BULBS",
+      "pos": [
+        2.95,
+        2.098,
+        1.74
+      ],
+      "size": [
+        0.32,
+        0.1
+      ]
+    }
+  ],
+  "robot": [
+    1.1,
+    -0.95,
+    0.793
+  ],
+  "robot_yaw": 1.2,
+  "cameras": {
+    "overview": [
+      [
+        4.5,
+        -2.0,
+        2.6
+      ],
+      [
+        2.35,
+        0.85,
+        1.0
+      ]
+    ],
+    "layout": [
+      [
+        2.4,
+        -0.001,
+        6.24
+      ],
+      [
+        2.4,
+        0,
+        0
+      ]
+    ],
+    "interaction": [
+      [
+        3.8,
+        0.25,
+        2.25
+      ],
+      [
+        2.8,
+        1.84,
+        1.73
+      ]
+    ]
+  },
+  "overview_cutaway": false,
+  "overview_roof_only": false,
+  "indoor_length": 4.8,
+  "notes": [],
+  "practical_lights": [],
+  "assemblies": [],
+  "camera_focal_length": null,
+  "garments": [],
+  "obstacle_aabbs_xy": null,
+  "scoring_policy": "goal-first-20261106-r3",
+  "instance_revision": "seed-instances-20261107-r1",
+  "instance_parameters": {
+    "official_seed": 1001,
+    "variant_index": 0,
+    "factors": [
+      "reviewed baseline initial condition"
+    ],
+    "scope": "formal_instance_selector"
+  }
+}
