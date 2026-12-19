@@ -18,7 +18,7 @@ class ContractEdges(unittest.TestCase):
    weights=[x['weight']for x in d['scoring']['items']]
    self.assertEqual([x[1]for x in s.components],weights,t)
    self.assertEqual(s.budget_s,d['evaluation_contract']['development_budget_s'],t)
-   self.assertEqual(s.hold_s,2.)
+   self.assertEqual(s.hold_s, 0. if t in {'C02', 'H03', 'P02'} else 2.)
  def test_success_at_budget_but_not_after(self):
   s=TaskSpec('budget',{},[('stable',100,'__terminal')],F('placed'),budget_s=2.)
   j=Judge(s,source='synthetic_protocol_test');f=frame(j,placed=True)
@@ -41,27 +41,61 @@ class ContractEdges(unittest.TestCase):
   self.assertTrue(advance(j,f,0,2.04)['success'])
   self.assertFalse(j.update(dict(f,t=2.06,wall_face_error_m=.003))['success'])
  def test_c01_ground_reach_does_not_replace_chair_support(self):
-  j=self.judge('C01');f=frame(j,box_original=True,box_cleared_high_shelf=True,box_hand_controlled=True)
+  j=self.judge('C01');f=frame(j,box_original=True,box_removed_after_chair_hand_contact=True)
   advance(j,f,0,3);self.assertNotIn('take',j.events)
- def test_c02_direct_bin_drop_cannot_replace_carrier(self):
+ def test_c01_can_deliver_after_dropping_from_chair(self):
+  j = self.judge('C01')
+  f = frame(j, chair_in_support_area=True, chair_upright=True, chair_ground_supported=True,
+            feet_chair_N=300, box_original=True)
+  advance(j, f, 0, .1)
+  f.update(feet_chair_N=0, box_removed_after_chair_hand_contact=True)
+  self.assertEqual(advance(j, f, .12, .2)['final_progress'], 70)
+  f.update(box_in_target=True, box_target_support_N=2, left_foot_ground_N=100, right_foot_ground_N=100)
+  self.assertTrue(advance(j, f, .22, 2.22)['success'])
+ def test_c02_requires_pickup_before_deposit(self):
   j=self.judge('C02');f=frame(j,foot_holds_bin_open=True)
   for i in range(2):f.update({f'waste{i}_inside_bin':True,f'waste{i}_original':True})
-  advance(j,f,0,3);self.assertFalse(any(k.startswith('dumped')for k in j.events))
+  advance(j,f,0,3);self.assertEqual(j.last['final_progress'],0)
  def test_c04_invalid_sequence_cannot_earn_later_prefix(self):
   j=self.judge('C04');f=frame(j,seat_loaded=True,wrong_pedal=True)
   r=j.update(f);self.assertEqual(r['invalid'],'wrong_pedal')
   r=advance(j,dict(f,wrong_pedal=False,pedal0_foot_full=True,only_expected_pedal_active=True),.02,2)
   self.assertNotIn('press0',r['events'])
- def test_h01_ball_before_drawer_invalid(self):
-  j=self.judge('H01');r=j.update(frame(j,ball_first_take_from_under_chair=True,ball_hand_controlled=True))
-  self.assertEqual(r['invalid'],'ball_taken_before_tidy')
+ def test_h01_ball_before_drawer_allowed(self):
+  j = self.judge('H01')
+  f = frame(j, ball_original=True, ball_actual_robot_movement=True)
+  self.assertEqual(advance(j, f, 0, .04)['final_progress'], 25)
+  f.update(book_original=True, book_in_target=True, book_target_support_N=5,
+           drawer_closed=True, body_in_goal=True)
+  self.assertFalse(advance(j, f, .06, 2.1)['success'])
+  f['ball_in_goal'] = True
+  self.assertTrue(advance(j, f, 2.12, 4.12)['success'])
  def test_h02_swept_waste_requires_foot_operated_bin_entry(self):
   j=self.judge('H02');f=frame(j,waste0_original=True,waste0_inside_dustpan=True,waste0_dustpan_N=1,waste0_brush_impulse_to_carrier=True)
   j.update(f);advance(j,dict(f,waste0_current_load_to_bin_mouth_crossing=True,waste0_inside_bin=True),.02,3)
   self.assertIn('collected0',j.events);self.assertNotIn('dumped0',j.events)
- def test_h03_installation_without_local_chair_support_not_latched(self):
-  j=self.judge('H03');f=frame(j,A_old_original=True,A_old_removed_by_hand=True,A_new_seated_by_hand=True)
-  advance(j,f,0,3);self.assertNotIn('A_old_removed',j.events);self.assertNotIn('A_new_installed',j.events)
+ def test_h03_needs_both_sites_and_ground_finish(self):
+  j = self.judge('H03')
+  f = frame(j, A_chair_in_zone=True, A_feet_chair_supported=True, A_hand_cleared=True)
+  self.assertEqual(advance(j, f, 0, .2)['final_progress'], 45)
+  f.update(A_chair_in_zone=False, A_feet_chair_supported=False, B_chair_in_zone=True,
+           B_feet_chair_supported=True, B_hand_cleared=True)
+  self.assertEqual(advance(j, f, .22, .5)['final_progress'], 90)
+  f.update(B_feet_chair_supported=False, ground_standing=True)
+  self.assertFalse(advance(j, f, .52, 2.5)['success'])
+  self.assertTrue(j.update(dict(f, t=2.52))['success'])
+ def test_p02_release_is_timed_per_tile(self):
+  j = self.judge('P02')
+  f = frame(j)
+  for i in range(3):
+   for field in ['original', 'crouched_hand_operation', 'inside', 'upright', 'tray_N', 'slow']:
+    f[f'tray_domino{i}_{field}'] = True
+  f.update(tray_domino1_robot_N=1, tray_domino2_inside=False)
+  self.assertEqual(advance(j, f, 0, 1.98)['final_progress'], 0)
+  self.assertAlmostEqual(j.update(dict(f, t=2))['final_progress'], 100/3)
+  f.update(tray_domino1_robot_N=0, tray_domino2_inside=True)
+  self.assertTrue(advance(j, f, 2.02, 4.02)['success'])
+  self.assertAlmostEqual(j.update(dict(f, t=4.04, tray_domino0_upright=False))['final_progress'], 200/3)
  def test_h04_label_orientation_is_current_state(self):
   j=self.judge('H04');f=frame(j,large_in_target=True,large_target_support_N=50,large_supports_medium=True,medium_supports_small=True,strict_decreasing_base_area=True)
   for n in ['large','medium','small']:f.update({n+'_original':True,n+'_upright':True,n+'_wall_gap_m':.01})

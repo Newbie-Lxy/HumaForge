@@ -1,5 +1,4 @@
 """Task-specific measured geometry/support facts (no controller access)."""
-import math
 import numpy as np
 from measurements import rotation,inside,angle_degrees
 from world import World
@@ -77,29 +76,8 @@ class GeometricFacts:
    if not all(allowed(p)for p in pair)and np.linalg.norm(c['impulse'])/w.dt>.1:return True
   return False
  def read_P02(self):
-  w=self.w;f={};assigned=[]
-  for m in w.spec['marks']:
-   if not m['name'].startswith('domino_target'):continue
-   i=int(m['name'].rsplit('_',1)[1]);candidates=[]
-   for n in ['domino_0','domino_1','domino_2']:
-    state=w.state(n);R=w.R(n);angle=abs(math.atan2(R[1,1],R[0,1])-m['yaw']);angle=min(angle%(2*math.pi),(-angle)%(2*math.pi));angle=min(angle,abs(math.pi-angle))
-    p=w.points(n);bottom=p[p[:,2]<p[:,2].min()+.002];position=np.linalg.norm(bottom[:,:2].mean(0)-np.array(m['xy']))<.008
-    transported=w.ever(n+'_hand_near_target_'+str(i),position and bottom[:,2].min()<.12 and w.hand_contact(n)>.1)
-    if not position:continue
-    ground=w.objcontact(n,w.ground(),True);other=0.
-    for c in w.rows:
-     pair=[c['collider0'],c['collider1']]
-     hit=[x for x in pair if '/'+n+'/'in x]
-     if len(hit)!=1:continue
-     counterpart=pair[1]if pair[0]==hit[0]else pair[0]
-     if not w.contacts.matches(counterpart,w.ground()):other+=float(np.linalg.norm(c['impulse'])/w.dt)
-    candidates.append(dict(name=n,heading=angle<math.radians(10),upright=abs(R[2,0])>.98,ground=ground,other=other,transported=transported and w.robot_contact(n)<.1))
-   prefix=f'slot{i}_';one=len(candidates)==1
-   c=candidates[0]if one else None
-   if one:assigned.append(c['name'])
-   f.update({prefix+'one_original_domino':one and w.original(c['name']),prefix+'position_ok':one,prefix+'heading_ok':bool(one and c['heading']),prefix+'upright':bool(one and c['upright']),prefix+'floor_N':c['ground']if one else 0.,prefix+'other_support_N':c['other']if one else 0.,prefix+'transported_released':bool(one and c['transported'])})
-  f.update(three_distinct_domino_ids=len(assigned)==3 and len(set(assigned))==3,all_dominoes_slow=all(w.stationary(n)for n in ['domino_0','domino_1','domino_2']),domino_penetration=any(w.contacts.penetration('/'+n+'/',w.ground(),.002)for n in ['domino_0','domino_1','domino_2']))
-  return f
+  from tray_facts import read_tray_facts
+  return read_tray_facts(self.w)
  def _table_feet(self,n):
   w=self.w;R=w.R(n);s=w.state(n);quadrants=set()
   for c in w.contacts.pairs('/'+n+'/',w.ground()):
@@ -123,6 +101,7 @@ class GeometricFacts:
    label=[3,1,2][i];s=w.state(n);moved=np.linalg.norm(s[:2]-w.initial[n][:2])>.15
    from transport_facts import UnsupportedTravel
    tracker=self.transfers.setdefault(n,UnsupportedTravel());bad=tracker.update(s[:3],w.hand_contact(n)>.1,w.objcontact(n,w.ground(),True)>.1);transport=tracker.started and not bad
+   f[f'table{i}_in_any_numbered_target']=any(w.in_mark(n,f'target_{slot}') for slot in (1,2,3))
    f.update({f'table{i}_label_readable_robot_rgb':bool(observed.get(n,False)),f'table{i}_frame_saved':bool(observed.get(n,False)),f'table{i}_left_start':moved,f'table{i}_continuous_hand_transport':transport,f'table{i}_in_layout_area':w.bounds(n)[0][1]>.9,f'table{i}_original':w.original(n),f'table{i}_penetrating':w.contacts.penetration('/'+n+'/',w.ground(),.002),f'table{i}_in_target':w.in_mark(n,'target_'+str(label)),f'table{i}_target_support_N':w.objcontact(n,w.ground(),True),f'table{i}_correct_number_slot':w.in_mark(n,'target_'+str(label)),f'table{i}_level':w.R(n)[2,2]>.98,f'table{i}_supported_feet':self._table_feet(n),f'table{i}_robot_contact_N':w.robot_contact(n),**w.speed(n,f'table{i}')})
   f.update(tables_interpenetrating=any(w.contacts.penetration('/table_'+str(i)+'/', '/table_'+str(j)+'/',.002)for i in range(3)for j in range(i+1,3)),label_identity_changed=not all(w.original('table_'+str(i))for i in range(3)))
   return f

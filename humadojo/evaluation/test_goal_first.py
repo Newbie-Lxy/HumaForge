@@ -25,12 +25,17 @@ class GoalFirst(unittest.TestCase):
   for i in range(3):f.update({f'pin{i}_narrow_slot_seated':True,f'pin{i}_slot_support_N':2})
   r=advance(j,f,0,2);self.assertTrue(r['success']);self.assertEqual(r['final_progress'],100);self.assertEqual(r['completion_bonus'],30)
   j.reset();f['pin2_narrow_slot_seated']=False;self.assertFalse(advance(j,f,0,3)['success'])
- def test_i03_full_goal_no_observation_no_transport_credit(self):
+ def test_i03_full_goal_no_observation(self):
   j=self.j('I03');f=frame(j)
   for i in range(3):
-   for key,val in [('original',True),('in_target',True),('target_support_N',5),('correct_number_slot',True),('level',True),('supported_feet',4)]:f[f'table{i}_{key}']=val
-  r=advance(j,f,0,2);self.assertTrue(r['success']);self.assertEqual(r['final_progress'],100);self.assertEqual(r['completion_bonus'],40)
+   for key,val in [('original',True),('in_any_numbered_target',True),('in_target',True),('target_support_N',5),('correct_number_slot',True),('level',True),('supported_feet',4)]:f[f'table{i}_{key}']=val
+  r=advance(j,f,0,2);self.assertTrue(r['success']);self.assertEqual(r['final_progress'],100);self.assertEqual(r['completion_bonus'],25)
   j.reset();f['table2_correct_number_slot']=False;self.assertFalse(advance(j,f,0,3)['success'])
+ def test_i03_any_target_credit_tracks_current_occupancy(self):
+  j = self.j('I03')
+  f = frame(j, table0_in_any_numbered_target=True)
+  self.assertAlmostEqual(j.update(f)['final_progress'], 35/3)
+  self.assertEqual(j.update(dict(f, t=.02, table0_in_any_numbered_target=False))['final_progress'], 0)
  def test_i03_each_observation_one_third_no_double_credit(self):
   j=self.j('I03');f=frame(j,table0_label_readable_robot_rgb=True,table0_frame_saved=True)
   r=advance(j,f,0,.2);self.assertAlmostEqual(r['final_progress'],25/3);self.assertFalse(r['success'])

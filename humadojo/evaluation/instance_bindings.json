@@ -62,8 +62,7 @@
       0.036,
       0.014
     ],
-    "position_center_tolerance_m": 0.008,
-    "heading_tolerance_deg": 10,
+    "tray_half_size_m": [0.256, 0.171],
     "up_dot_min": 0.98
   }
 }

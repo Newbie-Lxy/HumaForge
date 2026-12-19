@@ -11,14 +11,47 @@ class SimplificationTest(unittest.TestCase):
  def j(self,t):return Judge(SPECS[t],source='synthetic_protocol_test')
  def test_c02_scene_and_contract_exactly_two(self):
   s=scene('C02');self.assertEqual(s['waste_names'],['carton','bottle']);self.assertNotIn('can',[o['name']for o in s['objects']]);self.assertFalse(any(k.startswith('waste2')for k in self.j('C02').required));self.assertIn('两件',s['design']['public_instruction'])
- def test_c02_both_items_and_carrier_path_required(self):
-  j=self.j('C02');f=frame(j,carrier_hand_held=True,carrier_loaded=True,foot_holds_bin_open=True,left_foot_ground_N=100,right_foot_ground_N=100)
-  for i in range(2):f.update({f'waste{i}_original':True,f'waste{i}_inside_tray':True,f'waste{i}_tray_N':1,f'waste{i}_hand_transport':True})
-  advance(j,f,0,.1)
-  for i in range(2):f.update({f'waste{i}_inside_tray':False,f'waste{i}_current_load_to_bin_mouth_crossing':True,f'waste{i}_current_bin_entry_from_carrier':True,f'waste{i}_inside_bin':True})
-  advance(j,f,.12,.2);f.update(carrier_hand_held=False,carrier_loaded=False,foot_holds_bin_open=False,bin_upright=True,bin_lid_closed=True,tools_home=True,carrier_empty=True,hands_released=True)
-  self.assertTrue(advance(j,f,.22,2.3)['success'])
-  f['waste1_inside_bin']=False;self.assertFalse(j.update(dict(f,t=2.32))['success'])
+ def test_c02_pickup_and_foot_operated_deposit_per_item(self):
+  j = self.j('C02')
+  f = frame(j, bin_upright=True, waste0_original=True, waste0_picked_by_hand=True,
+            waste0_inside_bin=True)
+  self.assertEqual(advance(j, f, 0, 2.2)['final_progress'], 15)
+  f.update(waste0_pedal_entry=True)
+  self.assertEqual(advance(j, f, 2.22, 4.22)['final_progress'], 50)
+  f.update(waste1_original=True, waste1_picked_by_hand=True, waste1_pedal_entry=True,
+           waste1_inside_bin=True, waste1_robot_contact_N=1)
+  self.assertEqual(advance(j, f, 4.24, 6.4)['final_progress'], 65)
+  f['waste1_robot_contact_N'] = 0
+  self.assertTrue(advance(j, f, 6.42, 8.42)['success'])
+  self.assertEqual(j.update(dict(f,t=8.44,waste1_inside_bin=False))['final_progress'], 65)
+ def test_c02_pedal_must_be_active_during_current_mouth_crossing(self):
+  from types import SimpleNamespace
+  import numpy as np
+  from waste_facts import WasteFacts
+  from world import World
+  w = World.__new__(World)
+  w.history, w.timer = {}, {}
+  w.R = lambda name: np.eye(3)
+  w.original = lambda name: True
+  w.contacts = SimpleNamespace(penetration=lambda *args: False)
+  w.ground = lambda: ('floor',)
+  w.objcontact = lambda *args: 0.
+  w.robot_contact = lambda name: 0.
+  w.hand_contact = lambda name: 1.
+  w.selector = lambda name: name
+  reader = WasteFacts.__new__(WasteFacts)
+  reader.w, reader.names = w, ['carton']
+  reader.initial_bottom, reader.prev, reader.entered = {'carton': 0.}, {}, {}
+  reader.bin = SimpleNamespace(contains=lambda points: points[0,2] < .6)
+  reader.exact = {'carton': SimpleNamespace(world=lambda: np.array([[0.,0.,height]]))}
+  reader.local = lambda points,*args: points
+  reader.q = lambda obj,joint: .2 if joint=='pedal_hinge' else -.8
+  reader.force = lambda *args: foot
+  for step, (height,foot,expected) in enumerate([
+      (.8,0,False), (.8,0,False), (.5,0,False), (.5,1,False),
+      (.8,1,False), (.5,1,True), (.5,0,True), (.8,0,False), (.5,0,False)]):
+   w.t = step*.1
+   self.assertEqual(reader.read_C02()['waste0_pedal_entry'], expected)
  def test_c03_free_method_temporary_placement_and_open_door(self):
   j=self.j('C03');self.assertFalse(any(k.startswith('foot_')or k in ['box_both_hands','same_door_opening_epoch']for k in j.required))
   f=frame(j,box_original=True,box_hand_controlled=True,box_clear_ground=True,left_foot_ground_N=100,right_foot_ground_N=100,door_angle_abs_rad=1.4)

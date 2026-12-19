@@ -48,8 +48,8 @@ class PrivateEvaluator:
    from ladder_facts import LadderFacts
    self.reader=LadderFacts(env,scene,assets,context)
   elif task_id=='H03':
-   from sign_facts import SignFacts
-   self.reader=SignFacts(env,scene,assets,context)
+   from cleanup_facts import HighCleanupFacts
+   self.reader=HighCleanupFacts(env,scene,assets,context)
   elif task_id=='U03':
    from ramp_facts import RampFacts
    self.reader=RampFacts(env,scene)

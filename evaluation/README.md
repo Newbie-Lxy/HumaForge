@@ -1,5 +1,7 @@
 # Scoped-evidence evaluator
 
+The configurations and task cards here are frozen inputs for the evaluator comparison. For the current HumaDojo tasks, use [the process scorer](../humadojo/evaluation/README.md) with the matching [task definitions](../humadojo/tasks).
+
 `scorer.py` exposes `evaluate(config, trace)`. `configs/` holds the task-specific configurations and `task_cards/` holds their instructions. Use `contract.schema.json` and `trace.schema.json` to validate inputs.
 
 ```python

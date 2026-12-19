@@ -92,7 +92,8 @@ def apply(s):
             _move(_obj(s,'waste_2'),dx=.10,dy=-.06);_move(_obj(s,'waste_3'),dx=-.10,dy=.06)
         _robot(s,idx*.06,idx*math.radians(4));factors=['waste arrangement along the real stairwell']
     elif t=='H03':
-        _move(_obj(s,'new_A'),dx=idx*.08,dy=idx*.04);_move(_obj(s,'new_B'),dx=(-idx)*.08,dy=idx*.04);_robot(s,idx*.05,idx*math.radians(4));factors=['replacement-sign pickup positions']
+        _robot(s, idx*.05, idx*math.radians(4))
+        factors=['approach position and heading toward the shared chair']
     elif t=='H04':
         if idx==1:_swap_positions(s,['parcel_0','parcel_1'])
         elif idx==2:_swap_positions(s,['parcel_0','parcel_2'])
@@ -140,9 +141,8 @@ def apply(s):
     elif t=='P01':
         _move(_obj(s,'display_plug'),dx=idx*.035,dy=idx*.025,dyaw=idx*math.radians(8));_move(_obj(s,'lamp_plug'),dx=(-idx)*.035,dy=idx*.025,dyaw=(-idx)*math.radians(8));_robot(s,idx*.06,idx*math.radians(4));factors=['two plug initial pose/orientation']
     elif t=='P02':
-        for i,m in enumerate([m for m in s.get('marks',[]) if m.get('name','').startswith('domino_target_')]):
-            m['yaw']=m.get('yaw',0.)+idx*math.radians(6);m['xy']=(m['xy'][0],m['xy'][1]+idx*.04)
-        _robot(s,idx*.06,idx*math.radians(4));factors=['target orientation/row offset']
+        _robot(s, idx*.06, idx*math.radians(4))
+        factors=['approach position and heading toward the tray']
     elif t=='P03':
         for i in range(4):
             o=_obj(s,'screw_'+str(i));_move(o,dy=idx*.025);o['pos'][2]+=idx*.006

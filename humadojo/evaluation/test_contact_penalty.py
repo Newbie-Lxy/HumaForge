@@ -26,8 +26,12 @@ class ContactPenaltyTest(unittest.TestCase):
   f.update(effective_architecture_collision=False,board_original=True,board_hand_carried=True,board_in_corridor=True,board_tail_past_corner=True,board_and_robot_past_door=True,board_in_target_room=True,board_in_target=True,board_target_support_N=15)
   r=advance(j,f,.02,2.2)
   self.assertTrue(r['success'],r);self.assertEqual(r['final_progress'],90)
- def test_bypass_still_invalid_and_penalty_sensor_cannot_be_missing(self):
-  j=self.judge('S02');r=j.update(frame(j,route_bypass=True));self.assertEqual(r['invalid'],'route_bypass')
+ def test_bounds_are_diagnostic_but_physical_violations_remain_invalid(self):
+  for task, field in [('M02', 'route_bypass'), ('M03', 'root_out_of_corridor'), ('S02', 'route_bypass')]:
+   j = self.judge(task)
+   self.assertFalse(j.update(frame(j, **{field:True}))['terminated'])
+  j = self.judge('U03')
+  self.assertEqual(j.update(frame(j,cargo_retained=True,wheel_task_bypass_or_fixed_base=True))['invalid'],'bypass')
   j=self.judge('S02');self.assertEqual(j.update(frame(j,architecture_penetration=True))['invalid'],'wall_penetration')
   j=self.judge('M03');f=frame(j);del f['facility_contact_N'];self.assertIsNotNone(j.update(f)['scoring_error'])
 if __name__=='__main__':unittest.main()

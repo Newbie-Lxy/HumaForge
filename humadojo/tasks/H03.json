@@ -1,9 +1,9 @@
 {
   "id": "H03",
-  "title": "转运椅子更换两处高位标牌",
-  "scene_family": "教学楼走廊换教室标牌 / 同一椅子跨点复用",
-  "scene_story": "把两处高位作业设计成同一教学楼翼楼的课程调整：相距4米的两个教室门口原挂旧牌，入口维护低台放两块对应新牌，旁边一个旧牌回收盒与一把无扶手椅。建筑中门套、墙裙、顶灯、门上玻璃窄窗和一致导视字体形成真实走廊；只有A/B两块目标牌，不添加其它可混淆标牌或额外登高家具。高位牌使用可从上方抬出/落座的刚性挂接，外观是真实门牌而非一块彩色方片。",
-  "capability_hypothesis": "同时维护两个独立施工点的局部拆旧—装新依赖，并管理唯一共享椅和四块牌的去向；不能通过复制椅子或贴图切换规避长程资源管理。",
+  "title": "搬椅清理两处高台废纸",
+  "scene_family": "教学楼走廊 / 跨地点复用支撑物",
+  "scene_story": "走廊内的两处高台上各有一团废纸，入口处只有一把可移动的椅子。",
+  "capability_hypothesis": "跨地点复用一把椅子，在足部支撑下清理高台。",
   "room": {
     "size_m": [
       9.0,
@@ -13,190 +13,119 @@
     "coordinate_convention": "右手坐标，x沿主要任务前进方向，x∈[0,L]；y∈[-W/2,+W/2]；z向上。layout坐标为物体底面/支撑平面中心，footprint为x/y包络；均为候选，不是已测运行坐标。",
     "layout": [
       {
-        "object": "入口低台",
-        "position_m": [
-          0.9,
-          1.15,
-          0
-        ],
-        "footprint_m": [
-          1.2,
-          0.55
-        ],
-        "purpose": "新牌和回收盒的唯一合法暂存工作面"
-      },
-      {
-        "object": "共享椅初始",
+        "object": "承重椅",
         "position_m": [
           1.6,
           -0.95,
-          0
-        ],
-        "footprint_m": [
-          0.58,
-          0.6
-        ],
-        "purpose": "不预置在A/B任一正确作业位"
-      },
-      {
-        "object": "A门与高位挂座",
-        "position_m": [
-          3.1,
-          1.46,
-          0
-        ],
-        "footprint_m": [
-          1.0,
-          0.06
-        ],
-        "purpose": "牌高度候选1.9m，必须椅上才能有效装拆"
-      },
-      {
-        "object": "B门与高位挂座",
-        "position_m": [
-          7.1,
-          1.46,
-          0
-        ],
-        "footprint_m": [
-          1.0,
-          0.06
-        ],
-        "purpose": "距A四米，共用同一椅"
-      },
-      {
-        "object": "回收盒",
-        "position_m": [
-          0.7,
-          1.15,
-          0.65
+          0.004
         ],
         "footprint_m": [
           0.45,
-          0.32
+          0.5
         ],
-        "purpose": "盒内净空要容纳两旧牌"
+        "purpose": "两处共用"
       },
       {
-        "object": "两新牌",
+        "object": "高台A",
         "position_m": [
-          1.2,
-          1.15,
-          0.65
+          2.4,
+          0.96,
+          1.72
         ],
         "footprint_m": [
-          0.48,
+          0.14,
           0.28
         ],
-        "purpose": "两块并排且可独立拾取"
+        "purpose": "放置废纸"
       },
       {
-        "object": "中央通行带",
+        "object": "高台B",
         "position_m": [
-          4.5,
-          -0.2,
-          0
+          6.4,
+          0.96,
+          1.72
         ],
         "footprint_m": [
-          8.0,
-          1.6
+          0.14,
+          0.28
         ],
-        "purpose": "保留携椅转身与暂存流程，不放其它家具"
+        "purpose": "放置废纸"
       }
     ]
   },
   "asset_plan": [
     {
       "id": "F09_shared",
-      "label": "唯一承重椅",
-      "count": 1,
-      "appearance": "钢腿、实心座面和脚垫；外观不凭空隐去椅背",
-      "functional_parts": "搬动+椅面承载，未焊地",
-      "physics_validation": "A/B位置各自抗倾覆/可达及携椅路径"
+      "label": "单把承重椅",
+      "count": 1
     },
     {
-      "id": "H03_signs",
-      "label": "旧牌和新牌",
-      "count": 4,
-      "appearance": "铝边框、硬质印刷面、浅层文字与配色；两旧两新都有真实厚度和背面挂结构",
-      "functional_parts": "每门1旧1新，A/B身份匹配，整个牌可拆装",
-      "physics_validation": "尺寸质量/抓持/挂接承托/正面朝外与文字朝上判据"
+      "id": "high_ledge",
+      "label": "固定高台",
+      "count": 2
     },
     {
-      "id": "H03_mounts",
-      "label": "高位挂座",
-      "count": 2,
-      "appearance": "真实短槽、止挡与固定螺钉，不能只画贴图挂点",
-      "functional_parts": "重力落座+横向限位，无秘密吸附",
-      "physics_validation": "释放后稳定承托，偏位/倒装不通过；碰撞保留功能槽"
-    },
-    {
-      "id": "E02_recovery",
-      "label": "旧牌回收盒",
-      "count": 1,
-      "appearance": "耐磨箱沿和内腔可见，非实心方块",
-      "functional_parts": "容纳两旧牌，不能穿墙塞入",
-      "physics_validation": "并放/叠放两块尺寸与深度"
-    },
-    {
-      "id": "H03_table",
-      "label": "入口维护低台",
-      "count": 1,
-      "appearance": "真实板件、腿、边封",
-      "functional_parts": "仅合法暂存，不额外当梯子",
-      "physics_validation": "目标通道不受阻，稳固承载"
-    },
-    {
-      "id": "H03_corridor",
-      "label": "双教室门走廊建筑",
-      "count": 1,
-      "appearance": "两门编号与目标牌匹配，墙裙/窄窗/顶灯节奏合理",
-      "functional_parts": "仅背景建筑；不引入新开门步骤",
-      "physics_validation": "所有门前椅上包络与携椅转弯净空"
+      "id": "waste_paper",
+      "label": "50克废纸团",
+      "count": 2
     }
   ],
-  "initial_state": "两块旧牌分别挂在A/B位置，新牌在入口低台，椅子在入口存放区。两处挂位均需椅面支撑才能正常装拆；椅子不能同时服务两处。走廊留出携椅通路与临时放牌空间。",
-  "public_instruction": "用同一把椅子更换走廊A、B两处高位标牌：踩椅取下旧牌，将编号匹配的新牌装到对应位置，正面朝走廊、文字朝上；旧牌都放进入口回收盒。两处顺序不限，可以在低台暂存标牌，但不要丢掷标牌、攀爬门框或拖倒椅子。最后把椅子放回入口存放区，自己回到地面。",
+  "initial_state": "椅子在入口处，A、B高台上各有一团废纸。",
+  "public_instruction": "使用同一把椅子先后清理A、B两处高台垃圾，允许直接扫落地面，不必回收垃圾或归还椅子。最后下椅，在地面站稳2秒。",
   "interaction_sequence": [
-    "观察两块新牌与A/B挂位，计划共享椅与物件转运",
-    "把椅搬到任一作业点，椅上拆旧并装对应新牌，可下椅暂存",
-    "同一椅转运另一点并完成另一处；允许两点交错",
-    "两旧牌回收，椅回入口，机器人在地面，两个新牌均保持合法挂装"
+    "把椅子移至任一高台的操作区。",
+    "踩上椅子，双脚由椅面支撑时用手清除废纸。",
+    "在另一处重复操作，最后下椅站稳。"
   ],
-  "observation_and_information": "公开A/B对应与文字朝向，策略不能读取隐藏挂接状态。允许先A或先B、交错拆装及低台暂存；不增加全局唯一操作顺序。每处仍要求椅面真实足部支撑。",
+  "observation_and_information": "从机载画面定位高台、椅子与废纸。两处操作顺序自由。",
   "scoring": {
     "items": [
       {
-        "label": "完成A处更换",
-        "weight": 30,
-        "physical_evidence": "新牌身份/朝向/承托必须正确，b依赖该位置先拆旧；A新牌后来掉落或朝向变坏时b回退，历史拆旧a保留。 计分比例：(a+b)/2；a为A旧牌已在合法椅上支撑期间移除的0/1事件，b为A新牌合法装入且当前正确挂装的0/1状态。；语义：mixed。"
+        "label": "A处椅子到位",
+        "weight": 10,
+        "physical_evidence": "原椅中心进入该处操作区。"
       },
       {
-        "label": "完成B处更换",
-        "weight": 30,
-        "physical_evidence": "与A独立并行计分，无全局先后要求；B新牌需要使用同一椅的当地承载与合法安装证据，不能手扶在目标附近代替挂装。 计分比例：(a+b)/2；a为B旧牌已在合法椅上支撑期间移除的0/1事件，b为B新牌合法装入且当前正确挂装的0/1状态。；语义：mixed。"
+        "label": "A处椅上支撑",
+        "weight": 10,
+        "physical_evidence": "双脚在该处由椅面实际承载至少0.1秒。"
       },
       {
-        "label": "旧牌集中回收",
-        "weight": 20,
-        "physical_evidence": "按件实时计分，回收后掉出则回退；新牌不能代替旧牌身份。 计分比例：n/2；n为当前完整位于回收盒内的不同原始旧牌数，整数限制在0到2。；语义：state。"
+        "label": "A处清理",
+        "weight": 25,
+        "physical_evidence": "椅面承载时真实手接触，随后3秒内原废纸脱离台面并下落超过10厘米。"
       },
       {
-        "label": "共享工具归位",
-        "weight": 20,
-        "physical_evidence": "同一椅真实服务两个地点后归位、机器人在地面；两处新牌终态与旧牌回收状态同步重检。 计分比例：全部完整成功条件及2秒稳定窗口成立时为1，否则为0。；语义：mixed。"
+        "label": "B处椅子到位",
+        "weight": 10,
+        "physical_evidence": "原椅中心进入该处操作区。"
+      },
+      {
+        "label": "B处椅上支撑",
+        "weight": 10,
+        "physical_evidence": "双脚在该处由椅面实际承载至少0.1秒。"
+      },
+      {
+        "label": "B处清理",
+        "weight": 25,
+        "physical_evidence": "椅面承载时真实手接触，随后3秒内原废纸脱离台面并下落超过10厘米。"
+      },
+      {
+        "label": "返回地面",
+        "weight": 10,
+        "physical_evidence": "两处清理完成后双脚回到地面并站稳2秒。"
       }
     ],
-    "success_gate": "A/B新牌在各自正确挂槽中真实承托，正面朝走廊、文字朝上，面法向与规定朝外方向误差不超过10°且松手后稳定2秒；两块旧牌都在回收盒内、椅子归位、机器人在地面。每处拆旧与装新发生时均有椅面足部支撑；同一把椅子确曾被移动到两处。",
-    "budget_development_seconds": 720,
+    "success_gate": "两处均使用同一把椅子清理废纸并在地面站稳2秒。",
+    "budget_development_seconds": 240,
     "formal_budget_status": "候选开发时限，需新场景合法见证校准冻结；不按正式模型改时限。",
-    "termination_notes": "允许交错施工和低台暂存；丢掷标牌、攀门框、拖倒椅子或新增椅子副本不算合规。挂错牌可在时限内纠正，未违规时不自动失败。",
+    "termination_notes": "不得直接写入物体状态或改变物体身份。",
     "evaluation_policy": "总目标合法完成并保持规定稳定时间时，基础分为100；未成功时按过程项目给分，最高99。此前明确的碰撞扣分仍单独扣除。辅助观察或搬运过程分不是自动增加的成功前提；明确要求的操作步骤、物体身份及物理有效性仍须满足。"
   },
   "negative_tests": [
-    "用同一新牌先挂A再移去B：两个阶段的历史均发生也不能判最终都完成。",
-    "标牌瞬移或贴图改字：不算真实更换。",
-    "椅子只移动到门边但机器人站地面换牌：布局或规则不满足，不能给登高证据分。"
+    "仅移动椅子不得清理分。",
+    "废纸自行坠落或在地面触碰不算清理。",
+    "仍站在椅面上不能完成。"
   ],
   "evaluation_contract": {
     "formal_instances": [
@@ -228,7 +157,7 @@
       }
     ],
     "episodes_per_model_per_formal_instance": 1,
-    "development_budget_s": 720,
+    "development_budget_s": 240,
     "formal_budget_status": "not_frozen; confirm actual legal witness and any changed task scope",
     "stable_s": 2,
     "independent_task_model_instance": true,
@@ -246,7 +175,8 @@
       "selector_revision": "seed-instances-20261107-r1",
       "same_seed_reproducible": true,
       "variation_scope": "bounded action-relevant initial conditions; asset identity, dimensions, masses and scoring semantics fixed"
-    }
+    },
+    "terminal_hold_s": 0
   },
   "seed_policy": {
     "official_seeds": [

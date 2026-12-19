@@ -33,7 +33,7 @@
           "object": "目标椅",
           "position_m": [
             2.95,
-            -1.65,
+            -1.35,
             0
           ],
           "footprint_m": [
@@ -46,7 +46,7 @@
           "object": "篮球",
           "position_m": [
             2.95,
-            -1.65,
+            -1.35,
             0
           ],
           "footprint_m": [
@@ -578,74 +578,6 @@
       "bevel": 0
     },
     {
-      "name": "drawer_mount_0_0",
-      "size": [
-        0.045,
-        0.12,
-        0.033
-      ],
-      "pos": [
-        3.49,
-        -2.15,
-        0.6775
-      ],
-      "finish": "trim",
-      "collision": true,
-      "cutaway": false,
-      "bevel": 0
-    },
-    {
-      "name": "drawer_mount_0_1",
-      "size": [
-        0.045,
-        0.12,
-        0.033
-      ],
-      "pos": [
-        3.49,
-        -1.77,
-        0.6775
-      ],
-      "finish": "trim",
-      "collision": true,
-      "cutaway": false,
-      "bevel": 0
-    },
-    {
-      "name": "drawer_mount_1_0",
-      "size": [
-        0.045,
-        0.12,
-        0.033
-      ],
-      "pos": [
-        3.81,
-        -2.15,
-        0.6775
-      ],
-      "finish": "trim",
-      "collision": true,
-      "cutaway": false,
-      "bevel": 0
-    },
-    {
-      "name": "drawer_mount_1_1",
-      "size": [
-        0.045,
-        0.12,
-        0.033
-      ],
-      "pos": [
-        3.81,
-        -1.77,
-        0.6775
-      ],
-      "finish": "trim",
-      "collision": true,
-      "cutaway": false,
-      "bevel": 0
-    },
-    {
       "name": "exit_partition_south",
       "size": [
         0.14,
@@ -903,8 +835,8 @@
       "name": "book",
       "asset": "classroom_book_h01_v2",
       "pos": [
-        3.6,
-        -1.7,
+        3.355,
+        -2.2,
         0.723
       ],
       "yaw": 0,
@@ -927,8 +859,8 @@
       "name": "desk_drawers_h01_cabinet_body",
       "asset": "desk_drawers_h01",
       "pos": [
-        3.65,
-        -1.96,
+        3.4,
+        -2.71,
         0.001
       ],
       "yaw": 0,
@@ -947,8 +879,8 @@
       "name": "desk_drawers_h01_lower_drawer",
       "asset": "desk_drawers_h01",
       "pos": [
-        3.6399999999999997,
-        -2.1685,
+        3.3899999999999997,
+        -2.9185,
         0.231
       ],
       "yaw": 0,
@@ -967,8 +899,8 @@
       "name": "desk_drawers_h01_upper_drawer",
       "asset": "desk_drawers_h01",
       "pos": [
-        3.6399999999999997,
-        -2.1685,
+        3.1099999999999994,
+        -2.9185,
         0.486
       ],
       "yaw": 0,
@@ -1196,8 +1128,8 @@
       "name": "desk_drawers_h01",
       "asset": "desk_drawers_h01",
       "pos": [
-        3.65,
-        -1.96,
+        3.4,
+        -2.71,
         0.001
       ],
       "rot": [
@@ -1205,7 +1137,8 @@
         0.0,
         0.0,
         0.7071067811865475
-      ]
+      ],
+      "usd_asset": "desk_drawers_open"
     }
   ],
   "camera_focal_length": null,

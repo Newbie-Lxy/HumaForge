@@ -28,7 +28,7 @@ class UnsupportedTravel:
 class TransportFacts:
  TASKS={'S02','C01','H01'}
  def __init__(self,env,scene,assets):
-  self.w=World(env,scene);self.task=scene['task_id'];self.windows={};self.patches={};self.travel={};self.previous_book=None;self.book_entry=False
+  self.w=World(env,scene);self.task=scene['task_id'];self.windows={};self.patches={};self.travel={}
   if self.task=='H01':
    from native_assembly_math import JointMeter
    self.group='desk_drawers_h01';self.meta=json.loads((assets/'h01_assemblies.json').read_text())[self.group]
@@ -36,8 +36,11 @@ class TransportFacts:
    joints={n:{**j,'i0':ids[j['body0']],'i1':ids[j['body1']]}for n,j in self.meta['joints'].items()}
    self.meter=JointMeter(joints,np.array([self.meta['bodies'][k]['COM']for k in self.keys]))
    self.drawer=self.group+'_upper_drawer'
-   self.ball_start=self.w.initial['basketball'][:3].copy();self.ball_first=False;self.ball_bad=False;self.ball_unheld_anchor=None
+   from classroom_facts import BallMovement, BookPlacement
+   self.ball_movement=BallMovement()
+   self.book_placement=BookPlacement()
   if self.task=='C01':
+   self.box_touch_time=None
    self.robot_weight=float(env.scene['robot'].root_physx_view.get_masses().sum())*9.81
    self.chair_weight=float(env.scene['chair'].root_physx_view.get_masses().sum())*9.81
  def close(self):self.w.close()
@@ -92,42 +95,20 @@ class TransportFacts:
   # both chair footprint and box lateral alignment are tested, not root height.
   center=cs[:2];inzone=3.70<center[0]<4.30 and abs(center[1]-.45)<.30
   support_ready=w.held('seat_loaded',loaded and chair_up and w.stationary('chair'),.3)
-  box=w.points('box');hand=self.hands('box')>.1;shelfN=w.objcontact('box','/shelf/',True)
-  cleared=box[:,0].max()<4.22 and shelfN<.1
-  floor_box=w.objcontact('box',w.ground(),True);bad=self.travel_bad('box',hand,shelfN>.1 or floor_box>.1)
+  if support_ready and w.original('box') and w.hand_contact('box') > .1:
+   self.box_touch_time = w.t
+  recent = self.box_touch_time is not None and w.t - self.box_touch_time <= 10.
+  dropped = w.state('box')[2] < w.initial['box'][2] - .15
+  clear = w.objcontact('box', '/shelf/', True) < .1
+  removed = w.ever('box_removed', recent and dropped and clear and w.original('box'))
+  floor_box=w.objcontact('box',w.ground(),True)
   rack_feet=w.contact(('left_ankle_roll_link','right_ankle_roll_link'),'/shelf/',True)
   return dict(chair_in_support_area=inzone,chair_upright=chair_up,chair_ground_supported=floorN>self.chair_weight*.5,
-   feet_chair_N=sum(seatloads)if support_ready else 0.,box_original=w.original('box'),box_cleared_high_shelf=cleared,box_hand_controlled=hand,
+   feet_chair_N=sum(seatloads)if support_ready else 0.,box_original=w.original('box'),box_removed_after_chair_hand_contact=removed,
    box_in_target=w.in_mark('box','delivery'),box_target_support_N=floor_box,box_penetrating=w.contacts.penetration('/box/',w.ground(),.002),box_robot_contact_N=w.robot_contact('box'),**w.speed('box'),
-   chair_tipped=R[2,2]<.7,box_thrown_or_dropped=bad,rack_climbed=rack_feet>.2,seat_left_load_N=seatloads[0],seat_right_load_N=seatloads[1],chair_floor_load_N=floorN,robot_weight_N=self.robot_weight,chair_weight_N=self.chair_weight,seat_load_sum_N=sum(seatloads))
+   chair_tipped=R[2,2]<.7,rack_climbed=rack_feet>.2,seat_left_load_N=seatloads[0],seat_right_load_N=seatloads[1],chair_floor_load_N=floorN,robot_weight_N=self.robot_weight,chair_weight_N=self.chair_weight,seat_load_sum_N=sum(seatloads))
  def read_H01(self):
-  w=self.w;states=np.array([w.state(self.group+'_'+k.strip('/').replace('/','_'))for k in self.keys]);joint=self.meter.measure(states)['upper_drawer_slide'];q=joint['q']
-  ds=w.state(self.drawer);local=(w.points('book')-ds[:3])@w.R(self.drawer)
-  # Interior measured from native col_11..14, transformed into the moving
-  # upper-drawer body frame. No target check against a fixed world box.
-  dlo=np.array([.0225,-.146,-.066]);dhi=np.array([.3945,.150,.090]);inside_now=inside(local,dlo,dhi,.001)
-  minz=local[:,2].min();hand=self.hands('book')>.1
-  if self.previous_book is not None:
-   prev=self.previous_book
-   if prev['minz']>=dhi[2] and minz<dhi[2] and q>.10 and inside(local[:,:2],dlo[:2],dhi[:2])and(hand or prev['hand']):self.book_entry=True
-  self.previous_book=dict(minz=minz,hand=hand)
-  if local[:,2].min()>dhi[2]+.005 or local[:,0].max()<dlo[0]or local[:,0].min()>dhi[0]or local[:,1].max()<dlo[1]or local[:,1].min()>dhi[1]:self.book_entry=False
-  book_support=w.objcontact('book',w.selector(self.drawer),True)
-  bookbad=self.travel_bad('book',hand,book_support>.1 or w.objcontact('book','/target_desk/',True)>.1)
-  ball=w.state('basketball');bpoints=w.points('basketball');bh=self.hands('basketball')>.1
-  taken=bh and np.linalg.norm(ball[:3]-self.ball_start)>.03
-  first=bool(taken and not self.ball_first)
-  if first:self.ball_first=True
-  if self.ball_first:
-   if bh:self.ball_unheld_anchor=None
-   else:
-    if self.ball_unheld_anchor is None:self.ball_unheld_anchor=ball[:3].copy()
-    elif np.linalg.norm(ball[:3]-self.ball_unheld_anchor)>.02:self.ball_bad=True
-  kick=w.contact('/basketball/',('left_ankle_roll_link','right_ankle_roll_link'))>.2
-  furniture=('/target_chair/','/target_desk/','/desk_drawers_h01/','/wall_','/exit_partition_')
-  penetrating=w.contacts.penetration(('/book/','/basketball/'),furniture,.002)
-  gl,gh=w.mark_bounds('outside_assembly')
-  return dict(book_original=w.original('book'),book_in_target=inside_now and self.book_entry,book_target_support_N=book_support,book_penetrating=penetrating,drawer_closed=abs(q)<.003 and joint['pivot_error_m']<.002,
-   ball_first_take_from_under_chair=first,ball_hand_controlled=bh and bpoints[:,2].min()>.02,ball_continuous_hand_transport=self.ball_first and not self.ball_bad,
-   body_in_goal=inside(w.points('robot')[:,:2],gl,gh),throw_or_kick=bookbad or self.ball_bad or kick,furniture_penetration=penetrating,
-   book_current_mouth_entry=self.book_entry,upper_drawer_q_m=float(q),upper_drawer_pivot_error_m=float(joint['pivot_error_m']))
+  from classroom_facts import classroom_facts
+  states = np.array([self.w.state(self.group+'_'+k.strip('/').replace('/','_')) for k in self.keys])
+  joint = self.meter.measure(states)['upper_drawer_slide']
+  return classroom_facts(self.w, self.drawer, joint, self.ball_movement, self.book_placement)

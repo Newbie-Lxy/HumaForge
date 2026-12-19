@@ -63,5 +63,5 @@ class RampFacts:
   f.update(entry_board_supported=support[0],exit_board_supported=support[1],entry_current_traversal_valid=support[0],exit_current_traversal_valid=support[1],boards_distinct=self.roles[0]!=self.roles[1],
    cargo_retained=np.linalg.norm(cargo-[0,-.1,.204])<.03,cart_full_in_goal=w.in_mark('cart','parking'),cart_upright=w.R('cart')[2,2]>.95,
    all_wheels_supported=all(total),cart_robot_contact_N=w.robot_contact('cart'),**w.speed('cart'),cart_lifted=air and cartstate[2]>.30,
-   wheel_route_bypass=self.bypass or abs(cartstate[1])>w.spec['room'][1]/2 or self.cart.is_fixed_base)
+   wheel_task_bypass_or_fixed_base=self.bypass or self.cart.is_fixed_base)
   return f

@@ -60,7 +60,7 @@ def build(args):
   col=(.16,.36,.26) if b['finish']=='mark' else (.65,.63,.58)
   members[b['name']]=AssetBaseCfg(prim_path='{ENV_REGEX_NS}/'+b['name'],spawn=sim.CuboidCfg(size=tuple(b['size']),collision_props=sim.CollisionPropertiesCfg() if b['collision'] else None,visual_material=sim.PreviewSurfaceCfg(diffuse_color=col,roughness=.7)),init_state=AssetBaseCfg.InitialStateCfg(pos=tuple(b['pos'])))
  for assembly in s.get('assemblies',[]):
-  members[assembly['name']]=AssetBaseCfg(prim_path='{ENV_REGEX_NS}/'+assembly['name'],spawn=sim.UsdFileCfg(usd_path=str(A/(assembly['asset']+'.usda')),activate_contact_sensors=True,collision_props=sim.CollisionPropertiesCfg(contact_offset=.0001,rest_offset=0.),rigid_props=sim.RigidBodyPropertiesCfg(solver_position_iteration_count=48,solver_velocity_iteration_count=16)),init_state=AssetBaseCfg.InitialStateCfg(pos=tuple(assembly['pos']),rot=tuple(assembly['rot'])))
+  members[assembly['name']]=AssetBaseCfg(prim_path='{ENV_REGEX_NS}/'+assembly['name'],spawn=sim.UsdFileCfg(usd_path=str(A/(assembly.get('usd_asset',assembly['asset'])+'.usda')),activate_contact_sensors=True,collision_props=sim.CollisionPropertiesCfg(contact_offset=.0001,rest_offset=0.),rigid_props=sim.RigidBodyPropertiesCfg(solver_position_iteration_count=48,solver_velocity_iteration_count=16)),init_state=AssetBaseCfg.InitialStateCfg(pos=tuple(assembly['pos']),rot=tuple(assembly['rot'])))
  for o in s['objects']:
   path=A/(o['asset']+'.usda');assert path.is_file(),path
   state=dict(pos=tuple(o['pos']),rot=tuple(o.get('rot',(math.cos(o['yaw']/2),0,0,math.sin(o['yaw']/2)))))

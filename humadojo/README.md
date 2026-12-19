@@ -1,6 +1,6 @@
 # HumaDojo: 30 humanoid tasks
 
-This directory contains scene specifications, portable task assets, task instructions, physical readers, process scoring and the native G1 environment. The task catalog covers seven capability groups.
+This directory contains scene specifications, portable task assets, task instructions, physical readers, process scoring and the native G1 environment. The task catalog covers seven capability groups. See the [scoring guide](evaluation/README.md) for task criteria and replay compatibility.
 
 ## Inspect a task
 

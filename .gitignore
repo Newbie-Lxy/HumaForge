@@ -27,7 +27,9 @@ third_party/artisan_wrapper/bin/
 /robots/showroom.usda
 /humadojo/portable_assets/
 /humadojo/robot/
-/humadojo/assets/
+/humadojo/assets/*
+!/humadojo/assets/waste_paper_[AB].usda
+!/humadojo/assets/desk_drawers_open.usda
 
 .venvs/
 .runtimes/
