@@ -1,19 +1,19 @@
 <h1 align="center">HumaForge</h1>
-<p align="center"><strong>Task generation and evaluation for whole-body humanoid robotics</strong></p>
+<p align="center"><strong>A Scalable Task Generator and Benchmark with Interactive Asset Synthesis for Whole-Body Humanoid Robotics</strong></p>
 
 <p align="center">
   <a href="humadojo/README.md"><img alt="HumaDojo tasks" src="https://img.shields.io/badge/HumaDojo-155E75?style=for-the-badge"></a>
   <a href="https://github.com/Newbie-Lxy/HumaForge/releases/tag/v0.1.0"><img alt="Download resources" src="https://img.shields.io/badge/Resources-0F766E?style=for-the-badge"></a>
-  <a href="docs/CONTROLLER_INTERFACE.md"><img alt="Controller guide" src="https://img.shields.io/badge/Controller_Guide-334155?style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-334155?style=for-the-badge"></a>
 </p>
 
 <p align="center">
-  <a href="docs/media/README.md"><img src="docs/media/robots_24_clean.png" width="100%" alt="A simulated showroom with 24 robot models surrounded by shelves of interactive objects"></a>
+  <a href="docs/media/fig1.png"><img src="docs/media/fig1.png" width="100%" alt="Figure 1. HumaForge assets and robot models, HumaDojo tasks across seven domains, and model performance"></a>
 </p>
 
 **HumaForge** turns natural-language task descriptions into benchmark tasks by connecting interactive objects, scenes, robot actions and scoring rules. **HumaDojo** brings these pieces together in **30 tasks across seven capabilities**, from climbing stairs to coordinating hand and foot movements.
 
-The [asset library](assets/README.md) contains 454 USD assets (131 generated and 323 collected). The [robot catalog](robots/README.md) includes the 24 models shown above. HumaDojo uses the Unitree G1 for evaluation.
+The [asset library](assets/README.md) contains 454 USD assets (131 generated and 323 collected). The [robot catalog](robots/README.md) includes 24 models. HumaDojo uses the Unitree G1 for evaluation.
 
 ## Explore a task
 
@@ -69,7 +69,7 @@ python3 humadojo/evaluate.py replay C04 physical_measurements.jsonl --out result
 
 Use the fields listed by `contract C04`. The separate [scoped-evidence evaluator](evaluation/README.md) accepts a different trace format for evaluator comparisons.
 
-**H01 in v0.1.0** has a mismatch between the [instructions](humadojo/tasks/H01.json) and the [scorer](humadojo/evaluation/rules.py#L101). The instructions allow either order and permit kicking the ball. The scorer requires the book to be stowed first and the ball to be carried by hand.
+For measurements recorded with [v0.1.0](https://github.com/Newbie-Lxy/HumaForge/tree/v0.1.0), use the scorer from that tag. The [current scoring guide](humadojo/evaluation/README.md) describes the updated tasks and measurement fields.
 
 <details>
 <summary>Create a task request</summary>
@@ -95,7 +95,7 @@ PYTHONPATH=humadojo:humadojo/evaluation:src .venvs/core/bin/python -m pytest -q 
 
 ## License and credits
 
-The authors dedicate their rights in the code, documentation, task definitions and resources to the public domain under [CC0 1.0](LICENSE).
+HumaForge code, documentation, task definitions and original assets are available under the [MIT License](LICENSE). The [CC0 dedication for v0.1.0](https://github.com/Newbie-Lxy/HumaForge/blob/v0.1.0/LICENSE) continues to apply to the material released under it.
 
 Third-party models, assets and software retain their own terms. See the [asset notices](third_party/ASSET_SOURCE_NOTICES.md), [upstream sources](third_party/sources.lock.yaml) and individual model licenses for attribution, share-alike and commercial-use conditions.
 

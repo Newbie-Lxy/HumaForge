@@ -1,4 +1,8 @@
-# Robot and asset group image
+# HumaForge figures
+
+[Figure 1](fig1.png) shows the HumaForge system, HumaDojo tasks, model performance and public resources. The radar chart uses a separate scale for each capability.
+
+## Robot and asset collection
 
 `robots_24_clean.png` is the clean scene render. `robots_24_presentation.png` and `.pdf` add editable-by-regeneration typography. The scene is `robots/showroom.usda`.
 
