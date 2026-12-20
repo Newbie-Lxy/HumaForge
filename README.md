@@ -1,23 +1,35 @@
+<p align="center">
+  <a href="#quick-start">🚀&nbsp;Quick&nbsp;start</a> &emsp;
+  <a href="humadojo/README.md">🤖&nbsp;HumaDojo</a> &emsp;
+  <a href="assets/README.md">📦&nbsp;Assets</a> &emsp;
+  <a href="#evaluation">📊&nbsp;Evaluation</a> &emsp;
+  <a href="#citation">📖&nbsp;Citation</a>
+</p>
+
 [![HumaForge — Whole-body humanoid robotics tasks, interactive assets and evaluation results](docs/media/fig1.png)](docs/media/fig1.png)
 
-<p align="center">
-  <a href="humadojo/README.md">HumaDojo</a> &nbsp; · &nbsp;
-  <a href="assets/README.md">Asset library</a> &nbsp; · &nbsp;
-  <a href="robots/README.md">Robot models</a>
-</p>
+## HumaForge
+
+**HumaForge** builds whole-body humanoid benchmarks from natural-language requests. It brings together interactive objects, scenes, robot actions and scoring rules. You can edit an object or a task and recheck the parts that depend on it.
+
+**HumaDojo** puts the Unitree G1 to the test across 30 tasks in seven capability groups. The evaluator tracks physical interactions over time, including which body part made contact, the order of actions and how long the robot held a position. The repository also includes a library of [454 interactive assets](assets/README.md) and a catalog of [24 robot models](robots/README.md).
 
 ## Quick start
 
-On Linux x86-64 with Python 3.11–3.13 and `venv`, install HumaForge and list the 30 HumaDojo tasks.
+Clone the repository and list the available tasks with Python 3.11–3.13. You can inspect scoring rules before downloading any assets.
 
 ```bash
 git clone https://github.com/Newbie-Lxy/HumaForge.git
 cd HumaForge
-bash setup.sh
 python3 humadojo/evaluate.py list
 ```
 
-Setup creates `.venvs/core` and downloads the Unitree G1 model, task scenes and 454 assets from [GitHub Releases](https://github.com/Newbie-Lxy/HumaForge/releases/tag/v0.1.0). To browse tasks and scoring rules with Python alone, skip `bash setup.sh`.
+On Linux x86-64 with `venv` installed, run the setup script to create `.venvs/core` and fetch the G1 model, task scenes and asset library from [GitHub Releases](https://github.com/Newbie-Lxy/HumaForge/releases/tag/v0.1.0).
+
+```bash
+bash setup.sh
+python3 scripts/fetch_resources.py --verify
+```
 
 <details>
 <summary>Download options and local archives</summary>
@@ -25,45 +37,51 @@ Setup creates `.venvs/core` and downloads the Unitree G1 model, task scenes and 
 ```bash
 bash setup.sh --download-only  # Download the default resources
 bash setup.sh --robots-all     # Include all 24 robot models
-python3 scripts/fetch_resources.py --verify
 ```
 
 Both download options skip Python installation. To reuse local archives, run `HUMAFORGE_RESOURCE_SOURCE=/path/to/release-assets bash setup.sh`. Setup still needs access to Python packages.
 
 </details>
 
-## Evaluate a policy
+## Evaluation
 
-Choose a task ID from the list to inspect its [scoring rules](humadojo/evaluation/README.md).
+### Inspect the scoring rules
+
+Choose a task ID from the list. The [scorer](humadojo/evaluation/README.md) prints the required measurements, point values and termination conditions.
 
 ```bash
 read -rp "Task ID: " TASK_ID
 python3 humadojo/evaluate.py contract "$TASK_ID"
 ```
 
-Simulation requires a separate Python environment with Isaac Lab and RoboLab. Implement [`act(observation)`](docs/CONTROLLER_INTERFACE.md) in `my_policy.py` and set the simulator Python path.
+### Run a policy in simulation
+
+Use a separate Python environment with Isaac Lab and RoboLab installed. Set the path to its Python executable and check that the scene loads with ten zero-effort steps.
 
 ```bash
 export HUMAFORGE_SIM_PYTHON=/path/to/simulator/bin/python
-bash scripts/run_sim.sh --task "$TASK_ID" --controller my_policy.py \
+bash scripts/run_sim.sh --task "$TASK_ID" --headless --steps 10 --out workspace/check
+```
+
+Implement [`act(observation)`](docs/CONTROLLER_INTERFACE.md) in `my_policy.py` to return one effort per joint. To repeat a run, use the same policy, task ID and scene seed. The three reference seeds are `1001`, `1002` and `1003`.
+
+```bash
+bash scripts/run_sim.sh --task "$TASK_ID" --scene-seed 1001 --controller my_policy.py \
   --headless --steps 1000 --out workspace/run
 ```
 
 Read the score in `workspace/run/run_result.json`. Use a fresh output directory for each run.
 
-<details>
-<summary>Rescore a recorded run offline</summary>
+### Reproduce the score offline
 
-Use the same task ID and code version that produced the log.
+Replay the recorded measurements with the same task ID and code version. This step only requires Python.
 
 ```bash
 python3 humadojo/evaluate.py replay "$TASK_ID" \
   workspace/run/scoring/physical_facts.jsonl.gz --out result.json
 ```
 
-For runs recorded with [v0.1.0](https://github.com/Newbie-Lxy/HumaForge/tree/v0.1.0), use the scorer from that tag. The [scoped-evidence evaluator](evaluation/README.md) uses a separate trace format.
-
-</details>
+Compare `last` in `result.json` with `score` in `run_result.json`. The [scoped-evidence evaluator](evaluation/README.md) used in the paper’s evaluator comparison takes a separate trace format.
 
 <details>
 <summary>Create a task request</summary>
@@ -89,4 +107,16 @@ PYTHONPATH=humadojo:humadojo/evaluation:src .venvs/core/bin/python -m pytest -q 
 
 ## License
 
-[MIT](LICENSE) covers HumaForge code, documentation, tasks and original assets. The [v0.1.0 CC0 dedication](https://github.com/Newbie-Lxy/HumaForge/blob/v0.1.0/LICENSE) still applies to that release’s original material. Third-party content retains its own terms. See the [asset notices](third_party/ASSET_SOURCE_NOTICES.md), [upstream sources](third_party/sources.lock.yaml) and individual model licenses.
+HumaForge is licensed under [MITNC-1.0](LICENSE). Third-party [assets](third_party/ASSET_SOURCE_NOTICES.md), [software](third_party/sources.lock.yaml) and robot models retain their respective licenses.
+
+## Citation
+
+```bibtex
+@misc{humaforge2026,
+  author = {{HumaForge contributors}},
+  title  = {{HumaForge}: A Scalable Task Generator and Benchmark with
+            Interactive Asset Synthesis for Whole-Body Humanoid Robotics},
+  year   = {2026},
+  url    = {https://github.com/Newbie-Lxy/HumaForge}
+}
+```
