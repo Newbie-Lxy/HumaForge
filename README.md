@@ -1,75 +1,69 @@
-<h1 align="center">HumaForge</h1>
-<p align="center"><strong>A Scalable Task Generator and Benchmark with Interactive Asset Synthesis for Whole-Body Humanoid Robotics</strong></p>
+[![HumaForge — Whole-body humanoid robotics tasks, interactive assets and evaluation results](docs/media/fig1.png)](docs/media/fig1.png)
 
 <p align="center">
-  <a href="humadojo/README.md"><img alt="HumaDojo tasks" src="https://img.shields.io/badge/HumaDojo-155E75?style=for-the-badge"></a>
-  <a href="https://github.com/Newbie-Lxy/HumaForge/releases/tag/v0.1.0"><img alt="Download resources" src="https://img.shields.io/badge/Resources-0F766E?style=for-the-badge"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-334155?style=for-the-badge"></a>
+  <a href="humadojo/README.md">HumaDojo</a> &nbsp; · &nbsp;
+  <a href="assets/README.md">Asset library</a> &nbsp; · &nbsp;
+  <a href="robots/README.md">Robot models</a>
 </p>
 
-<p align="center">
-  <a href="docs/media/fig1.png"><img src="docs/media/fig1.png" width="100%" alt="Figure 1. HumaForge assets and robot models, HumaDojo tasks across seven domains, and model performance"></a>
-</p>
+## Quick start
 
-**HumaForge** turns natural-language task descriptions into benchmark tasks by connecting interactive objects, scenes, robot actions and scoring rules. **HumaDojo** brings these pieces together in **30 tasks across seven capabilities**, from climbing stairs to coordinating hand and foot movements.
-
-The [asset library](assets/README.md) contains 454 USD assets (131 generated and 323 collected). The [robot catalog](robots/README.md) includes 24 models. HumaDojo uses the Unitree G1 for evaluation.
-
-## Explore a task
-
-With Python 3.11–3.13, you can inspect every task's scoring rules directly after cloning. This step uses only the Python standard library.
+On Linux x86-64 with Python 3.11–3.13 and `venv`, install HumaForge and list the 30 HumaDojo tasks.
 
 ```bash
 git clone https://github.com/Newbie-Lxy/HumaForge.git
 cd HumaForge
-python3 humadojo/evaluate.py list
-python3 humadojo/evaluate.py contract C04
-```
-
-In [C04](humadojo/tasks/C04.json), the robot sits down, presses and releases three pedals in the displayed order, then confirms by hand. The command prints the required measurements, scoring rules and conditions that end the episode.
-
-| Stage | Points |
-| --- | ---: |
-| Sit on the training seat | 10 |
-| Press and release each pedal in sequence | 3 × 25 |
-| Confirm and remain stable for two seconds | 15 |
-
-## Install HumaForge
-
-On Linux x86-64 with Python 3.11–3.13 and `venv`, run this from the repository root.
-
-```bash
 bash setup.sh
+python3 humadojo/evaluate.py list
 ```
 
-Setup creates `.venvs/core`, installs the framework and CPU PyTorch, and downloads the G1 model, task scenes and asset library from [GitHub Releases](https://github.com/Newbie-Lxy/HumaForge/releases/tag/v0.1.0). Downloads resume after interruptions and are verified against [the manifest](resources.json).
+Setup creates `.venvs/core` and downloads the Unitree G1 model, task scenes and 454 assets from [GitHub Releases](https://github.com/Newbie-Lxy/HumaForge/releases/tag/v0.1.0). To browse tasks and scoring rules with Python alone, skip `bash setup.sh`.
 
 <details>
-<summary>Download options and offline resources</summary>
+<summary>Download options and local archives</summary>
 
 ```bash
-bash setup.sh --download-only  # Fetch the default resources
-bash setup.sh --robots-all     # Include the additional robot models
+bash setup.sh --download-only  # Download the default resources
+bash setup.sh --robots-all     # Include all 24 robot models
 python3 scripts/fetch_resources.py --verify
 ```
 
-Both download options skip Python installation. To reuse local archives, run `HUMAFORGE_RESOURCE_SOURCE=/path/to/release-assets bash setup.sh`. You can remove `.resource-cache` after installation.
+Both download options skip Python installation. To reuse local archives, run `HUMAFORGE_RESOURCE_SOURCE=/path/to/release-assets bash setup.sh`. Setup still needs access to Python packages.
 
 </details>
 
 ## Evaluate a policy
 
-The [controller guide](docs/CONTROLLER_INTERFACE.md) explains how to connect a policy to an external Isaac simulation environment. Your policy receives images and robot state and returns joint efforts. The [HumaDojo runtime](humadojo/README.md) records physical measurements at each step. The reference scenes use seeds 1001, 1002 and 1003.
-
-To rescore an existing run offline, pass its measurement log to the [process scorer](humadojo/evaluation/README.md).
+Choose a task ID from the list to inspect its [scoring rules](humadojo/evaluation/README.md).
 
 ```bash
-python3 humadojo/evaluate.py replay C04 physical_measurements.jsonl --out result.json
+read -rp "Task ID: " TASK_ID
+python3 humadojo/evaluate.py contract "$TASK_ID"
 ```
 
-Use the fields listed by `contract C04`. The separate [scoped-evidence evaluator](evaluation/README.md) accepts a different trace format for evaluator comparisons.
+Simulation requires a separate Python environment with Isaac Lab and RoboLab. Implement [`act(observation)`](docs/CONTROLLER_INTERFACE.md) in `my_policy.py` and set the simulator Python path.
 
-For measurements recorded with [v0.1.0](https://github.com/Newbie-Lxy/HumaForge/tree/v0.1.0), use the scorer from that tag. The [current scoring guide](humadojo/evaluation/README.md) describes the updated tasks and measurement fields.
+```bash
+export HUMAFORGE_SIM_PYTHON=/path/to/simulator/bin/python
+bash scripts/run_sim.sh --task "$TASK_ID" --controller my_policy.py \
+  --headless --steps 1000 --out workspace/run
+```
+
+Read the score in `workspace/run/run_result.json`. Use a fresh output directory for each run.
+
+<details>
+<summary>Rescore a recorded run offline</summary>
+
+Use the same task ID and code version that produced the log.
+
+```bash
+python3 humadojo/evaluate.py replay "$TASK_ID" \
+  workspace/run/scoring/physical_facts.jsonl.gz --out result.json
+```
+
+For runs recorded with [v0.1.0](https://github.com/Newbie-Lxy/HumaForge/tree/v0.1.0), use the scorer from that tag. The [scoped-evidence evaluator](evaluation/README.md) uses a separate trace format.
+
+</details>
 
 <details>
 <summary>Create a task request</summary>
@@ -93,10 +87,6 @@ PYTHONPATH=humadojo:humadojo/evaluation:src .venvs/core/bin/python -m pytest -q 
 
 </details>
 
-## License and credits
+## License
 
-HumaForge code, documentation, task definitions and original assets are available under the [MIT License](LICENSE). The [CC0 dedication for v0.1.0](https://github.com/Newbie-Lxy/HumaForge/blob/v0.1.0/LICENSE) continues to apply to the material released under it.
-
-Third-party models, assets and software retain their own terms. See the [asset notices](third_party/ASSET_SOURCE_NOTICES.md), [upstream sources](third_party/sources.lock.yaml) and individual model licenses for attribution, share-alike and commercial-use conditions.
-
-HumaForge includes interfaces for RoboLab, BiGym2, Artisan and SceneSmith.
+[MIT](LICENSE) covers HumaForge code, documentation, tasks and original assets. The [v0.1.0 CC0 dedication](https://github.com/Newbie-Lxy/HumaForge/blob/v0.1.0/LICENSE) still applies to that release’s original material. Third-party content retains its own terms. See the [asset notices](third_party/ASSET_SOURCE_NOTICES.md), [upstream sources](third_party/sources.lock.yaml) and individual model licenses.
